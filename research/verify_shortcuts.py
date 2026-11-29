@@ -137,3 +137,16 @@ print("MK7 checks:", "ALL OK" if all(mk7.values()) else [k for k, v in mk7.items
 # ---------- MK6 PYQ clue line (28 Nov) ----------
 clue_ok = s.simplify(s.diff(1/s.sqrt(1-X_), X_) - 1/(2*(1-X_)**s.Rational(3, 2))) == 0
 print("MK6 PYQ clue d/dx 1/sqrt(1-x) = 1/(2(1-x)^(3/2)):", clue_ok)
+
+# ---------- MK7 (29 Nov): JEE Main 2024, 29 Jan Shift 2 ----------
+A7 = s.Matrix([[2, 1, 2], [6, 2, 11], [3, 3, 2]]); P7 = s.Matrix([[1, 2, 0], [5, 0, 2], [7, 1, 5]])
+mk7b = {}
+mk7b["detP"] = P7.det() == -24
+mk7b["full_school_way"] = (P7.inv()*A7*P7 - 2*s.eye(3)).det() == 69
+mk7b["identity_rewrite"] = (P7.inv()*A7*P7 - 2*s.eye(3) - P7.inv()*(A7 - 2*s.eye(3))*P7).is_zero_matrix
+mk7b["A_minus_2I"] = (A7 - 2*s.eye(3)) == s.Matrix([[0, 1, 2], [6, 0, 11], [3, 3, 0]]) and (A7 - 2*s.eye(3)).det() == 69
+mk7b["expansion_line"] = 0*(0*0 - 11*3) - 1*(6*0 - 11*3) + 2*(6*3 - 0*3) == 69
+mk7b["prime_factors"] = s.factorint(69) == {3: 1, 23: 1} and 3 + 23 == 26
+mk7b["practice_comment"] = (P7.inv()*A7*P7 - s.eye(3)).det() == (A7 - s.eye(3)).det() == 25
+print("MK7 2024 PYQ checks:", "ALL OK" if all(mk7b.values()) else [k for k, v in mk7b.items() if not v])
+print("practice: |P^-1 A P - I| =", (A7 - s.eye(3)).det(), " |A - 3I| =", (A7 - 3*s.eye(3)).det())

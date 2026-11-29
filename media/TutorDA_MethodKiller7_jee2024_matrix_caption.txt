@@ -1,0 +1,11 @@
+Send this to the friend who still finds P inverse before every matrix question.
+
+JEE Main 2024, 29 Jan, Shift 2: find the sum of the prime factors of |P⁻¹AP − 2I|. The school way is 9 cofactors for P inverse, then three matrix products.
+
+The TutorDA way: write 2I as P⁻¹(2I)P, because P⁻¹P = I. So P⁻¹AP − 2I = P⁻¹(A − 2I)P. Determinants multiply, |P⁻¹| cancels |P|, and only |A − 2I| is left. That's 69 = 3 × 23, so the answer is 26.
+
+The rule: |P⁻¹AP − kI| = |A − kI|, as long as P is invertible (|P| ≠ 0). Here |P| = −24.
+
+Save it for your matrices and determinants revision. Method Killer series, part 7, for JEE Main 2027.
+
+#JEE #JEEMain2027 #JEEMaths #Matrices #Determinants

@@ -1,0 +1,7 @@
+[
+ [["Stop finding P inverse.", 0.97, 0.2], ["JEE Main twenty twenty-four.", 1.04, 0.1], ["Every JEE student starts with nine cofactors.", 1.06, 0]],
+ [["Two I is P inverse, two I, P.", 1.05, 0.1], ["So the whole thing is P inverse, A minus two I, P.", 1.07, 0]],
+ [["Determinants multiply, and P inverse cancels P.", 1.06, 0.1], ["Only A minus two I is left.", 1.04, 0]],
+ [["Its determinant is sixty-nine: three times twenty-three.", 1.05, 0.1], ["So the sum of prime factors is...?", 0.95, 1.7]],
+ [["Twenty-six.", 0.95, 0.25], ["Follow TutorDA for tomorrow's method killer.", 1.04, 0]]
+]

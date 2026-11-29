@@ -4174,3 +4174,87 @@ class PromoFlipbook3(ShortReel2):
         follow_card(self, P, FY, sub="JEE Main maths, made clear", cx=540)
         self.until(K.DUR)
         json.dump(getattr(self, "_events", []), open(os.path.join(KIT, "out", f"{self.EVENTS}_events.json"), "w"))
+
+
+class MethodKiller7B(ShortReel2):
+    """Method Killer #7 (29 Nov): JEE Main 2024, 29 Jan Shift 2. |P^-1 A P - 2I| -> |A - 2I| = 69 = 3 x 23 -> 26.
+    Never find P^-1: 2I = P^-1(2I)P, so P^-1AP - 2I = P^-1(A - 2I)P, and |P^-1| cancels |P|. Condition shown: |P| = -24, not 0."""
+    EVENTS = "mk7b"; SERIES = "Method Killer #7"
+    CAP_PILL = True; CAP_Y = 1560; CAP_FS = 38; CAP_X = X(490)
+    def construct(self):
+        self.setup_common(); C, wt, S = K.C, K.wt, self.S
+        RD = "#E5484D"; P = lambda x, y: [X(x), Y(y), 0]
+        OFF = json.load(open(os.path.join(KIT, "topics/jee_mk7b/vo/offsets.json")))
+        self.add(self.hdr); lb = self.label(self.SERIES, False); self.add(lb)
+        self.add(Line(P(96, 318), P(870, 318), color=RULE, stroke_width=3))
+        # ---------- frame 0 ----------
+        title = VGroup(H("STOP FINDING", 96, INK), M(r"P^{-1}", 112, RD)).arrange(RIGHT, buff=px(22)); fitw(title, 700); title.move_to(P(490, 400))
+        pyq = tag("JEE Main 2024 · 29 Jan, Shift 2", 30, WHITE_, INK).next_to(title, DOWN, buff=px(16)).set_x(X(490))
+        mats = M(r"A=\begin{pmatrix}2&1&2\\6&2&11\\3&3&2\end{pmatrix},\quad P=\begin{pmatrix}1&2&0\\5&0&2\\7&1&5\end{pmatrix}", 56); fitw(mats, 720)
+        mats.next_to(pyq, DOWN, buff=px(30)).set_x(X(490))
+        ask = M(r"\text{Sum of prime factors of }\left|P^{-1}AP-2I\right|", 50); fitw(ask, 720); ask.next_to(mats, DOWN, buff=px(26)).set_x(X(490))
+        st = tag("School method", 32, WHITE_, GREY_P).next_to(ask, DOWN, buff=px(44)).set_x(X(490))
+        eqs = M(r"P^{-1}=\frac{\operatorname{adj}P}{|P|}\quad(9\text{ cofactors})", 54); fitw(eqs, 700); eqs.next_to(st, DOWN, buff=px(16)).set_x(X(490))
+        note = B("then multiply three matrices…", 36, GREY_P, SEMIBOLD).next_to(eqs, DOWN, buff=px(14))
+        school = VGroup(st, eqs, note)
+        ans = MathTex(r"\text{Sum}=", r"26", font_size=84, color=INK); ans[1].set_opacity(0)
+        card = RoundedRectangle(width=px(540), height=ans.height + px(100), corner_radius=0.28, fill_color=WHITE_, fill_opacity=1, stroke_color=TEAL, stroke_width=4)
+        ctag = tag("TutorDA way · no inverse", 34, WHITE_, TEAL)
+        card.next_to(note, DOWN, buff=px(70)).set_x(X(490)); ctag.move_to(card.get_top()); ans.move_to(card.get_center() + DOWN * px(8))
+        bl = RoundedRectangle(width=max(ans[1].width + px(24), px(110)), height=ans[1].height + px(22), corner_radius=0.08, fill_color="#FFF1E0", fill_opacity=1, stroke_width=0).move_to(ans[1])
+        blank = VGroup(bl, DashedVMobject(bl.copy().set_fill(opacity=0).set_stroke(OR, 4), num_dashes=22))
+        cardg = VGroup(card, ctag, ans, blank)
+        self.add(title, mats, ask, school, cardg)
+        x1 = Line(school.get_corner(UL) + LEFT * px(8), school.get_corner(DR) + RIGHT * px(8), color=RD, stroke_width=10)
+        x2 = Line(school.get_corner(DL) + LEFT * px(8), school.get_corner(UR) + RIGHT * px(8), color=RD, stroke_width=10)
+        self.until(wt(0, 0, -0.12)); self.ev("stamp")
+        self.play(Create(x1), Create(x2), school.animate.set_opacity(0.35), run_time=0.4, rate_func=EXPO)
+        self.play(Indicate(blank, color=OR, scale_factor=1.08), run_time=0.6)
+        self.until(wt(0, 4, 0.05)); self.ev("tick"); self.play(FadeIn(pyq, scale=1.1), run_time=0.3)
+        rf = tag("Every JEE student does this", 34, WHITE_, OR).move_to(st)
+        self.until(wt(0, 8, 0.08)); self.play(FadeIn(rf, scale=1.1), run_time=0.3)
+        # ---------- target layout after the wipe ----------
+        q = M(r"\left|P^{-1}AP-2I\right|", 76).move_to(P(490, 425))
+        r1 = M(r"2I=P^{-1}(2I)\,P", 62).next_to(q, DOWN, buff=px(44)).set_x(X(490))
+        why = M(r"\text{because }P^{-1}P=I", 44, GREY_P).next_to(r1, DOWN, buff=px(10)).set_x(X(490))
+        r2 = M(r"P^{-1}AP-2I=P^{-1}(A-2I)\,P", 62); fitw(r2, 720); r2.next_to(why, DOWN, buff=px(30)).set_x(X(490))
+        r3 = MathTex(r"|P^{-1}|", r"\,|A-2I|\,", r"|P|", r"=", r"|A-2I|", font_size=64, color=INK); fitw(r3, 720)
+        r3.next_to(r2, DOWN, buff=px(40)).set_x(X(490))
+        cond = B("works because |P| = −24, not 0", 36, INK, SEMIBOLD).next_to(r3, DOWN, buff=px(12)).set_x(X(490))
+        r4 = MathTex(r"|A-2I|=\begin{vmatrix}0&1&2\\6&0&11\\3&3&0\end{vmatrix}", r"=69", r"=3\times 23", font_size=58, color=INK); fitw(r4, 720)
+        r4.next_to(cond, DOWN, buff=px(40)).set_x(X(490))
+        cy = r4.get_bottom()[1] - px(40) - card.height / 2
+        # ---------- clip 1: rewrite ----------
+        self.until(C[1] - 0.45); self.ev("wipe")
+        self.play(FadeOut(VGroup(school, x1, x2, rf, mats, pyq), shift=DOWN * 0.2), FadeOut(title, shift=UP * 0.2),
+                  ReplacementTransform(ask, q), cardg.animate.move_to([X(490), cy, 0]), run_time=0.45, rate_func=EXPO)
+        self.until(wt(1, 0, 0.05)); self.ev("tick"); self.play(FadeIn(r1, shift=DOWN * 0.08), run_time=0.35)
+        self.until(wt(1, 3, 0.05)); self.play(FadeIn(why), run_time=0.3)
+        self.until(wt(1, 8, 0.05)); self.ev("stamp"); self.play(FadeIn(r2, shift=DOWN * 0.08), run_time=0.4)
+        self.play(Circumscribe(r2, color=OR, buff=px(6)), run_time=0.7)
+        # ---------- clip 2: determinants multiply, P^-1 cancels P ----------
+        self.until(wt(2, 0, 0.05)); self.ev("tick"); self.play(FadeIn(r3[0:3], shift=DOWN * 0.08), run_time=0.4)
+        k1 = Line(r3[0].get_corner(DL), r3[0].get_corner(UR), color=RD, stroke_width=7)
+        k2 = Line(r3[2].get_corner(DL), r3[2].get_corner(UR), color=RD, stroke_width=7)
+        self.until(wt(2, 5, 0.05)); self.ev("stamp"); self.play(Create(k1), Create(k2), r3[0].animate.set_opacity(0.4), r3[2].animate.set_opacity(0.4), run_time=0.4)
+        self.until(wt(2, 7, 0.05)); self.play(FadeIn(r3[3:], shift=LEFT * 0.1), FadeIn(cond, shift=UP * 0.05), run_time=0.4)
+        # ---------- clip 3: 69 = 3 x 23, your turn ----------
+        self.until(wt(3, 0, 0.05)); self.ev("tick"); self.play(FadeIn(r4[0], shift=DOWN * 0.08), run_time=0.4)
+        self.until(wt(3, 3, 0.05)); self.ev("tick"); self.play(FadeIn(r4[1], scale=1.15), run_time=0.3)
+        self.until(wt(3, 4, 0.05)); self.play(FadeIn(r4[2], scale=1.15), run_time=0.3)
+        self.until(wt(3, 7, 0.05)); self.play(Indicate(blank, color=OR, scale_factor=1.1), run_time=0.4)
+        T0 = C[3] + OFF[3][1] + 1.3; T1 = C[4] - 0.1
+        cnt = always_redraw(lambda: H(str(max(1, 3 - int((self.renderer.time - T0) / ((T1 - T0) / 3)))), 64, OR).move_to(bl))
+        self.until(T0); self.add(cnt)
+        # ---------- clip 4: reveal 26, follow ----------
+        self.until(T1); self.ev("stamp"); cnt.clear_updaters()
+        a2 = ans[1].copy().set_opacity(1).set_color(TEAL)
+        box = SurroundingRectangle(ans, buff=px(16), corner_radius=0.14, color=TEAL, stroke_width=6)
+        self.play(FadeOut(cnt), FadeOut(blank, scale=0.9), FadeIn(a2, scale=1.25), Create(box),
+                  Transform(ctag, tag("3 + 23 · zero cofactors", 34, WHITE_, TEAL).move_to(ctag)), run_time=0.45, rate_func=EXPO)
+        FY = next((y for y in range(900, 1560, 5) if Y(y) + px(85) < card.get_bottom()[1] - px(40)), 1500)
+        self.until(C[4] + OFF[4][1] - 0.15); self.ev("tick")
+        open(os.path.join(KIT,"out","mk7b_layout.txt"),"w").write(f"FY {FY} card_bottom_px {(Y(0)-card.get_bottom()[1])/px(1):.0f} r4_bottom {(Y(0)-r4.get_bottom()[1])/px(1):.0f} note_bottom {(Y(0)-note.get_bottom()[1])/px(1):.0f}\n")
+        follow_card(self, P, FY)
+        self.until(K.DUR)
+        json.dump(getattr(self, "_events", []), open(os.path.join(KIT, "out", f"{self.EVENTS}_events.json"), "w"))
