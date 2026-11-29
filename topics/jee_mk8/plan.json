@@ -1,0 +1,8 @@
+[
+ [["Stop taking log here.", 0.97, 0.2], ["JEE Main twenty twenty-five.", 1.06, 0.1], ["Every JEE student takes log, then differentiates.", 1.08, 0]],
+ [["The root makes it power x by two: one to the infinity.", 1.07, 0]],
+ [["Rule: base minus one, times the power, on top of e.", 1.05, 0.1], ["Because log of one plus u is almost u.", 1.07, 0]],
+ [["Base minus one is minus three over three x plus two.", 1.07, 0.1], ["Times x by two: minus a half.", 1.05, 0]],
+ [["The x squared terms give two by three.", 1.07, 0.1], ["So the answer is...?", 0.95, 1.7]],
+ [["Two by three root e.", 0.95, 0.25], ["Follow TutorDA for tomorrow's method killer.", 1.04, 0]]
+]

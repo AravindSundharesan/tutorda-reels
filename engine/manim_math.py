@@ -4258,3 +4258,96 @@ class MethodKiller7B(ShortReel2):
         follow_card(self, P, FY)
         self.until(K.DUR)
         json.dump(getattr(self, "_events", []), open(os.path.join(KIT, "out", f"{self.EVENTS}_events.json"), "w"))
+
+
+class MethodKiller8(ShortReel2):
+    """Method Killer #8 (30 Nov): JEE Main 2025, 23 Jan Shift 2. 1^inf form without log/L'Hopital:
+    lim f^g = e^{lim g(f-1)}; ((3x-1)/(3x+2))^{x/2} -> e^{-1/2}; rational part -> 2/3; answer 2/(3 sqrt e)."""
+    EVENTS = "mk8"; SERIES = "Method Killer #8"
+    CAP_PILL = True; CAP_Y = 1560; CAP_FS = 38; CAP_X = X(490)
+    def construct(self):
+        self.setup_common(); C, wt, S = K.C, K.wt, self.S
+        RD = "#E5484D"; P = lambda x, y: [X(x), Y(y), 0]
+        OFF = json.load(open(os.path.join(KIT, "topics/jee_mk8/vo/offsets.json")))
+        self.add(self.hdr); lb = self.label(self.SERIES, False); self.add(lb)
+        self.add(Line(P(96, 318), P(870, 318), color=RULE, stroke_width=3))
+        # ---------- frame 0 ----------
+        title = VGroup(H("STOP TAKING", 96, INK), M(r"\log", 112, RD)).arrange(RIGHT, buff=px(24)); fitw(title, 700); title.move_to(P(490, 400))
+        pyq = tag("JEE Main 2025 · 23 Jan, Shift 2", 30, WHITE_, INK).next_to(title, DOWN, buff=px(16)).set_x(X(490))
+        q0 = M(r"\lim_{x\to\infty}\frac{(2x^2-3x+5)\,(3x-1)^{x/2}}{(3x^2+5x+4)\sqrt{(3x+2)^{x}}}", 58); fitw(q0, 720)
+        q0.next_to(pyq, DOWN, buff=px(34)).set_x(X(490))
+        st = tag("School method", 32, WHITE_, GREY_P).next_to(q0, DOWN, buff=px(48)).set_x(X(490))
+        eqs = M(r"\ln L=\lim_{x\to\infty}\frac{x}{2}\,\ln\frac{3x-1}{3x+2}", 52); fitw(eqs, 700); eqs.next_to(st, DOWN, buff=px(16)).set_x(X(490))
+        note = B("then L'Hôpital, then e to that power…", 36, GREY_P, SEMIBOLD).next_to(eqs, DOWN, buff=px(14))
+        school = VGroup(st, eqs, note)
+        ans = MathTex(r"L=", r"2/(3\sqrt{e})", font_size=74, color=INK); ans[1].set_opacity(0)
+        card = RoundedRectangle(width=px(540), height=ans.height + px(96), corner_radius=0.28, fill_color=WHITE_, fill_opacity=1, stroke_color=TEAL, stroke_width=4)
+        ctag = tag("TutorDA way · no log", 34, WHITE_, TEAL)
+        card.next_to(note, DOWN, buff=px(64)).set_x(X(490)); ctag.move_to(card.get_top()); ans.move_to(card.get_center() + DOWN * px(8))
+        bl = RoundedRectangle(width=max(ans[1].width + px(24), px(110)), height=ans[1].height + px(18), corner_radius=0.08, fill_color="#FFF1E0", fill_opacity=1, stroke_width=0).move_to(ans[1])
+        blank = VGroup(bl, DashedVMobject(bl.copy().set_fill(opacity=0).set_stroke(OR, 4), num_dashes=26))
+        cardg = VGroup(card, ctag, ans, blank)
+        self.add(title, q0, school, cardg)
+        x1 = Line(school.get_corner(UL) + LEFT * px(8), school.get_corner(DR) + RIGHT * px(8), color=RD, stroke_width=10)
+        x2 = Line(school.get_corner(DL) + LEFT * px(8), school.get_corner(UR) + RIGHT * px(8), color=RD, stroke_width=10)
+        self.until(wt(0, 0, -0.12)); self.ev("stamp")
+        self.play(Create(x1), Create(x2), school.animate.set_opacity(0.35), run_time=0.4, rate_func=EXPO)
+        self.play(Indicate(blank, color=OR, scale_factor=1.08), run_time=0.6)
+        self.until(wt(0, 4, 0.05)); self.ev("tick"); self.play(FadeIn(pyq, scale=1.1), run_time=0.3)
+        rf = tag("Every JEE student does this", 34, WHITE_, OR).move_to(st)
+        self.until(wt(0, 8, 0.08)); self.play(FadeIn(rf, scale=1.1), run_time=0.3)
+        # ---------- target layout after the wipe ----------
+        r1 = M(r"\sqrt{(3x+2)^{x}}=(3x+2)^{x/2}", 60); fitw(r1, 680)
+        r2 = MathTex(r"L=\lim\frac{2x^2-3x+5}{3x^2+5x+4}\cdot", r"\left(\frac{3x-1}{3x+2}\right)^{x/2}", font_size=56, color=INK); fitw(r2, 720)
+        r2.move_to(P(490, 345)).align_to(P(0, 345), UP); r1.move_to(r2)
+        inf_t = M(r"1^{\infty}\ \text{form}", 40, WHITE_)
+        inf = VGroup(RoundedRectangle(width=inf_t.width + px(30), height=inf_t.height + px(16), corner_radius=0.12, fill_color=OR, fill_opacity=1, stroke_width=0), inf_t).next_to(r2[1], DOWN, buff=px(10))
+        r3 = MathTex(r"f^{g}", r"\;\to\; e^{\,g\,(f-1)}", font_size=80, color=INK)
+        r3.next_to(inf, DOWN, buff=px(26)).set_x(X(490))
+        r3n = B("f = base,  g = power", 30, GREY_P, SEMIBOLD).next_to(r3, DOWN, buff=px(6))
+        VGroup(r3, r3n).set_x(X(490))
+        rbox = SurroundingRectangle(VGroup(r3, r3n), buff=px(12), corner_radius=0.12, color=TEAL, stroke_width=4)
+        cond = B("only when base → 1 and power → ∞", 34, INK, SEMIBOLD).next_to(rbox, DOWN, buff=px(12)).set_x(X(490))
+        why = M(r"\text{because }\ln(1+u)\approx u", 44, GREY_P).next_to(cond, DOWN, buff=px(8)).set_x(X(490))
+        r5 = MathTex(r"\frac{x}{2}\cdot", r"\frac{-3}{3x+2}", r"\;\to\;", r"-\frac{1}{2}", font_size=56, color=INK).next_to(why, DOWN, buff=px(24)).set_x(X(490))
+        lb1 = B("base − 1", 30, GREY_P, SEMIBOLD).next_to(r5[1], DOWN, buff=px(8)); lb0 = B("× power", 30, GREY_P, SEMIBOLD).next_to(r5[0], DOWN, buff=px(8)).align_to(lb1, UP)
+        r6 = MathTex(r"\text{and }\ \frac{2x^2}{3x^2}", r"\;\to\;", r"\frac{2}{3}", font_size=56, color=INK).next_to(lb1, DOWN, buff=px(14)).set_x(X(490))
+        cy = r6.get_bottom()[1] - px(44) - card.height / 2
+        # ---------- clip 1: root -> power x/2, 1^inf ----------
+        self.until(C[1] - 0.45); self.ev("wipe")
+        self.play(FadeOut(VGroup(school, x1, x2, rf, pyq, title), shift=UP * 0.2), FadeOut(q0, shift=UP * 0.2),
+                  cardg.animate.move_to([X(490), cy, 0]), run_time=0.45, rate_func=EXPO)
+        self.until(wt(1, 1, 0.05)); self.ev("tick"); self.play(FadeIn(r1, shift=DOWN * 0.08), run_time=0.35)
+        self.until(wt(1, 4, 0.05)); self.play(Indicate(r1, color=OR, scale_factor=1.05), run_time=0.5)
+        self.until(wt(1, 8, 0.2)); self.ev("stamp"); self.play(ReplacementTransform(r1, r2), run_time=0.4, rate_func=EXPO)
+        self.play(FadeIn(inf, scale=1.1), Circumscribe(r2[1], color=OR, buff=px(4)), run_time=0.6)
+        # ---------- clip 2: the rule, condition, why ----------
+        self.until(wt(2, 0, 0.05)); self.ev("tick"); self.play(FadeIn(r3[0], shift=DOWN * 0.08), FadeIn(r3n), run_time=0.3)
+        self.until(wt(2, 1, 0.05)); self.play(FadeIn(r3[1], shift=LEFT * 0.08), Create(rbox), run_time=0.5)
+        self.until(wt(2, 10, 0.05)); self.play(FadeIn(cond, shift=UP * 0.05), run_time=0.3)
+        self.until(wt(2, 11, 0.05)); self.play(FadeIn(why, shift=UP * 0.05), run_time=0.35)
+        # ---------- clip 3: base - 1, times power ----------
+        self.until(wt(3, 0, 0.05)); self.ev("tick"); self.play(FadeIn(lb1, shift=UP * 0.05), run_time=0.3)
+        self.until(wt(3, 4, 0.05)); self.play(FadeIn(r5[1], shift=DOWN * 0.08), run_time=0.35)
+        self.until(wt(3, 11, 0.05)); self.ev("tick"); self.play(FadeIn(r5[0], shift=RIGHT * 0.08), FadeIn(lb0, shift=UP * 0.05), run_time=0.35)
+        self.until(wt(3, 15, 0.05)); self.play(FadeIn(r5[2]), FadeIn(r5[3].set_color(OR), scale=1.2), run_time=0.3)
+        # ---------- clip 4: 2/3, your turn ----------
+        self.until(wt(4, 1, 0.05)); self.ev("tick"); self.play(FadeIn(r6[0:2], shift=DOWN * 0.08), run_time=0.35)
+        self.until(wt(4, 5, 0.05)); self.play(FadeIn(r6[2].set_color(OR), scale=1.2), run_time=0.3)
+        self.until(wt(4, 8, 0.05)); self.play(Indicate(blank, color=OR, scale_factor=1.1), run_time=0.4)
+        T0 = C[4] + OFF[4][1] + 1.3; T1 = C[5] - 0.1
+        cnt = always_redraw(lambda: H(str(max(1, 3 - int((self.renderer.time - T0) / ((T1 - T0) / 3)))), 64, OR).move_to(bl))
+        self.until(T0); self.add(cnt)
+        # ---------- clip 5: reveal, follow ----------
+        self.until(T1); self.ev("stamp"); cnt.clear_updaters()
+        a2 = ans[1].copy().set_opacity(1).set_color(TEAL)
+        box = SurroundingRectangle(ans, buff=px(16), corner_radius=0.14, color=TEAL, stroke_width=6)
+        self.play(FadeOut(cnt), FadeOut(blank, scale=0.9), FadeIn(a2, scale=1.25), Create(box),
+                  Transform(ctag, tag("no log, no L'Hôpital", 34, WHITE_, TEAL).move_to(ctag)), run_time=0.45, rate_func=EXPO)
+        FY = next((y for y in range(900, 1660, 5) if Y(y) + px(85) < card.get_bottom()[1] - px(36)), 1640)
+        open(os.path.join(KIT, "out", "mk8_layout.txt"), "w").write(
+            f"FY {FY} card_bottom_px {(Y(0)-card.get_bottom()[1])/px(1):.0f} r6_bottom {(Y(0)-r6.get_bottom()[1])/px(1):.0f} note_bottom {(Y(0)-note.get_bottom()[1])/px(1):.0f}\n")
+        self.until(C[5] + OFF[5][1] - 0.15); self.ev("tick")
+        follow_card(self, P, FY)
+        self.until(K.DUR)
+        json.dump(getattr(self, "_events", []), open(os.path.join(KIT, "out", f"{self.EVENTS}_events.json"), "w"))

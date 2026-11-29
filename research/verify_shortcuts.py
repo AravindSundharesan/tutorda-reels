@@ -150,3 +150,18 @@ mk7b["prime_factors"] = s.factorint(69) == {3: 1, 23: 1} and 3 + 23 == 26
 mk7b["practice_comment"] = (P7.inv()*A7*P7 - s.eye(3)).det() == (A7 - s.eye(3)).det() == 25
 print("MK7 2024 PYQ checks:", "ALL OK" if all(mk7b.values()) else [k for k, v in mk7b.items() if not v])
 print("practice: |P^-1 A P - I| =", (A7 - s.eye(3)).det(), " |A - 3I| =", (A7 - 3*s.eye(3)).det())
+
+# ---- MK8: JEE Main 2025, 23 Jan Shift 2 (1^inf form) ----
+import sympy as _sp
+_x = _sp.symbols('x', positive=True)
+_L = _sp.limit((2*_x**2-3*_x+5)*(3*_x-1)**(_x/2)/((3*_x**2+5*_x+4)*_sp.sqrt((3*_x+2)**_x)), _x, _sp.oo)
+_rule = _sp.limit((_x/2)*((3*_x-1)/(3*_x+2)-1), _x, _sp.oo)
+_rat = _sp.limit((2*_x**2-3*_x+5)/(3*_x**2+5*_x+4), _x, _sp.oo)
+_ok8 = [_sp.simplify(_L - 2/(3*_sp.sqrt(_sp.E))) == 0, _rule == _sp.Rational(-1, 2), _rat == _sp.Rational(2, 3),
+        _sp.simplify((3*_x-1)/(3*_x+2) - 1 + 3/(3*_x+2)) == 0]
+import mpmath as _mp
+_num = (lambda t: (2*t**2-3*t+5)*_mp.power(3*t-1, t/2)/((3*t**2+5*t+4)*_mp.sqrt(_mp.power(3*t+2, t))))(_mp.mpf(10)**6)
+_ok8.append(abs(_num - 2/(3*_mp.sqrt(_mp.e))) < 1e-5)
+_pr = _sp.limit(((2*_x+1)/(2*_x-3))**_x, _x, _sp.oo)
+_ok8.append(_sp.simplify(_pr - _sp.E**2) == 0)
+print("MK8 2025 PYQ checks:", "ALL OK" if all(_ok8) else _ok8, "| L =", _L, "| practice ((2x+1)/(2x-3))^x ->", _pr)

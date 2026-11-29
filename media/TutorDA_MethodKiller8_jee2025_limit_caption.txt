@@ -1,0 +1,11 @@
+Send this to the friend who still takes log for every 1 to the power infinity limit.
+
+JEE Main 2025, 23 Jan, Shift 2: lim x→∞ of (2x² − 3x + 5)(3x − 1)^(x/2) / [(3x² + 5x + 4)√((3x + 2)^x)]. The school way is take log, then L'Hôpital, then raise e back.
+
+The TutorDA way: the root is just the power x/2, so the bracket ((3x − 1)/(3x + 2))^(x/2) is a 1^∞ limit. Base minus one is −3/(3x + 2). Times the power x/2, that goes to −1/2. The x² terms give 2/3. So the answer is 2/(3√e).
+
+The rule: f^g → e^(g(f − 1)), because ln(1 + u) ≈ u. It works only when the base goes to 1 and the power goes to infinity, so check the form first.
+
+Save it for your limits revision. Method Killer series, part 8, for JEE Main 2027.
+
+#JEE #JEEMain2027 #JEEMaths #Limits #Calculus
