@@ -1,0 +1,11 @@
+Send this to the friend who still solves for lambda to find a mirror image in a plane.
+
+JEE Main 2023, 11 April, Shift 1: (α, β, γ) is the image of P(2, 3, 5) in the plane 2x + y − 3z = 6. Find α + β + γ. The school way is to write the normal line through P, put it in the plane, solve for λ, find the foot, then double.
+
+The TutorDA way: write the plane as 2x + y − 3z − 6 = 0 and plug P in: 4 + 3 − 15 − 6 = −14. Divide by 2² + 1² + (−3)² = 14, so t = −1. That's how far you walk along the normal. Double it to cross the mirror: image = P − 2t·n = (2, 3, 5) + (4, 2, −6) = (6, 5, −1). So α + β + γ = 10.
+
+The rule: image = P − 2t·n, foot = P − t·n, with t = (ax₁ + by₁ + cz₁ + d)/(a² + b² + c²). Write the plane in "= 0" form first, or the sign of t goes wrong.
+
+Save it for your 3D geometry revision. Method Killer series, part 9, for JEE Main 2027.
+
+#JEE #JEEMain2027 #JEEMaths #3DGeometry #Vectors

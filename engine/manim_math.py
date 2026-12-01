@@ -4351,3 +4351,92 @@ class MethodKiller8(ShortReel2):
         follow_card(self, P, FY)
         self.until(K.DUR)
         json.dump(getattr(self, "_events", []), open(os.path.join(KIT, "out", f"{self.EVENTS}_events.json"), "w"))
+
+
+class MethodKiller9(ShortReel2):
+    """Method Killer #9 (1 Dec): JEE Main 2023, 11 Apr Shift 1. Image of P(2,3,5) in 2x+y-3z=6.
+    t = (ax1+by1+cz1+d)/(a^2+b^2+c^2) = -14/14 = -1; image = P - 2t n = (6,5,-1); sum 10."""
+    EVENTS = "mk9"; SERIES = "Method Killer #9"
+    CAP_PILL = True; CAP_Y = 1560; CAP_FS = 38; CAP_X = X(490)
+    def construct(self):
+        self.setup_common(); C, wt, S = K.C, K.wt, self.S
+        RD = "#E5484D"; P = lambda x, y: [X(x), Y(y), 0]
+        OFF = json.load(open(os.path.join(KIT, "topics/jee_mk9/vo/offsets.json")))
+        self.add(self.hdr); lb = self.label(self.SERIES, False); self.add(lb)
+        self.add(Line(P(96, 318), P(870, 318), color=RULE, stroke_width=3))
+        # ---------- frame 0 ----------
+        title = VGroup(H("STOP SOLVING FOR", 84, INK), M(r"\lambda", 112, RD)).arrange(RIGHT, buff=px(22)); fitw(title, 720); title.move_to(P(490, 400))
+        pyq = tag("JEE Main 2023 · 11 Apr, Shift 1", 30, WHITE_, INK).next_to(title, DOWN, buff=px(16)).set_x(X(490))
+        q0 = VGroup(M(r"\text{Image of }P(2,3,5)\text{ in the plane}", 52), M(r"2x+y-3z=6\ \text{ is }(\alpha,\beta,\gamma).", 52)).arrange(DOWN, buff=px(14))
+        fitw(q0, 720); q0.next_to(pyq, DOWN, buff=px(34)).set_x(X(490))
+        st = tag("School method", 32, WHITE_, GREY_P).next_to(q0, DOWN, buff=px(46)).set_x(X(490))
+        eqs = M(r"\frac{x-2}{2}=\frac{y-3}{1}=\frac{z-5}{-3}=\lambda", 52); fitw(eqs, 700); eqs.next_to(st, DOWN, buff=px(16)).set_x(X(490))
+        note = B("put in the plane, solve λ, find the foot, double…", 34, GREY_P, SEMIBOLD).next_to(eqs, DOWN, buff=px(14))
+        fitw(note, 680); school = VGroup(st, eqs, note)
+        ans = MathTex(r"\alpha+\beta+\gamma=", r"10", font_size=68, color=INK); ans[1].set_opacity(0)
+        card = RoundedRectangle(width=max(px(560), ans.width + px(110)), height=ans.height + px(96), corner_radius=0.28, fill_color=WHITE_, fill_opacity=1, stroke_color=TEAL, stroke_width=4)
+        ctag = tag("TutorDA way · no λ", 34, WHITE_, TEAL)
+        card.next_to(note, DOWN, buff=px(64)).set_x(X(490)); ctag.move_to(card.get_top()); ans.move_to(card.get_center() + DOWN * px(8))
+        bl = RoundedRectangle(width=max(ans[1].width + px(30), px(110)), height=ans[1].height + px(24), corner_radius=0.08, fill_color="#FFF1E0", fill_opacity=1, stroke_width=0).move_to(ans[1])
+        blank = VGroup(bl, DashedVMobject(bl.copy().set_fill(opacity=0).set_stroke(OR, 4), num_dashes=22))
+        cardg = VGroup(card, ctag, ans, blank)
+        self.add(title, q0, school, cardg)
+        x1 = Line(school.get_corner(UL) + LEFT * px(8), school.get_corner(DR) + RIGHT * px(8), color=RD, stroke_width=10)
+        x2 = Line(school.get_corner(DL) + LEFT * px(8), school.get_corner(UR) + RIGHT * px(8), color=RD, stroke_width=10)
+        self.until(wt(0, 0, -0.12)); self.ev("stamp")
+        self.play(Create(x1), Create(x2), school.animate.set_opacity(0.35), run_time=0.4, rate_func=EXPO)
+        self.play(Indicate(blank, color=OR, scale_factor=1.08), run_time=0.6)
+        self.until(wt(0, 4, 0.05)); self.ev("tick"); self.play(FadeIn(pyq, scale=1.1), run_time=0.3)
+        rf = tag("Every JEE student does this", 34, WHITE_, OR).move_to(st)
+        self.until(wt(0, 8, 0.08)); self.play(FadeIn(rf, scale=1.1), run_time=0.3)
+        # ---------- target layout after the wipe ----------
+        q = M(r"P(2,3,5),\quad 2x+y-3z-6=0", 62); fitw(q, 720); q.move_to(P(490, 345)).align_to(P(0, 345), UP)
+        qn = B("write the plane as  = 0  first", 32, GREY_P, SEMIBOLD).next_to(q, DOWN, buff=px(8))
+        r1 = MathTex(r"2(2)+3-3(5)-6", r"=-14", font_size=62, color=INK).next_to(qn, DOWN, buff=px(34)).set_x(X(490))
+        r2 = MathTex(r"2^2+1^2+(-3)^2", r"=14", font_size=62, color=INK).next_to(r1, DOWN, buff=px(22)).set_x(X(490))
+        r1.align_to(r2, LEFT)
+        l1 = VGroup(); l2 = VGroup(); g12 = VGroup(r1, r2); fitw(g12, 680); g12.next_to(qn, DOWN, buff=px(34)).set_x(X(490))
+        r3 = MathTex(r"t=\frac{-14}{14}", r"=-1", font_size=62, color=INK).next_to(r2, DOWN, buff=px(28)).set_x(X(490))
+        r3n = B("how far along the normal", 32, GREY_P, SEMIBOLD).next_to(r3, DOWN, buff=px(8))
+        r4 = MathTex(r"(\alpha,\beta,\gamma)", r"=P-2t\,\vec n", r"=P+2\vec n", font_size=62, color=INK); fitw(r4, 670)
+        r4.next_to(r3n, DOWN, buff=px(30)).set_x(X(490))
+        rbox = SurroundingRectangle(r4, buff=px(12), corner_radius=0.12, color=TEAL, stroke_width=4)
+        r4n = B("double t to cross the mirror", 34, INK, SEMIBOLD).next_to(rbox, DOWN, buff=px(8))
+        r5 = MathTex(r"=(2,3,5)+(4,2,-6)", r"=(6,5,-1)", font_size=60, color=INK); fitw(r5, 690)
+        r5.next_to(r4n, DOWN, buff=px(28)).set_x(X(490))
+        cy = r5.get_bottom()[1] - px(44) - card.height / 2
+        # ---------- clip 1: plug in, divide ----------
+        self.until(C[1] - 0.45); self.ev("wipe")
+        self.play(FadeOut(VGroup(school, x1, x2, rf, pyq, title), shift=UP * 0.2), ReplacementTransform(q0, q),
+                  cardg.animate.move_to([X(490), cy, 0]), run_time=0.45, rate_func=EXPO)
+        self.play(FadeIn(qn), run_time=0.25)
+        self.until(wt(1, 0, 0.05)); self.ev("tick"); self.play(FadeIn(r1[0], shift=DOWN * 0.08), FadeIn(l1), run_time=0.35)
+        self.until(wt(1, 6, 0.05)); self.play(FadeIn(r1[1].set_color(OR), scale=1.15), run_time=0.3)
+        self.until(wt(1, 8, 0.05)); self.ev("tick"); self.play(FadeIn(r2[0], shift=DOWN * 0.08), FadeIn(l2), run_time=0.35)
+        self.until(wt(1, 17, 0.05)); self.play(FadeIn(r2[1].set_color(OR), scale=1.15), run_time=0.3)
+        # ---------- clip 2: t = -1, double it ----------
+        self.until(wt(2, 0, 0.05)); self.ev("tick"); self.play(FadeIn(r3[0], shift=DOWN * 0.08), run_time=0.3)
+        self.until(wt(2, 1, 0.05)); self.play(FadeIn(r3[1], scale=1.15), run_time=0.3)
+        self.until(wt(2, 3, 0.05)); self.play(FadeIn(r3n, shift=UP * 0.05), run_time=0.3)
+        self.until(wt(2, 8, 0.05)); self.ev("stamp"); self.play(FadeIn(r4[0:2], shift=DOWN * 0.08), Create(rbox), FadeIn(r4n), run_time=0.45)
+        self.until(wt(2, 17, 0.05)); self.play(FadeIn(r4[2], shift=LEFT * 0.08), run_time=0.35)
+        # ---------- clip 3: add, sum ----------
+        self.until(wt(3, 0, 0.05)); self.ev("tick"); self.play(FadeIn(r5[0], shift=DOWN * 0.08), run_time=0.35)
+        self.until(wt(3, 8, 0.05)); self.play(FadeIn(r5[1].set_color(OR), scale=1.12), run_time=0.35)
+        self.until(wt(3, 13, 0.05)); self.play(Indicate(blank, color=OR, scale_factor=1.1), run_time=0.4)
+        T0 = C[3] + OFF[3][2] + 1.3 if len(OFF[3]) > 2 else C[3] + OFF[3][1] + 1.3; T1 = C[4] - 0.1
+        cnt = always_redraw(lambda: H(str(max(1, 3 - int((self.renderer.time - T0) / ((T1 - T0) / 3)))), 64, OR).move_to(bl))
+        self.until(T0); self.add(cnt)
+        # ---------- clip 4: reveal 10, follow ----------
+        self.until(T1); self.ev("stamp"); cnt.clear_updaters()
+        a2 = ans[1].copy().set_opacity(1).set_color(TEAL)
+        box = SurroundingRectangle(ans, buff=px(16), corner_radius=0.14, color=TEAL, stroke_width=6)
+        self.play(FadeOut(cnt), FadeOut(blank, scale=0.9), FadeIn(a2, scale=1.25), Create(box),
+                  Transform(ctag, tag("6 + 5 − 1 · no λ needed", 34, WHITE_, TEAL).move_to(ctag)), run_time=0.45, rate_func=EXPO)
+        FY = next((y for y in range(900, 1660, 5) if Y(y) + px(85) < card.get_bottom()[1] - px(36)), 1640)
+        open(os.path.join(KIT, "out", "mk9_layout.txt"), "w").write(
+            f"FY {FY} card_bottom_px {(Y(0)-card.get_bottom()[1])/px(1):.0f} r5_bottom {(Y(0)-r5.get_bottom()[1])/px(1):.0f} note_bottom {(Y(0)-note.get_bottom()[1])/px(1):.0f} T0 {T0:.2f} T1 {T1:.2f}\n")
+        self.until(C[4] + OFF[4][1] - 0.15); self.ev("tick")
+        follow_card(self, P, FY)
+        self.until(K.DUR)
+        json.dump(getattr(self, "_events", []), open(os.path.join(KIT, "out", f"{self.EVENTS}_events.json"), "w"))

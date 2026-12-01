@@ -1,0 +1,7 @@
+[
+ [["Stop solving for lambda.", 0.97, 0.2], ["JEE Main twenty twenty-three.", 1.06, 0.1], ["Every JEE student writes the normal line first.", 1.08, 0]],
+ [["Plug the point into the plane: minus fourteen.", 1.05, 0.1], ["Divide by two squared plus one plus three squared, fourteen.", 1.06, 0]],
+ [["That's minus one: how far along the normal.", 1.06, 0.1], ["Double it to cross the mirror: the image is P plus twice the normal.", 1.06, 0]],
+ [["Two, three, five, plus four, two, minus six.", 1.05, 0.1], ["That's six, five, minus one.", 1.05, 0.1], ["So the sum is...?", 0.95, 1.7]],
+ [["Ten.", 0.95, 0.25], ["Follow TutorDA for tomorrow's method killer.", 1.04, 0]]
+]

@@ -165,3 +165,15 @@ _ok8.append(abs(_num - 2/(3*_mp.sqrt(_mp.e))) < 1e-5)
 _pr = _sp.limit(((2*_x+1)/(2*_x-3))**_x, _x, _sp.oo)
 _ok8.append(_sp.simplify(_pr - _sp.E**2) == 0)
 print("MK8 2025 PYQ checks:", "ALL OK" if all(_ok8) else _ok8, "| L =", _L, "| practice ((2x+1)/(2x-3))^x ->", _pr)
+
+# ---- MK9: JEE Main 2023, 11 Apr Shift 1: image of P(2,3,5) in 2x+y-3z=6 ----
+import sympy as _sp9
+_P = _sp9.Matrix([2, 3, 5]); _n = _sp9.Matrix([2, 1, -3]); _d = -6
+_val = (_n.T * _P)[0] + _d; _t = _sp9.Rational(_val, (_n.T * _n)[0])
+_img = _P - 2 * _t * _n; _foot = _P - _t * _n
+# school way: line P + lam*n meets plane, solve lam, image = P + 2*lam*n
+_lam = _sp9.symbols('lam'); _sol = _sp9.solve((_n.T * (_P + _lam * _n))[0] + _d, _lam)[0]
+_ok9 = [_val == -14, (_n.T*_n)[0] == 14, _t == -1, list(_img) == [6, 5, -1], sum(_img) == 10,
+        list(_P + 2*_sol*_n) == [6, 5, -1], (_n.T * _foot)[0] + _d == 0, list(_foot) == [4, 4, 2],
+        (_img + _P)/2 == _foot]
+print("MK9 2023 PYQ checks:", "ALL OK" if all(_ok9) else _ok9, "| image", list(_img), "| foot (practice)", list(_foot))
