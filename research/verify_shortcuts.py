@@ -187,3 +187,14 @@ _pr = _s10.N(_s10.cos(_s10.pi/7)*_s10.cos(2*_s10.pi/7)*_s10.cos(4*_s10.pi/7), 30
 _ok10 = [_id == 0 or abs(_s10.N(_id.subs(_A, 0.37))) < 1e-12, abs(_v - _s10.Rational(1, 8)) < 1e-25,
          abs(_s10.N(_s10.sin(8*_s10.pi/9) - _s10.sin(_s10.pi/9))) < 1e-25, abs(_pr + _s10.Rational(1, 8)) < 1e-25]
 print("MK10 checks:", "ALL OK" if all(_ok10) else _ok10, "| cos20cos40cos80 =", _s10.nsimplify(_v), "| practice cos(pi/7)cos(2pi/7)cos(4pi/7) =", _s10.nsimplify(_pr))
+
+# ---- MK10 (PYQ): JEE Main 2026, 23 Jan Shift 2: least value of cos^2 t - 6 sin t cos t + 3 sin^2 t + 2 ----
+import sympy as _s11, numpy as _np11
+_t = _s11.symbols('t', real=True)
+_f = _s11.cos(_t)**2 - 6*_s11.sin(_t)*_s11.cos(_t) + 3*_s11.sin(_t)**2 + 2
+_g = 4 - _s11.cos(2*_t) - 3*_s11.sin(2*_t)
+_tt = _np11.linspace(0, 2*_np11.pi, 400001)
+_fv = _s11.lambdify(_t, _f, 'numpy')(_tt)
+_ok11 = [_s11.simplify(_s11.expand_trig(_f - _g)) == 0, abs(_fv.min() - (4 - _np11.sqrt(10))) < 1e-8,
+         abs(_fv.max() - (4 + _np11.sqrt(10))) < 1e-8]
+print("MK10 PYQ checks:", "ALL OK" if all(_ok11) else _ok11, "| min", _fv.min(), "= 4 - sqrt10 =", 4 - _np11.sqrt(10), "| max (practice)", _fv.max())

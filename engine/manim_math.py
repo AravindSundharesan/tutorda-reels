@@ -4528,3 +4528,86 @@ class MethodKiller10(ShortReel2):
         follow_card(self, P, FY)
         self.until(K.DUR)
         json.dump(getattr(self, "_events", []), open(os.path.join(KIT, "out", f"{self.EVENTS}_events.json"), "w"))
+
+
+class MethodKiller10P(ShortReel2):
+    """Method Killer #10 (2 Dec), past-paper version: JEE Main 2026, 23 Jan Shift 2.
+    Least value of cos^2 t - 6 sin t cos t + 3 sin^2 t + 2 = 4 - cos 2t - 3 sin 2t >= 4 - sqrt(10).
+    Short format: one-line frame 0, comment ask before the reveal, share ask after it."""
+    EVENTS = "mk10p"; SERIES = "Method Killer #10"
+    CAP_PILL = True; CAP_Y = 1560; CAP_FS = 38; CAP_X = X(490)
+    def construct(self):
+        self.setup_common(); C, wt, S = K.C, K.wt, self.S
+        RD = "#E5484D"; P = lambda x, y: [X(x), Y(y), 0]
+        OFF = json.load(open(os.path.join(KIT, "topics/jee_mk10p/vo/offsets.json")))
+        self.add(self.hdr); lb = self.label(self.SERIES, False); self.add(lb)
+        self.add(Line(P(96, 318), P(870, 318), color=RULE, stroke_width=3))
+        # ---------- frame 0 ----------
+        title = VGroup(H("STOP", 92, RD), H("DIFFERENTIATING", 92, INK)).arrange(RIGHT, buff=px(22)); fitw(title, 720); title.move_to(P(490, 410))
+        pyq = tag("JEE Main 2026 · 23 Jan, Shift 2", 30, WHITE_, INK).next_to(title, DOWN, buff=px(16)).set_x(X(490))
+        qe = M(r"\cos^2\theta-6\sin\theta\cos\theta+3\sin^2\theta+2", 68); fitw(qe, 720)
+        q = VGroup(B("Least value of", 46, INK, SEMIBOLD), qe).arrange(DOWN, buff=px(16)); q.next_to(pyq, DOWN, buff=px(44)).set_x(X(490))
+        st = tag("School method", 32, WHITE_, GREY_P).next_to(q, DOWN, buff=px(56)).set_x(X(490))
+        eqs = M(r"f'(\theta)=0\ \Rightarrow\ \tan 2\theta=3\ \Rightarrow\ \dots", 52); fitw(eqs, 700); eqs.next_to(st, DOWN, buff=px(16)).set_x(X(490))
+        note = B("then find sin and cos, plug back…", 36, GREY_P, SEMIBOLD).next_to(eqs, DOWN, buff=px(14))
+        school = VGroup(st, eqs, note)
+        ans = MathTex(r"\text{least}=", r"4-\sqrt{10}", font_size=70, color=INK); ans[1].set_opacity(0)
+        card = RoundedRectangle(width=min(px(700), max(px(540), ans.width + px(90))), height=ans.height + px(96), corner_radius=0.28, fill_color=WHITE_, fill_opacity=1, stroke_color=TEAL, stroke_width=4)
+        ctag = tag("TutorDA way · no calculus", 34, WHITE_, TEAL)
+        card.next_to(note, DOWN, buff=px(70)).set_x(X(490)); ctag.move_to(card.get_top()); ans.move_to(card.get_center() + DOWN * px(8))
+        bl = RoundedRectangle(width=ans[1].width + px(30), height=ans[1].height + px(24), corner_radius=0.08, fill_color="#FFF1E0", fill_opacity=1, stroke_width=0).move_to(ans[1])
+        blank = VGroup(bl, DashedVMobject(bl.copy().set_fill(opacity=0).set_stroke(OR, 4), num_dashes=26))
+        cardg = VGroup(card, ctag, ans, blank)
+        self.add(title, q, school, cardg)
+        x1 = Line(school.get_corner(UL) + LEFT * px(8), school.get_corner(DR) + RIGHT * px(8), color=RD, stroke_width=10)
+        x2 = Line(school.get_corner(DL) + LEFT * px(8), school.get_corner(UR) + RIGHT * px(8), color=RD, stroke_width=10)
+        self.until(wt(0, 0, -0.12)); self.ev("stamp")
+        self.play(Create(x1), Create(x2), school.animate.set_opacity(0.35), run_time=0.4, rate_func=EXPO)
+        self.play(Indicate(blank, color=OR, scale_factor=1.08), run_time=0.5)
+        self.until(wt(0, 3, 0.05)); self.ev("tick"); self.play(FadeIn(pyq, scale=1.1), run_time=0.3)
+        rf = tag("Every JEE student does this", 34, WHITE_, OR).move_to(st)
+        self.until(wt(0, 7, 0.08)); self.play(FadeIn(rf, scale=1.1), run_time=0.3)
+        # ---------- layout after the wipe ----------
+        q2 = M(r"\cos^2\theta-6\sin\theta\cos\theta+3\sin^2\theta+2", 64); fitw(q2, 700); q2.move_to(P(490, 345)).align_to(P(0, 345), UP)
+        r1 = MathTex(r"=4", r"-\cos 2\theta", r"-3\sin 2\theta", font_size=76, color=INK); fitw(r1, 700); r1.next_to(q2, DOWN, buff=px(36)).set_x(X(490))
+        r1n = M(r"\cos^2\theta=\tfrac{1+\cos2\theta}{2},\quad \sin^2\theta=\tfrac{1-\cos2\theta}{2}", 40, GREY_P); fitw(r1n, 680); r1n.next_to(r1, DOWN, buff=px(12)).set_x(X(490))
+        rule = M(r"a\cos x+b\sin x\ \ge\ -\sqrt{a^2+b^2}", 70); fitw(rule, 680)
+        rule.next_to(r1n, DOWN, buff=px(64)).set_x(X(490))
+        rbox = SurroundingRectangle(rule, buff=px(16), corner_radius=0.12, color=TEAL, stroke_width=4)
+        why = VGroup(B("why: a cos x + b sin x = √(a²+b²) · cos(x − α)", 34, GREY_P, SEMIBOLD), B("and cos never goes below −1", 34, GREY_P, SEMIBOLD)).arrange(DOWN, buff=px(4)); fitw(why, 700); why.next_to(rbox, DOWN, buff=px(10)).set_x(X(490))
+        r2 = MathTex(r"\sqrt{1^2+3^2}", r"=\sqrt{10}", font_size=80, color=INK).next_to(why, DOWN, buff=px(56)).set_x(X(490))
+        cy = r2.get_bottom()[1] - px(70) - card.height / 2
+        # ---------- clip 1: rewrite in 2 theta ----------
+        self.until(C[1] - 0.4); self.ev("wipe")
+        self.play(FadeOut(VGroup(school, x1, x2, rf, title, pyq), shift=UP * 0.2), ReplacementTransform(q, q2),
+                  cardg.animate.move_to([X(490), cy, 0]), run_time=0.45, rate_func=EXPO)
+        self.until(wt(1, 3, 0.05)); self.ev("tick"); self.play(FadeIn(r1n, shift=UP * 0.05), run_time=0.3)
+        self.until(wt(1, 5, 0.05)); self.play(FadeIn(r1[0], shift=DOWN * 0.08), run_time=0.3)
+        self.until(wt(1, 6, 0.05)); self.play(FadeIn(r1[1], shift=DOWN * 0.08), run_time=0.3)
+        self.until(wt(1, 10, 0.05)); self.play(FadeIn(r1[2], shift=DOWN * 0.08), run_time=0.3)
+        # ---------- clip 2: the swing rule, root ten, comment ask ----------
+        self.until(wt(2, 0, 0.05)); self.ev("stamp"); self.play(FadeIn(rule, shift=DOWN * 0.08), Create(rbox), run_time=0.5)
+        self.play(VGroup(r1[1], r1[2]).animate.set_color(OR), run_time=0.3)
+        self.until(wt(2, 9, 0.05)); self.play(FadeIn(why), run_time=0.3)
+        self.until(wt(2, 16, 0.05)); self.ev("tick"); self.play(FadeIn(r2[0], shift=DOWN * 0.08), run_time=0.3)
+        self.until(wt(2, 17, 0.05)); self.play(FadeIn(r2[1].set_color(OR), scale=1.15), run_time=0.3)
+        ask = tag("Comment your answer", 36, WHITE_, OR).next_to(card, DOWN, buff=px(26))
+        self.until(wt(2, 19, 0.05)); self.play(FadeIn(ask, scale=1.1), Indicate(blank, color=OR, scale_factor=1.08), run_time=0.4)
+        T0 = C[2] + OFF[2][2] + 1.0; T1 = C[3] - 0.1
+        cnt = always_redraw(lambda: H(str(max(1, 3 - int((self.renderer.time - T0) / ((T1 - T0) / 3)))), 72, OR).move_to(bl))
+        self.until(T0); self.add(cnt)
+        # ---------- clip 3: reveal, share, follow ----------
+        self.until(T1); self.ev("stamp"); cnt.clear_updaters()
+        a2 = ans[1].copy().set_opacity(1).set_color(TEAL)
+        box = SurroundingRectangle(ans, buff=px(16), corner_radius=0.14, color=TEAL, stroke_width=6)
+        share = tag("Send this to the friend who still differentiates", 32, WHITE_, INK); fitw(share, 720); share.move_to(ask)
+        self.play(FadeOut(cnt), FadeOut(blank, scale=0.9), FadeIn(a2, scale=1.25), Create(box), FadeOut(ask),
+                  Transform(ctag, tag("4 − √10 · no derivative", 34, WHITE_, TEAL).move_to(ctag)), run_time=0.45, rate_func=EXPO)
+        self.until(C[3] + OFF[3][1] - 0.05); self.ev("tick"); self.play(FadeIn(share, scale=1.08), run_time=0.3)
+        FY = next((y for y in range(900, 1660, 5) if Y(y) + px(85) < share.get_bottom()[1] - px(30)), 1640)
+        open(os.path.join(KIT, "out", "mk10p_layout.txt"), "w").write(
+            f"FY {FY} card_bottom_px {(Y(0)-card.get_bottom()[1])/px(1):.0f} share_bottom {(Y(0)-share.get_bottom()[1])/px(1):.0f} note_bottom {(Y(0)-note.get_bottom()[1])/px(1):.0f} T0 {T0:.2f} T1 {T1:.2f}\n")
+        self.until(C[3] + OFF[3][2] - 0.15); self.ev("tick")
+        follow_card(self, P, FY)
+        self.until(K.DUR)
+        json.dump(getattr(self, "_events", []), open(os.path.join(KIT, "out", f"{self.EVENTS}_events.json"), "w"))

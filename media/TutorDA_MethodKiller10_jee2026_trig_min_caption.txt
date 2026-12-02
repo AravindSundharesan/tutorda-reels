@@ -1,0 +1,11 @@
+Send this to the friend who still differentiates to find the least value of a trig expression.
+
+JEE Main 2026, 23 Jan, Shift 2: least value of cos²θ − 6 sinθ cosθ + 3 sin²θ + 2. The school way is f′(θ) = 0, tan 2θ = 3, then find sin and cos and plug back.
+
+The TutorDA way: write it in 2θ. It becomes 4 − cos 2θ − 3 sin 2θ. A cos x + B sin x can never go below −√(A² + B²), so here it never goes below −√(1 + 9) = −√10. The least value is 4 − √10.
+
+Why it works: a cos x + b sin x = √(a² + b²) · cos(x − α), and cos never goes below −1.
+
+Comment your answer before the reveal next time. Method Killer series, part 10, for JEE Main 2027.
+
+#JEE #JEEMain2027 #JEEMaths #Trigonometry #JEEMain2026
