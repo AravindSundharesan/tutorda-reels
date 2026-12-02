@@ -4440,3 +4440,91 @@ class MethodKiller9(ShortReel2):
         follow_card(self, P, FY)
         self.until(K.DUR)
         json.dump(getattr(self, "_events", []), open(os.path.join(KIT, "out", f"{self.EVENTS}_events.json"), "w"))
+
+
+class MethodKiller10(ShortReel2):
+    """Method Killer #10 (2 Dec): cos20 cos40 cos80 = 1/8 via cos A cos 2A cos 4A = sin 8A / (8 sin A).
+    New format from the 2 Dec reach review: ~22 s, one-line frame 0, comment ask before the reveal,
+    share ask spoken after the answer."""
+    EVENTS = "mk10"; SERIES = "Method Killer #10"
+    CAP_PILL = True; CAP_Y = 1560; CAP_FS = 38; CAP_X = X(490)
+    def construct(self):
+        self.setup_common(); C, wt, S = K.C, K.wt, self.S
+        RD = "#E5484D"; P = lambda x, y: [X(x), Y(y), 0]
+        OFF = json.load(open(os.path.join(KIT, "topics/jee_mk10/vo/offsets.json")))
+        self.add(self.hdr); lb = self.label(self.SERIES, False); self.add(lb)
+        self.add(Line(P(96, 318), P(870, 318), color=RULE, stroke_width=3))
+        # ---------- frame 0: one line the student recognises ----------
+        title = VGroup(H("STOP", 100, RD), H("EXPANDING", 100, INK)).arrange(RIGHT, buff=px(24)); fitw(title, 700); title.move_to(P(490, 410))
+        q = MathTex(r"\cos", r"20^\circ", r"\,\cos", r"40^\circ", r"\,\cos", r"80^\circ", font_size=96, color=INK); fitw(q, 720)
+        q.next_to(title, DOWN, buff=px(80)).set_x(X(490))
+        st = tag("School method", 32, WHITE_, GREY_P).next_to(q, DOWN, buff=px(60)).set_x(X(490))
+        eqs = M(r"2\cos A\cos B=\cos(A+B)+\cos(A-B)", 52); fitw(eqs, 700); eqs.next_to(st, DOWN, buff=px(16)).set_x(X(490))
+        note = B("twice, then simplify…", 36, GREY_P, SEMIBOLD).next_to(eqs, DOWN, buff=px(14))
+        school = VGroup(st, eqs, note)
+        ans = MathTex(r"=", r"\frac{1}{8}", font_size=96, color=INK); ans[1].set_opacity(0)
+        card = RoundedRectangle(width=px(500), height=ans.height + px(80), corner_radius=0.28, fill_color=WHITE_, fill_opacity=1, stroke_color=TEAL, stroke_width=4)
+        ctag = tag("TutorDA way · 3 seconds", 34, WHITE_, TEAL)
+        card.next_to(note, DOWN, buff=px(70)).set_x(X(490)); ctag.move_to(card.get_top()); ans.move_to(card.get_center() + DOWN * px(8))
+        bl = RoundedRectangle(width=max(ans[1].width + px(36), px(110)), height=ans[1].height + px(22), corner_radius=0.08, fill_color="#FFF1E0", fill_opacity=1, stroke_width=0).move_to(ans[1])
+        blank = VGroup(bl, DashedVMobject(bl.copy().set_fill(opacity=0).set_stroke(OR, 4), num_dashes=22))
+        cardg = VGroup(card, ctag, ans, blank)
+        self.add(title, q, school, cardg)
+        x1 = Line(school.get_corner(UL) + LEFT * px(8), school.get_corner(DR) + RIGHT * px(8), color=RD, stroke_width=10)
+        x2 = Line(school.get_corner(DL) + LEFT * px(8), school.get_corner(UR) + RIGHT * px(8), color=RD, stroke_width=10)
+        self.until(wt(0, 0, -0.12)); self.ev("stamp")
+        self.play(Create(x1), Create(x2), school.animate.set_opacity(0.35), run_time=0.4, rate_func=EXPO)
+        self.play(Indicate(blank, color=OR, scale_factor=1.08), run_time=0.5)
+        rf = tag("Every JEE student does this", 34, WHITE_, OR).move_to(st)
+        self.until(wt(0, 3, 0.08)); self.play(FadeIn(rf, scale=1.1), run_time=0.3)
+        # ---------- layout after the wipe ----------
+        q2 = q.copy().scale(0.92).move_to(P(490, 400))
+        rb = SurroundingRectangle(M(r"\cos A\cos 2A\cos 4A=\frac{\sin 8A}{8\sin A}", 68), buff=0)
+        rule = M(r"\cos A\cos 2A\cos 4A=\frac{\sin 8A}{8\sin A}", 68); fitw(rule, 680)
+        dbl = tag("angles keep doubling", 34, WHITE_, OR)
+        # x2 labels between the angles (placed relative to q2)
+        def mid(a, b): return (a.get_center() + b.get_center()) / 2
+        # ---------- clip 1: doubling, the rule ----------
+        self.until(C[1] - 0.4); self.ev("wipe")
+        self.play(FadeOut(VGroup(school, x1, x2, rf, title), shift=UP * 0.2), Transform(q, q2), run_time=0.45, rate_func=EXPO)
+        k1 = B("×2", 34, OR, SEMIBOLD).move_to(mid(q[1], q[3]) + DOWN * px(70)); k2 = B("×2", 34, OR, SEMIBOLD).move_to(mid(q[3], q[5]) + DOWN * px(70))
+        dbl.next_to(VGroup(k1, k2), DOWN, buff=px(18)).set_x(X(490))
+        rule.next_to(dbl, DOWN, buff=px(44)).set_x(X(490))
+        rbox = SurroundingRectangle(rule, buff=px(16), corner_radius=0.12, color=TEAL, stroke_width=4)
+        why = VGroup(B("why: multiply by sin A, then", 34, GREY_P, SEMIBOLD), B("2 sin x cos x = sin 2x, three times", 34, GREY_P, SEMIBOLD)).arrange(DOWN, buff=px(4)); why.next_to(rbox, DOWN, buff=px(12)).set_x(X(490))
+        r_a = MathTex(r"\sin 160^\circ", r"\;/\;", r"8", r"\,\sin 20^\circ", font_size=72, color=INK).next_to(why, DOWN, buff=px(36)).set_x(X(490))
+        sn = M(r"\sin 160^\circ=\sin(180^\circ-20^\circ)=\sin 20^\circ", 44, GREY_P); fitw(sn, 700); sn.next_to(r_a, DOWN, buff=px(12)).set_x(X(490))
+        cy = sn.get_bottom()[1] - px(56) - card.height / 2
+        self.play(cardg.animate.move_to([X(490), cy, 0]), run_time=0.35)
+        self.until(wt(1, 3, 0.05)); self.play(FadeIn(dbl, scale=1.1), run_time=0.3)
+        self.until(wt(1, 4, 0.05)); self.ev("tick"); self.play(q[1].animate.set_color(OR), run_time=0.2)
+        self.until(wt(1, 5, 0.05)); self.play(q[3].animate.set_color(OR), FadeIn(k1, shift=UP * 0.05), run_time=0.25)
+        self.until(wt(1, 6, 0.05)); self.play(q[5].animate.set_color(OR), FadeIn(k2, shift=UP * 0.05), run_time=0.25)
+        self.until(wt(1, 7, 0.05)); self.ev("stamp"); self.play(FadeIn(rule, shift=DOWN * 0.08), Create(rbox), run_time=0.5)
+        self.play(FadeIn(why), run_time=0.3)
+        # ---------- clip 2: A = 20, cancel, comment ask ----------
+        self.until(wt(2, 0, 0.05)); self.ev("tick"); self.play(FadeIn(r_a, shift=DOWN * 0.08), run_time=0.35)
+        self.until(wt(2, 3, 0.05)); self.play(FadeIn(sn, shift=UP * 0.05), run_time=0.3)
+        s1 = Line(r_a[0].get_corner(DL), r_a[0].get_corner(UR), color=RD, stroke_width=7)
+        s2 = Line(r_a[3].get_corner(DL), r_a[3].get_corner(UR), color=RD, stroke_width=7)
+        self.until(wt(2, 7, 0.05)); self.ev("stamp"); self.play(Create(s1), Create(s2), r_a[0].animate.set_opacity(0.4), r_a[3].animate.set_opacity(0.4), run_time=0.35)
+        ask = tag("Comment your answer", 36, WHITE_, OR).next_to(card, DOWN, buff=px(26))
+        self.until(wt(2, 8, 0.05)); self.play(FadeIn(ask, scale=1.1), Indicate(blank, color=OR, scale_factor=1.1), run_time=0.4)
+        T0 = C[2] + OFF[2][1] + 1.2; T1 = C[3] - 0.1
+        cnt = always_redraw(lambda: H(str(max(1, 3 - int((self.renderer.time - T0) / ((T1 - T0) / 3)))), 72, OR).move_to(bl))
+        self.until(T0); self.add(cnt)
+        # ---------- clip 3: reveal, share, follow ----------
+        self.until(T1); self.ev("stamp"); cnt.clear_updaters()
+        a2 = ans[1].copy().set_opacity(1).set_color(TEAL)
+        box = SurroundingRectangle(ans, buff=px(16), corner_radius=0.14, color=TEAL, stroke_width=6)
+        share = tag("Send this to the friend who still expands", 32, WHITE_, INK).move_to(ask)
+        self.play(FadeOut(cnt), FadeOut(blank, scale=0.9), FadeIn(a2, scale=1.25), Create(box), FadeOut(ask),
+                  Transform(ctag, tag("no product-to-sum", 34, WHITE_, TEAL).move_to(ctag)), run_time=0.45, rate_func=EXPO)
+        self.until(C[3] + OFF[3][1] - 0.05); self.ev("tick"); self.play(FadeIn(share, scale=1.08), run_time=0.3)
+        FY = next((y for y in range(900, 1660, 5) if Y(y) + px(85) < share.get_bottom()[1] - px(30)), 1640)
+        open(os.path.join(KIT, "out", "mk10_layout.txt"), "w").write(
+            f"FY {FY} card_bottom_px {(Y(0)-card.get_bottom()[1])/px(1):.0f} share_bottom {(Y(0)-share.get_bottom()[1])/px(1):.0f} note_bottom {(Y(0)-note.get_bottom()[1])/px(1):.0f} T0 {T0:.2f} T1 {T1:.2f}\n")
+        self.until(C[3] + OFF[3][2] - 0.15); self.ev("tick")
+        follow_card(self, P, FY)
+        self.until(K.DUR)
+        json.dump(getattr(self, "_events", []), open(os.path.join(KIT, "out", f"{self.EVENTS}_events.json"), "w"))

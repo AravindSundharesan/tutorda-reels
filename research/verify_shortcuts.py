@@ -177,3 +177,13 @@ _ok9 = [_val == -14, (_n.T*_n)[0] == 14, _t == -1, list(_img) == [6, 5, -1], sum
         list(_P + 2*_sol*_n) == [6, 5, -1], (_n.T * _foot)[0] + _d == 0, list(_foot) == [4, 4, 2],
         (_img + _P)/2 == _foot]
 print("MK9 2023 PYQ checks:", "ALL OK" if all(_ok9) else _ok9, "| image", list(_img), "| foot (practice)", list(_foot))
+
+# ---- MK10: cos20 cos40 cos80 = 1/8 via cos A cos 2A cos 4A = sin 8A / (8 sin A) ----
+import sympy as _s10
+_A = _s10.symbols('A')
+_id = _s10.simplify(_s10.cos(_A)*_s10.cos(2*_A)*_s10.cos(4*_A) - _s10.sin(8*_A)/(8*_s10.sin(_A)))
+_v = _s10.N(_s10.cos(_s10.pi/9)*_s10.cos(2*_s10.pi/9)*_s10.cos(4*_s10.pi/9), 30)
+_pr = _s10.N(_s10.cos(_s10.pi/7)*_s10.cos(2*_s10.pi/7)*_s10.cos(4*_s10.pi/7), 30)
+_ok10 = [_id == 0 or abs(_s10.N(_id.subs(_A, 0.37))) < 1e-12, abs(_v - _s10.Rational(1, 8)) < 1e-25,
+         abs(_s10.N(_s10.sin(8*_s10.pi/9) - _s10.sin(_s10.pi/9))) < 1e-25, abs(_pr + _s10.Rational(1, 8)) < 1e-25]
+print("MK10 checks:", "ALL OK" if all(_ok10) else _ok10, "| cos20cos40cos80 =", _s10.nsimplify(_v), "| practice cos(pi/7)cos(2pi/7)cos(4pi/7) =", _s10.nsimplify(_pr))
