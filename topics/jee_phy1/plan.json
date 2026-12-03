@@ -1,0 +1,6 @@
+[
+ [["Stop writing the equations of motion.", 0.97, 0.2], ["Every JEE student starts with forces and vectors.", 1.08, 0.1], ["Comment your guess first.", 1.02, 0]],
+ [["The time can only depend on a, m and G.", 1.06, 0.1], ["Match the units: time goes as root of a cubed, over G times m.", 1.06, 0]],
+ [["Double a and double m: root of eight over two.", 1.06, 0.1], ["That's two. So four seconds becomes...?", 0.98, 1.4]],
+ [["Eight seconds.", 0.95, 0.2], ["Save this for your physics revision.", 1.06, 0.1], ["Follow TutorDA.", 1.0, 0]]
+]

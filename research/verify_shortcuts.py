@@ -204,3 +204,27 @@ _cnt = sum(1 for a in range(23) for b in range(23) for c in range(12) if a + b +
 _cnt20 = sum(1 for a in range(21) for b in range(21) for c in range(11) if a + b + 2*c == 20)
 _ok12 = [_cnt == 144, [22 - 2*c + 1 for c in range(12)] == list(range(23, 0, -2)), sum(range(1, 24, 2)) == 12**2, _cnt20 == 121]
 print("MK11 checks:", "ALL OK" if all(_ok12) else _ok12, "| a+b+2c=22 ->", _cnt, "| practice a+b+2c=20 ->", _cnt20)
+
+# ---- Physics #1: JEE Main 2025, 3 Apr Shift 1: three spheres collide after 4 s; side 2a, mass 2m -> 8 s ----
+import sympy as _sp13, numpy as _np13
+_x, _y, _z = _sp13.symbols('x y z')
+# T = G^x m^y a^z ; [G] = M^-1 L^3 T^-2
+_sol13 = _sp13.solve([-_x + _y, 3*_x + _z, -2*_x - 1], [_x, _y, _z])
+def _collapse_time(a, m, G=1.0, stop=0.05):
+    # point masses on an equilateral triangle; by symmetry each moves radially; r0 = a/sqrt3; stop when side = stop*a
+    r = a / _np13.sqrt(3); v = 0.0; t = 0.0; dt = 1e-5 * _np13.sqrt(a**3 / (G*m))
+    while r * _np13.sqrt(3) > stop * a:
+        s = r * _np13.sqrt(3); acc = -2 * G * m / s**2 * _np13.cos(_np13.pi/6)
+        v += acc * dt; r += v * dt; t += dt
+    return t
+_t1 = _collapse_time(1.0, 1.0); _t2 = _collapse_time(2.0, 2.0)
+_ok13 = [_sol13 == {_x: -_sp13.Rational(1, 2), _y: -_sp13.Rational(1, 2), _z: _sp13.Rational(3, 2)}, abs(_t2/_t1 - 2) < 1e-3,
+         abs(4 * _np13.sqrt(2**3 / 2) - 8) < 1e-12, abs(4 * _np13.sqrt(3**3 / 3) - 12) < 1e-12]
+print("PHY1 checks:", "ALL OK" if all(_ok13) else _ok13, "| exponents", _sol13, "| simulated ratio", round(_t2/_t1, 5), "| practice (3a, 3m) -> 12 s")
+
+# ---- Chemistry #1: JEE Main 2025, 29 Jan Shift 2: 16 -> 4 mg/mL in 12 months, first order; expiry at 50% -> 6 months ----
+import math as _m14
+_k = _m14.log(16/4) / 12; _thalf = _m14.log(2) / _k
+_t_prac = _m14.log(80/10) / (_m14.log(2) / 5)   # practice: t1/2 = 5 min, 80 -> 10
+_ok14 = [abs(_thalf - 6) < 1e-12, abs(16 * 0.5**(12/6) - 4) < 1e-12, abs(_t_prac - 15) < 1e-9]
+print("CHEM1 checks:", "ALL OK" if all(_ok14) else _ok14, "| t1/2 =", _thalf, "months | practice 80 -> 10 with t1/2 5 min:", _t_prac, "min")

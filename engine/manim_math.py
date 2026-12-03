@@ -4698,3 +4698,153 @@ class MethodKiller11(ShortReel2):
         follow_card(self, P, FY)
         self.until(K.DUR)
         json.dump(getattr(self, "_events", []), open(os.path.join(KIT, "out", f"{self.EVENTS}_events.json"), "w"))
+
+
+def _mk_card(ans_tex, label, fs=80):
+    ans = MathTex(*ans_tex, font_size=fs, color=INK); ans[-1].set_opacity(0)
+    card = RoundedRectangle(width=min(px(720), max(px(500), ans.width + px(110))), height=ans.height + px(96), corner_radius=0.28,
+                            fill_color=WHITE_, fill_opacity=1, stroke_color=TEAL, stroke_width=4)
+    ctag = tag(label, 34, WHITE_, TEAL)
+    return ans, card, ctag
+
+
+class _SubjectKiller(ShortReel2):
+    """Shared frame for the physics/chemistry Method Killers: frame 0 hook + school block crossed on 'Stop',
+    comment ask on the 'Comment' word, countdown, reveal, save tag, follow card."""
+    CAP_PILL = True; CAP_Y = 1560; CAP_FS = 38; CAP_X = X(490)
+    TOPIC = ""; CW = 14  # clip-0 word index of "Comment"
+    def frame0(self, title, pyq, top, school, ans_tex, label, ask_text="Comment your guess first"):
+        C, wt = K.C, K.wt; RD = "#E5484D"; P = lambda x, y: [X(x), Y(y), 0]
+        self.add(self.hdr); lb = self.label(self.SERIES, False); self.add(lb)
+        self.add(Line(P(96, 318), P(870, 318), color=RULE, stroke_width=3))
+        ans, card, ctag = _mk_card(ans_tex, label)
+        card.next_to(school, DOWN, buff=px(90)).set_x(X(490)); ctag.move_to(card.get_top()); ans.move_to(card.get_center() + DOWN * px(8))
+        bl = RoundedRectangle(width=ans[-1].width + px(34), height=ans[-1].height + px(24), corner_radius=0.08, fill_color="#FFF1E0", fill_opacity=1, stroke_width=0).move_to(ans[-1])
+        blank = VGroup(bl, DashedVMobject(bl.copy().set_fill(opacity=0).set_stroke(OR, 4), num_dashes=22))
+        cardg = VGroup(card, ctag, ans, blank)
+        self.add(title, pyq, top, school, cardg)
+        x1 = Line(school.get_corner(UL) + LEFT * px(8), school.get_corner(DR) + RIGHT * px(8), color=RD, stroke_width=10)
+        x2 = Line(school.get_corner(DL) + LEFT * px(8), school.get_corner(UR) + RIGHT * px(8), color=RD, stroke_width=10)
+        self.until(wt(0, 0, -0.12)); self.ev("stamp")
+        self.play(Create(x1), Create(x2), school.animate.set_opacity(0.35), run_time=0.4, rate_func=EXPO)
+        self.play(Indicate(blank, color=OR, scale_factor=1.08), run_time=0.5)
+        rf = tag("Every JEE student does this", 32, WHITE_, OR).move_to(school[0])
+        self.until(wt(0, self.EW, 0.08)); self.play(FadeIn(rf, scale=1.1), run_time=0.3)
+        ask = tag(ask_text, 38, WHITE_, OR).next_to(card, DOWN, buff=px(26))
+        self.until(wt(0, self.CW, 0.05)); self.ev("tick"); self.play(FadeIn(ask, scale=1.12), Indicate(blank, color=OR, scale_factor=1.08), run_time=0.4)
+        self._f0 = dict(ans=ans, card=card, ctag=ctag, bl=bl, blank=blank, cardg=cardg, x1=x1, x2=x2, rf=rf, ask=ask)
+    def wipe_to(self, cy, gone, extra=()):
+        f = self._f0
+        self.until(K.C[1] - 0.4); self.ev("wipe")
+        self.play(FadeOut(VGroup(*gone, f["x1"], f["x2"], f["rf"], f["ask"]), shift=UP * 0.2), *extra,
+                  f["cardg"].animate.move_to([X(490), cy, 0]), run_time=0.45, rate_func=EXPO)
+    def finale(self, OFF, new_label, save_text):
+        C = K.C; f = self._f0; P = lambda x, y: [X(x), Y(y), 0]
+        T0 = K.wt(2, len(K.WT[2]["words"]) - 1) + 0.75; T1 = C[3] - 0.1
+        bl = f["bl"]
+        cnt = always_redraw(lambda: H(str(max(1, 3 - int((self.renderer.time - T0) / ((T1 - T0) / 3)))), 72, OR).move_to(bl))
+        self.until(T0); self.add(cnt)
+        self.until(T1); self.ev("stamp"); cnt.clear_updaters()
+        ans = f["ans"]; a2 = ans[-1].copy().set_opacity(1).set_color(TEAL)
+        box = SurroundingRectangle(ans, buff=px(16), corner_radius=0.14, color=TEAL, stroke_width=6)
+        self.play(FadeOut(cnt), FadeOut(f["blank"], scale=0.9), FadeIn(a2, scale=1.25), Create(box),
+                  Transform(f["ctag"], tag(new_label, 34, WHITE_, TEAL).move_to(f["ctag"])), run_time=0.45, rate_func=EXPO)
+        save = tag(save_text, 34, WHITE_, INK).next_to(f["card"], DOWN, buff=px(26))
+        self.until(C[3] + OFF[3][1] - 0.05); self.ev("tick"); self.play(FadeIn(save, scale=1.08), run_time=0.3)
+        FY = next((y for y in range(900, 1660, 5) if Y(y) + px(85) < save.get_bottom()[1] - px(30)), 1640)
+        open(os.path.join(KIT, "out", f"{self.EVENTS}_layout.txt"), "w").write(
+            f"FY {FY} card_bottom_px {(Y(0)-f['card'].get_bottom()[1])/px(1):.0f} save_bottom {(Y(0)-save.get_bottom()[1])/px(1):.0f} T0 {T0:.2f} T1 {T1:.2f}\n")
+        self.until(C[3] + OFF[3][2] - 0.15); self.ev("tick")
+        follow_card(self, P, FY)
+        self.until(K.DUR)
+        json.dump(getattr(self, "_events", []), open(os.path.join(KIT, "out", f"{self.EVENTS}_events.json"), "w"))
+
+
+class PhysicsKiller1(_SubjectKiller):
+    """Physics #1: JEE Main 2025, 3 Apr Shift 1. Three spheres (mass m, triangle side a) collide after 4 s.
+    Side 2a, mass 2m -> T ~ sqrt(a^3/(Gm)) -> x2 -> 8 s."""
+    EVENTS = "phy1"; SERIES = "Method Killer · Physics"; CW = 14; EW = 6
+    def construct(self):
+        self.setup_common(); C, wt = K.C, K.wt; RD = "#E5484D"; P = lambda x, y: [X(x), Y(y), 0]
+        OFF = json.load(open(os.path.join(KIT, "topics/jee_phy1/vo/offsets.json")))
+        title = VGroup(H("STOP", 92, RD), H("WRITING EQUATIONS", 92, INK)).arrange(RIGHT, buff=px(20)); fitw(title, 720); title.move_to(P(490, 405))
+        pyq = tag("JEE Main 2025 · 3 Apr, Shift 1", 30, WHITE_, INK).next_to(title, DOWN, buff=px(16)).set_x(X(490))
+        # triangle diagram + question line
+        def tri(cx, cy, s, lab_a, lab_m):
+            pts = [np.array([X(cx), Y(cy) + px(s) * 0.577, 0]), np.array([X(cx) - px(s) / 2, Y(cy) - px(s) * 0.289, 0]), np.array([X(cx) + px(s) / 2, Y(cy) - px(s) * 0.289, 0])]
+            g = VGroup(Polygon(*pts, color=GREY_P, stroke_width=3))
+            for p_ in pts: g.add(Dot(p_, radius=px(16), color=TEAL))
+            g.add(M(lab_a, 40, INK).next_to(Line(pts[1], pts[2]), DOWN, buff=px(8)))
+            g.add(M(lab_m, 38, TEAL).next_to(pts[0], RIGHT, buff=px(14)))
+            return g
+        d1 = tri(300, 600, 170, r"a", r"m"); d2 = tri(680, 600, 260, r"2a", r"2m")
+        t1 = B("collide in 4 s", 36, INK, SEMIBOLD).next_to(d1, DOWN, buff=px(12)); t2 = B("collide in ?", 36, OR, SEMIBOLD).next_to(d2, DOWN, buff=px(12))
+        top = VGroup(d1, d2, t1, t2); top.next_to(pyq, DOWN, buff=px(30)).set_x(X(490))
+        st = tag("School method", 30, WHITE_, GREY_P)
+        note = B("forces from two spheres, resolve, integrate…", 34, GREY_P, SEMIBOLD); fitw(note, 660)
+        school = VGroup(st, note).arrange(DOWN, buff=px(12)).next_to(top, DOWN, buff=px(40)).set_x(X(490))
+        self.frame0(title, pyq, top, school, (r"T=", r"8\text{ s}"), "TutorDA way · units only")
+        # ---------- after the wipe ----------
+        small = MathTex(r"a,\,m:\ 4\text{ s}", r"\qquad 2a,\,2m:\ ?", font_size=66, color=INK); small[1].set_color(OR); fitw(small, 680); small.move_to(P(490, 345)).align_to(P(0, 345), UP)
+        r1 = MathTex(r"T", r"\ \text{depends only on}\ ", r"a,\ m,\ G", font_size=58, color=INK); fitw(r1, 680)
+        r1.next_to(small, DOWN, buff=px(30)).set_x(X(490))
+        rule = MathTex(r"T\ \propto\ \sqrt{\frac{a^3}{G\,m}}", font_size=72, color=INK).next_to(r1, DOWN, buff=px(36)).set_x(X(490))
+        rb = SurroundingRectangle(rule, buff=px(16), corner_radius=0.12, color=TEAL, stroke_width=4)
+        why = B("[G] = M⁻¹ L³ T⁻²: only this mix gives seconds", 32, GREY_P, SEMIBOLD); fitw(why, 680); why.next_to(rb, DOWN, buff=px(10)).set_x(X(490))
+        r3 = MathTex(r"\sqrt{\frac{2^3}{2}}", r"=2", font_size=64, color=INK).next_to(why, DOWN, buff=px(30)).set_x(X(490))
+        r4 = MathTex(r"\Rightarrow\ 4\text{ s}\times 2", font_size=64, color=INK).next_to(r3, RIGHT, buff=px(40))
+        VGroup(r3, r4).set_x(X(490))
+        cy = r3.get_bottom()[1] - px(60) - self._f0["card"].height / 2
+        self.wipe_to(cy, [school, title, pyq], extra=[ReplacementTransform(top, small)])
+        self.until(wt(1, 1, 0.05)); self.ev("tick"); self.play(FadeIn(r1[0:2], shift=DOWN * 0.06), run_time=0.3)
+        self.until(wt(1, 6, 0.05)); self.play(FadeIn(r1[2], shift=LEFT * 0.06), run_time=0.3)
+        self.until(wt(1, 13, 0.05)); self.ev("stamp"); self.play(FadeIn(rule, shift=DOWN * 0.08), Create(rb), run_time=0.5)
+        self.play(FadeIn(why), run_time=0.3)
+        self.until(wt(2, 0, 0.05)); self.ev("tick"); self.play(FadeIn(r3[0], shift=DOWN * 0.06), run_time=0.35)
+        self.until(wt(2, 10, 0.05)); self.play(FadeIn(r3[1].set_color(OR), scale=1.15), run_time=0.3)
+        self.until(wt(2, 12, 0.05)); self.play(FadeIn(r4, shift=LEFT * 0.06), Indicate(self._f0["blank"], color=OR, scale_factor=1.08), run_time=0.4)
+        self.finale(OFF, "2 × 4 s · no forces needed", "Save this for your physics revision")
+
+
+class ChemistryKiller1(_SubjectKiller):
+    """Chemistry #1: JEE Main 2025, 29 Jan Shift 2. Drug 16 -> 4 mg/mL in 12 months (first order),
+    useless at 50% decomposition -> 2 half-lives = 12 months -> t1/2 = 6 months."""
+    EVENTS = "chem1"; SERIES = "Method Killer · Chemistry"; CW = 19; EW = 6
+    def construct(self):
+        self.setup_common(); C, wt = K.C, K.wt; RD = "#E5484D"; P = lambda x, y: [X(x), Y(y), 0]
+        OFF = json.load(open(os.path.join(KIT, "topics/jee_chem1/vo/offsets.json")))
+        title = VGroup(H("STOP", 92, RD), H("USING THE LOG", 92, INK)).arrange(RIGHT, buff=px(20)); fitw(title, 720); title.move_to(P(490, 405))
+        pyq = tag("JEE Main 2025 · 29 Jan, Shift 2", 30, WHITE_, INK).next_to(title, DOWN, buff=px(16)).set_x(X(490))
+        qa = MathTex(r"16\ \to\ 4\ \text{mg/mL}", font_size=100, color=INK); fitw(qa, 700)
+        qb = B("in 12 months (first order). Useless at 50% decomposed.", 36, INK, SEMIBOLD); fitw(qb, 700)
+        qc = B("Expiry time?", 44, OR, SEMIBOLD)
+        top = VGroup(qa, qb, qc).arrange(DOWN, buff=px(14)).next_to(pyq, DOWN, buff=px(36)).set_x(X(490))
+        st = tag("School method", 30, WHITE_, GREY_P)
+        eq = M(r"k=\frac{2.303}{t}\log\frac{a}{a-x}", 44); note = B("find k, then t½ = 0.693 / k…", 34, GREY_P, SEMIBOLD)
+        school = VGroup(st, eq, note).arrange(DOWN, buff=px(10)).next_to(top, DOWN, buff=px(40)).set_x(X(490))
+        self.frame0(title, pyq, top, school, (r"t=", r"6\text{ months}"), "TutorDA way · count halvings")
+        # ---------- after the wipe ----------
+        qa2 = MathTex(r"16\ \to\ 4\ \text{mg/mL in 12 months}", font_size=64, color=INK); fitw(qa2, 700); qa2.move_to(P(490, 345)).align_to(P(0, 345), UP)
+        n16 = MathTex(r"16", font_size=110, color=INK); n8 = MathTex(r"8", font_size=110, color=INK); n4 = MathTex(r"4", font_size=110, color=INK)
+        chain = VGroup(n16, n8, n4).arrange(RIGHT, buff=px(170)).next_to(qa2, DOWN, buff=px(120)).set_x(X(490))
+        a1 = CurvedArrow(n16.get_top() + UP * px(10), n8.get_top() + UP * px(10), angle=-PI / 2.2, color=OR, stroke_width=6)
+        a2 = CurvedArrow(n8.get_top() + UP * px(10), n4.get_top() + UP * px(10), angle=-PI / 2.2, color=OR, stroke_width=6)
+        h1 = B("½", 40, OR, SEMIBOLD).next_to(a1, UP, buff=px(4)); h2 = B("½", 40, OR, SEMIBOLD).next_to(a2, UP, buff=px(4))
+        l1 = B("1 half-life", 30, GREY_P, SEMIBOLD).next_to(VGroup(n16, n8), DOWN, buff=px(14)); l2 = B("1 half-life", 30, GREY_P, SEMIBOLD).next_to(VGroup(n8, n4), DOWN, buff=px(14))
+        r2 = MathTex(r"2\,t_{1/2}=12\ \text{months}", font_size=66, color=INK).next_to(VGroup(l1, l2), DOWN, buff=px(40)).set_x(X(490))
+        rule = MathTex(r"50\%\ \text{decomposed}\ =\ 1\ t_{1/2}", font_size=64, color=INK); fitw(rule, 680)
+        rule.next_to(r2, DOWN, buff=px(44)).set_x(X(490))
+        rb = SurroundingRectangle(rule, buff=px(14), corner_radius=0.12, color=TEAL, stroke_width=4)
+        cond = B("first order: every half-life takes the same time", 32, INK, SEMIBOLD); fitw(cond, 680); cond.next_to(rb, DOWN, buff=px(10)).set_x(X(490))
+        cy = cond.get_bottom()[1] - px(60) - self._f0["card"].height / 2
+        self.wipe_to(cy, [school, title, pyq, qb, qc], extra=[ReplacementTransform(qa, qa2)])
+        self.until(wt(1, 0, 0.05)); self.ev("tick"); self.play(FadeIn(n16), FadeIn(n8), run_time=0.3)
+        self.play(Create(a1), FadeIn(h1), run_time=0.35)
+        self.until(wt(1, 4, 0.05)); self.play(FadeIn(l1), run_time=0.25)
+        self.until(wt(1, 6, 0.05)); self.ev("tick"); self.play(FadeIn(n4), Create(a2), FadeIn(h2), run_time=0.4)
+        self.until(wt(1, 10, 0.05)); self.play(FadeIn(l2), run_time=0.25)
+        self.until(wt(1, 12, 0.05)); self.play(FadeIn(r2, shift=DOWN * 0.06), run_time=0.35)
+        self.until(wt(2, 0, 0.05)); self.ev("stamp"); self.play(FadeIn(rule, shift=DOWN * 0.08), Create(rb), run_time=0.5)
+        self.until(wt(2, 4, 0.05)); self.play(FadeIn(cond), run_time=0.3)
+        self.until(wt(2, 7, 0.05)); self.play(Indicate(self._f0["blank"], color=OR, scale_factor=1.08), run_time=0.4)
+        self.finale(OFF, "12 ÷ 2 · no log needed", "Save this for your kinetics revision")

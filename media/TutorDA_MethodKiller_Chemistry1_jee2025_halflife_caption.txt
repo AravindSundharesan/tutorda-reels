@@ -1,0 +1,11 @@
+Comment your guess before you watch: a drug drops from 16 to 4 mg/mL in 12 months. When does it expire?
+
+JEE Main 2025, 29 January, Shift 2. The drug is useless once 50% has decomposed, and the decomposition is first order. The school way is k = (2.303/t) log(a/(a − x)), then t½ = 0.693/k.
+
+The TutorDA way: count the halvings. 16 to 8 is one half-life, 8 to 4 is another. So 12 months is two half-lives, and one half-life is 6 months. 50% decomposition is exactly one half-life, so the expiry time is 6 months.
+
+This works because in a first order reaction every half-life takes the same time, whatever the starting concentration.
+
+Method Killer series, chemistry part 1, for JEE Main 2027.
+
+#JEE #JEEMain2027 #JEEChemistry #ChemicalKinetics #HalfLife
