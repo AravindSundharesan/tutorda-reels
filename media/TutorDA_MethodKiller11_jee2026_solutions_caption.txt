@@ -6,6 +6,6 @@ The TutorDA way: fix c. Then a + b = n has n + 1 solutions, so c = 0, 1, …, 11
 
 The rule: 1 + 3 + 5 + … + (2n − 1) = n². Here 2c ≤ 22, so c goes from 0 to 11, which makes 12 odd numbers.
 
-Save this for your P&C revision. Method Killer series, part 11, for JEE Main 2027.
+Method Killer series, part 11, for JEE Main 2027.
 
 #JEE #JEEMain2027 #JEEMaths #PermutationsAndCombinations #JEEMain2026
