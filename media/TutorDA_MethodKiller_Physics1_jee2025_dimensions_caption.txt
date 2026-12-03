@@ -2,7 +2,7 @@ Comment your guess before you watch: three spheres collide in 4 s. Double the si
 
 JEE Main 2025, 3 April, Shift 1. Three identical spheres of mass m sit at the corners of an equilateral triangle of side a and collide after 4 s under gravity alone. The school way is forces from two spheres, resolve, then integrate the motion.
 
-The TutorDA way: the time can only depend on a, m and G. Matching units ([G] = M⁻¹ L³ T⁻²) gives T ∝ √(a³/(Gm)). Side 2a and mass 2m give √(8/2) = 2, so 4 s becomes 8 s.
+The TutorDA way: the time can only depend on a (the side), m (the mass of each sphere) and G (the gravitational constant). Matching units ([G] = M⁻¹ L³ T⁻²) gives T ∝ √(a³/(Gm)). Side 2a and mass 2m give √(8/2) = 2, so 4 s becomes 8 s.
 
 Dimensional analysis works when you know every quantity the answer can depend on. Here that's a, m and G, because only gravity acts.
 

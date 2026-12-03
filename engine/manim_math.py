@@ -4713,6 +4713,13 @@ class _SubjectKiller(ShortReel2):
     comment ask on the 'Comment' word, countdown, reveal, save tag, follow card."""
     CAP_PILL = True; CAP_Y = 1560; CAP_FS = 38; CAP_X = X(490)
     TOPIC = ""; CW = 14  # clip-0 word index of "Comment"
+    def label(self, s, dark):
+        g = super().label(s, dark)
+        logo_r = self.hdr.get_right()[0] if self.hdr.width < px(600) else X(330)
+        room = g.get_right()[0] - (logo_r + px(40))
+        if g.width > room:
+            r = g.get_right(); g.scale(room / g.width); g.move_to(g.get_center() + (r - g.get_right()))
+        return g
     def frame0(self, title, pyq, top, school, ans_tex, label, ask_text="Comment your guess first"):
         C, wt = K.C, K.wt; RD = "#E5484D"; P = lambda x, y: [X(x), Y(y), 0]
         self.add(self.hdr); lb = self.label(self.SERIES, False); self.add(lb)
@@ -4763,7 +4770,7 @@ class _SubjectKiller(ShortReel2):
 class PhysicsKiller1(_SubjectKiller):
     """Physics #1: JEE Main 2025, 3 Apr Shift 1. Three spheres (mass m, triangle side a) collide after 4 s.
     Side 2a, mass 2m -> T ~ sqrt(a^3/(Gm)) -> x2 -> 8 s."""
-    EVENTS = "phy1"; SERIES = "Method Killer · Physics"; CW = 14; EW = 6
+    EVENTS = "phy1"; SERIES = "Physics Killer #1"; CW = 14; EW = 6
     def construct(self):
         self.setup_common(); C, wt = K.C, K.wt; RD = "#E5484D"; P = lambda x, y: [X(x), Y(y), 0]
         OFF = json.load(open(os.path.join(KIT, "topics/jee_phy1/vo/offsets.json")))
@@ -4788,7 +4795,11 @@ class PhysicsKiller1(_SubjectKiller):
         small = MathTex(r"a,\,m:\ 4\text{ s}", r"\qquad 2a,\,2m:\ ?", font_size=66, color=INK); small[1].set_color(OR); fitw(small, 680); small.move_to(P(490, 345)).align_to(P(0, 345), UP)
         r1 = MathTex(r"T", r"\ \text{depends only on}\ ", r"a,\ m,\ G", font_size=58, color=INK); fitw(r1, 680)
         r1.next_to(small, DOWN, buff=px(30)).set_x(X(490))
-        rule = MathTex(r"T\ \propto\ \sqrt{\frac{a^3}{G\,m}}", font_size=72, color=INK).next_to(r1, DOWN, buff=px(36)).set_x(X(490))
+        lg1 = B("a = side", 40, GREY_P, SEMIBOLD); lg2 = B("m = mass of each sphere", 40, GREY_P, SEMIBOLD)
+        lg3 = B("G = gravitational constant (6.67 × 10⁻¹¹)", 40, GREY_P, SEMIBOLD); fitw(lg3, 680)
+        legend = VGroup(VGroup(lg1, lg2).arrange(RIGHT, buff=px(40)), lg3).arrange(DOWN, buff=px(10)); fitw(legend, 680)
+        legend.next_to(r1, DOWN, buff=px(14)).set_x(X(490))
+        rule = MathTex(r"T\ \propto\ \sqrt{\frac{a^3}{G\,m}}", font_size=72, color=INK).next_to(legend, DOWN, buff=px(34)).set_x(X(490))
         rb = SurroundingRectangle(rule, buff=px(16), corner_radius=0.12, color=TEAL, stroke_width=4)
         why = B("[G] = M⁻¹ L³ T⁻²: only this mix gives seconds", 32, GREY_P, SEMIBOLD); fitw(why, 680); why.next_to(rb, DOWN, buff=px(10)).set_x(X(490))
         r3 = MathTex(r"\sqrt{\frac{2^3}{2}}", r"=2", font_size=64, color=INK).next_to(why, DOWN, buff=px(30)).set_x(X(490))
@@ -4798,7 +4809,10 @@ class PhysicsKiller1(_SubjectKiller):
         self.wipe_to(cy, [school, title, pyq], extra=[ReplacementTransform(top, small)])
         self.until(wt(1, 1, 0.05)); self.ev("tick"); self.play(FadeIn(r1[0:2], shift=DOWN * 0.06), run_time=0.3)
         self.until(wt(1, 6, 0.05)); self.play(FadeIn(r1[2], shift=LEFT * 0.06), run_time=0.3)
-        self.until(wt(1, 13, 0.05)); self.ev("stamp"); self.play(FadeIn(rule, shift=DOWN * 0.08), Create(rb), run_time=0.5)
+        self.until(wt(1, 7, 0.05)); self.play(FadeIn(lg1, shift=UP * 0.04), run_time=0.25)
+        self.until(wt(1, 10, 0.05)); self.play(FadeIn(lg2, shift=UP * 0.04), run_time=0.25)
+        self.until(wt(1, 14, 0.05)); self.play(FadeIn(lg3, shift=UP * 0.04), run_time=0.25)
+        self.until(wt(1, 20, 0.05)); self.ev("stamp"); self.play(FadeIn(rule, shift=DOWN * 0.08), Create(rb), run_time=0.5)
         self.play(FadeIn(why), run_time=0.3)
         self.until(wt(2, 0, 0.05)); self.ev("tick"); self.play(FadeIn(r3[0], shift=DOWN * 0.06), run_time=0.35)
         self.until(wt(2, 10, 0.05)); self.play(FadeIn(r3[1].set_color(OR), scale=1.15), run_time=0.3)
@@ -4809,7 +4823,7 @@ class PhysicsKiller1(_SubjectKiller):
 class ChemistryKiller1(_SubjectKiller):
     """Chemistry #1: JEE Main 2025, 29 Jan Shift 2. Drug 16 -> 4 mg/mL in 12 months (first order),
     useless at 50% decomposition -> 2 half-lives = 12 months -> t1/2 = 6 months."""
-    EVENTS = "chem1"; SERIES = "Method Killer · Chemistry"; CW = 19; EW = 6
+    EVENTS = "chem1"; SERIES = "Chemistry Killer #1"; CW = 19; EW = 6
     def construct(self):
         self.setup_common(); C, wt = K.C, K.wt; RD = "#E5484D"; P = lambda x, y: [X(x), Y(y), 0]
         OFF = json.load(open(os.path.join(KIT, "topics/jee_chem1/vo/offsets.json")))
