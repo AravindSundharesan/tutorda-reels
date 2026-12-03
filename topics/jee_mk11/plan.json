@@ -1,0 +1,6 @@
+[
+ [["Stop listing cases.", 0.97, 0.2], ["Every JEE student counts them one by one.", 1.08, 0.1], ["Comment your guess first.", 1.02, 0]],
+ [["Fix the value of c. Then a plus b equals n has n plus one solutions.", 1.07, 0.1], ["So c equals zero gives twenty-three, then twenty-one, down to one.", 1.07, 0]],
+ [["That's the first twelve odd numbers.", 1.05, 0.1], ["They always add to twelve squared.", 1.05, 0.1], ["So the count is...?", 0.95, 1.4]],
+ [["One forty-four.", 0.95, 0.2], ["Save this for your P and C revision.", 1.06, 0.1], ["Follow TutorDA.", 1.0, 0]]
+]

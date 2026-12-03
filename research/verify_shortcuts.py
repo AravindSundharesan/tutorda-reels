@@ -198,3 +198,9 @@ _fv = _s11.lambdify(_t, _f, 'numpy')(_tt)
 _ok11 = [_s11.simplify(_s11.expand_trig(_f - _g)) == 0, abs(_fv.min() - (4 - _np11.sqrt(10))) < 1e-8,
          abs(_fv.max() - (4 + _np11.sqrt(10))) < 1e-8]
 print("MK10 PYQ checks:", "ALL OK" if all(_ok11) else _ok11, "| min", _fv.min(), "= 4 - sqrt10 =", 4 - _np11.sqrt(10), "| max (practice)", _fv.max())
+
+# ---- MK11: JEE Main 2026, 4 Apr Shift 2 (memory-based): non-negative solutions of a + b + 2c = 22 ----
+_cnt = sum(1 for a in range(23) for b in range(23) for c in range(12) if a + b + 2*c == 22)
+_cnt20 = sum(1 for a in range(21) for b in range(21) for c in range(11) if a + b + 2*c == 20)
+_ok12 = [_cnt == 144, [22 - 2*c + 1 for c in range(12)] == list(range(23, 0, -2)), sum(range(1, 24, 2)) == 12**2, _cnt20 == 121]
+print("MK11 checks:", "ALL OK" if all(_ok12) else _ok12, "| a+b+2c=22 ->", _cnt, "| practice a+b+2c=20 ->", _cnt20)

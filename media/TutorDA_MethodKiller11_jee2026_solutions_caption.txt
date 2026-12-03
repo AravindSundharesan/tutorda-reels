@@ -1,0 +1,11 @@
+Comment your guess before you watch: how many non-negative integer solutions does a + b + 2c = 22 have?
+
+JEE Main 2026, 4 April, Shift 2. The school way is to list all 12 cases of c and add them up by hand.
+
+The TutorDA way: fix c. Then a + b = n has n + 1 solutions, so c = 0, 1, …, 11 gives 23 + 21 + 19 + … + 1. Those are the first 12 odd numbers, and the first n odd numbers always add to n². So the count is 12² = 144.
+
+The rule: 1 + 3 + 5 + … + (2n − 1) = n². Here 2c ≤ 22, so c goes from 0 to 11, which makes 12 odd numbers.
+
+Save this for your P&C revision. Method Killer series, part 11, for JEE Main 2027.
+
+#JEE #JEEMain2027 #JEEMaths #PermutationsAndCombinations #JEEMain2026

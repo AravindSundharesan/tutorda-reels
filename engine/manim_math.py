@@ -4611,3 +4611,90 @@ class MethodKiller10P(ShortReel2):
         follow_card(self, P, FY)
         self.until(K.DUR)
         json.dump(getattr(self, "_events", []), open(os.path.join(KIT, "out", f"{self.EVENTS}_events.json"), "w"))
+
+
+class MethodKiller11(ShortReel2):
+    """Method Killer #11 (3 Dec): JEE Main 2026, 4 Apr Shift 2 (memory-based). Non-negative solutions of a + b + 2c = 22.
+    Fix c: a + b = n has n + 1 solutions -> 23 + 21 + ... + 1 = first 12 odd numbers = 12^2 = 144.
+    Format from the MK10 review: one big line at frame 0, comment ask at ~4 s, save ask after the reveal."""
+    EVENTS = "mk11"; SERIES = "Method Killer #11"
+    CAP_PILL = True; CAP_Y = 1560; CAP_FS = 38; CAP_X = X(490)
+    def construct(self):
+        self.setup_common(); C, wt, S = K.C, K.wt, self.S
+        RD = "#E5484D"; P = lambda x, y: [X(x), Y(y), 0]
+        OFF = json.load(open(os.path.join(KIT, "topics/jee_mk11/vo/offsets.json")))
+        self.add(self.hdr); lb = self.label(self.SERIES, False); self.add(lb)
+        self.add(Line(P(96, 318), P(870, 318), color=RULE, stroke_width=3))
+        # ---------- frame 0: one big line ----------
+        title = VGroup(H("STOP", 96, RD), H("LISTING CASES", 96, INK)).arrange(RIGHT, buff=px(22)); fitw(title, 720); title.move_to(P(490, 405))
+        pyq = tag("JEE Main 2026 · 4 Apr, Shift 2", 30, WHITE_, INK).next_to(title, DOWN, buff=px(16)).set_x(X(490))
+        q = MathTex(r"a+b+", r"2c", r"=22", font_size=130, color=INK); fitw(q, 700); q.next_to(pyq, DOWN, buff=px(46)).set_x(X(490))
+        qs = B("How many non-negative integer solutions?", 40, INK, SEMIBOLD); fitw(qs, 720); qs.next_to(q, DOWN, buff=px(18)).set_x(X(490))
+        st = tag("School method", 30, WHITE_, GREY_P).next_to(qs, DOWN, buff=px(44)).set_x(X(490))
+        note = B("list all 12 cases, then add them by hand…", 36, GREY_P, SEMIBOLD); fitw(note, 660); note.next_to(st, DOWN, buff=px(12)).set_x(X(490))
+        school = VGroup(st, note)
+        ans = MathTex(r"\text{count}=", r"144", font_size=84, color=INK); ans[1].set_opacity(0)
+        card = RoundedRectangle(width=min(px(720), ans.width + px(110)), height=ans.height + px(96), corner_radius=0.28, fill_color=WHITE_, fill_opacity=1, stroke_color=TEAL, stroke_width=4)
+        ctag = tag("TutorDA way · 5 seconds", 34, WHITE_, TEAL)
+        card.next_to(note, DOWN, buff=px(80)).set_x(X(490)); ctag.move_to(card.get_top()); ans.move_to(card.get_center() + DOWN * px(8))
+        bl = RoundedRectangle(width=ans[1].width + px(34), height=ans[1].height + px(24), corner_radius=0.08, fill_color="#FFF1E0", fill_opacity=1, stroke_width=0).move_to(ans[1])
+        blank = VGroup(bl, DashedVMobject(bl.copy().set_fill(opacity=0).set_stroke(OR, 4), num_dashes=22))
+        cardg = VGroup(card, ctag, ans, blank)
+        self.add(title, pyq, q, qs, school, cardg)
+        x1 = Line(school.get_corner(UL) + LEFT * px(8), school.get_corner(DR) + RIGHT * px(8), color=RD, stroke_width=10)
+        x2 = Line(school.get_corner(DL) + LEFT * px(8), school.get_corner(UR) + RIGHT * px(8), color=RD, stroke_width=10)
+        self.until(wt(0, 0, -0.12)); self.ev("stamp")
+        self.play(Create(x1), Create(x2), school.animate.set_opacity(0.35), run_time=0.4, rate_func=EXPO)
+        self.play(Indicate(blank, color=OR, scale_factor=1.08), run_time=0.5)
+        rf = tag("Every JEE student does this", 32, WHITE_, OR).move_to(st)
+        self.until(wt(0, 3, 0.08)); self.play(FadeIn(rf, scale=1.1), run_time=0.3)
+        ask = tag("Comment your guess first", 38, WHITE_, OR).next_to(card, DOWN, buff=px(26))
+        self.until(wt(0, 11, 0.05)); self.ev("tick"); self.play(FadeIn(ask, scale=1.12), Indicate(blank, color=OR, scale_factor=1.08), run_time=0.4)
+        # ---------- layout after the wipe ----------
+        q2 = MathTex(r"a+b+", r"2c", r"=22", font_size=92, color=INK); fitw(q2, 660); q2.move_to(P(490, 345)).align_to(P(0, 345), UP)
+        crng = M(r"2c\le 22\ \Rightarrow\ c=0,1,\dots,11", 44, GREY_P).next_to(q2, DOWN, buff=px(10)).set_x(X(490))
+        rule1 = M(r"a+b=n\ \ \Rightarrow\ \ n+1\ \text{solutions}", 62); fitw(rule1, 680)
+        rule1.next_to(crng, DOWN, buff=px(44)).set_x(X(490))
+        rb1 = SurroundingRectangle(rule1, buff=px(14), corner_radius=0.12, color=TEAL, stroke_width=4)
+        why1 = B("a = 0, 1, …, n, and then b is fixed", 32, GREY_P, SEMIBOLD).next_to(rb1, DOWN, buff=px(8)).set_x(X(490))
+        r2 = MathTex(r"23", r"+21", r"+19", r"+\dots", r"+1", font_size=72, color=INK); fitw(r2, 660); r2.next_to(why1, DOWN, buff=px(40)).set_x(X(490))
+        r2l = B("c = 0, 1, 2, …, 11", 30, GREY_P, SEMIBOLD).next_to(r2, DOWN, buff=px(6)).set_x(X(490))
+        odd = tag("first 12 odd numbers", 34, WHITE_, OR).next_to(r2l, DOWN, buff=px(14)).set_x(X(490))
+        rule2 = MathTex(r"1+3+\dots+(2n-1)=n^2", r"\ \Rightarrow\ 12^2", font_size=60, color=INK); fitw(rule2, 680)
+        rule2.next_to(odd, DOWN, buff=px(34)).set_x(X(490))
+        rb2 = SurroundingRectangle(rule2[0], buff=px(12), corner_radius=0.12, color=TEAL, stroke_width=4)
+        cy = rule2.get_bottom()[1] - px(64) - card.height / 2
+        # ---------- clip 1: fix c, n+1 rule, the list ----------
+        self.until(C[1] - 0.4); self.ev("wipe")
+        self.play(FadeOut(VGroup(school, x1, x2, rf, title, pyq, qs), shift=UP * 0.2), ReplacementTransform(q, q2), FadeOut(ask),
+                  cardg.animate.move_to([X(490), cy, 0]), run_time=0.45, rate_func=EXPO)
+        self.until(wt(1, 4, 0.05)); self.ev("tick"); self.play(q2[1].animate.set_color(OR), FadeIn(crng, shift=UP * 0.05), run_time=0.35)
+        self.until(wt(1, 6, 0.05)); self.ev("stamp"); self.play(FadeIn(rule1, shift=DOWN * 0.08), Create(rb1), run_time=0.45)
+        self.until(wt(1, 12, 0.05)); self.play(FadeIn(why1), run_time=0.3)
+        self.until(wt(1, 21, 0.05)); self.ev("tick"); self.play(FadeIn(r2[0], scale=1.15), FadeIn(r2l), run_time=0.3)
+        self.until(wt(1, 23, 0.05)); self.play(FadeIn(r2[1], shift=LEFT * 0.06), run_time=0.25)
+        self.play(FadeIn(r2[2], shift=LEFT * 0.06), run_time=0.2)
+        self.until(wt(1, 24, 0.05)); self.play(FadeIn(r2[3:], shift=LEFT * 0.06), run_time=0.3)
+        # ---------- clip 2: odd numbers -> 12^2, your turn ----------
+        self.until(wt(2, 3, 0.05)); self.ev("tick"); self.play(FadeIn(odd, scale=1.1), r2.animate.set_color(OR), run_time=0.35)
+        self.until(wt(2, 6, 0.05)); self.ev("stamp"); self.play(FadeIn(rule2[0], shift=DOWN * 0.08), Create(rb2), run_time=0.45)
+        self.until(wt(2, 10, 0.05)); self.play(FadeIn(rule2[1], scale=1.12), run_time=0.3)
+        self.until(wt(2, 12, 0.05)); self.play(Indicate(blank, color=OR, scale_factor=1.1), run_time=0.4)
+        T0 = C[2] + OFF[2][2] + 1.0; T1 = C[3] - 0.1
+        cnt = always_redraw(lambda: H(str(max(1, 3 - int((self.renderer.time - T0) / ((T1 - T0) / 3)))), 72, OR).move_to(bl))
+        self.until(T0); self.add(cnt)
+        # ---------- clip 3: reveal, save ask, follow ----------
+        self.until(T1); self.ev("stamp"); cnt.clear_updaters()
+        a2 = ans[1].copy().set_opacity(1).set_color(TEAL)
+        box = SurroundingRectangle(ans, buff=px(16), corner_radius=0.14, color=TEAL, stroke_width=6)
+        self.play(FadeOut(cnt), FadeOut(blank, scale=0.9), FadeIn(a2, scale=1.25), Create(box),
+                  Transform(ctag, tag("12² · no adding by hand", 34, WHITE_, TEAL).move_to(ctag)), run_time=0.45, rate_func=EXPO)
+        save = tag("Save this for your P&C revision", 34, WHITE_, INK).next_to(card, DOWN, buff=px(26))
+        self.until(C[3] + OFF[3][1] - 0.05); self.ev("tick"); self.play(FadeIn(save, scale=1.08), run_time=0.3)
+        FY = next((y for y in range(900, 1660, 5) if Y(y) + px(85) < save.get_bottom()[1] - px(30)), 1640)
+        open(os.path.join(KIT, "out", "mk11_layout.txt"), "w").write(
+            f"FY {FY} card_bottom_px {(Y(0)-card.get_bottom()[1])/px(1):.0f} save_bottom {(Y(0)-save.get_bottom()[1])/px(1):.0f} note_bottom {(Y(0)-note.get_bottom()[1])/px(1):.0f} T0 {T0:.2f} T1 {T1:.2f}\n")
+        self.until(C[3] + OFF[3][2] - 0.15); self.ev("tick")
+        follow_card(self, P, FY)
+        self.until(K.DUR)
+        json.dump(getattr(self, "_events", []), open(os.path.join(KIT, "out", f"{self.EVENTS}_events.json"), "w"))
