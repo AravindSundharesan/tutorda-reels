@@ -1,0 +1,11 @@
+Comment your guess before you watch: what is cos 20° · cos 40° · cos 80°?
+
+The school way is 2 cos A cos B = cos(A + B) + cos(A − B), twice, then a page of simplifying.
+
+The TutorDA way: the angles keep doubling, so cos A cos 2A cos 4A = sin 8A / (8 sin A). With A = 20°, that's sin 160° / (8 sin 20°), and sin 160° = sin 20°, so the answer is 1/8.
+
+Why it works: multiply by sin A, then 2 sin x cos x = sin 2x three times. It only works when each angle is double the one before, a trigonometry trick worth keeping for JEE.
+
+Method Killer series, part 12, for JEE Main 2027.
+
+#JEE #JEEMain2027 #JEEMaths #Trigonometry #MathsTricks
