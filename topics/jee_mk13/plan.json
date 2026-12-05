@@ -1,6 +1,60 @@
 [
- [["This JEE twenty twenty-six integral takes two seconds.", 1.0, 0.15], ["Comment your guess first.", 1.02, 0]],
- [["Ignore the cube root. Look only at the limits.", 1.05, 0.1], ["Swap x with its mirror, pi by four minus x: tan becomes cot.", 1.06, 0]],
- [["So the integrand plus its mirror is exactly one.", 1.05, 0.1], ["The answer is half the width: half of pi by six.", 1.05, 0.1], ["So it's...?", 0.95, 1.3]],
- [["Pi by twelve.", 0.95, 0.2], ["Send this to your maths teacher.", 1.06, 0.1], ["Follow TutorDA.", 1.0, 0]]
+ [
+  [
+   "This JEE twenty twenty-six integral takes two seconds.",
+   1.0,
+   0.15
+  ],
+  [
+   "Comment your guess first.",
+   1.02,
+   0
+  ]
+ ],
+ [
+  [
+   "Ignore the cube root. Look only at the limits.",
+   1.05,
+   0.1
+  ],
+  [
+   "Swap x with its mirror, pi by four minus x: tan becomes cot.",
+   1.06,
+   0
+  ]
+ ],
+ [
+  [
+   "So the integrand plus its mirror is exactly one.",
+   1.05,
+   0.1
+  ],
+  [
+   "The answer is half the width: half of pi by six.",
+   1.05,
+   0.1
+  ],
+  [
+   "So it's...?",
+   0.95,
+   1.3
+  ]
+ ],
+ [
+  [
+   "Pi by twelve.",
+   0.95,
+   0.2
+  ],
+  [
+   "Send this to your friend and mentor.",
+   1.06,
+   0.1
+  ],
+  [
+   "Follow TutorDA.",
+   1.0,
+   0
+  ]
+ ]
 ]

@@ -5021,7 +5021,7 @@ class MethodKiller13(ShortReel2):
         box = SurroundingRectangle(ans, buff=px(16), corner_radius=0.14, color=TEAL, stroke_width=6)
         self.play(FadeOut(cnt), FadeOut(blank, scale=0.9), FadeIn(a2, scale=1.25), Create(box),
                   Transform(ctag, tag("half the width · no substitution", 34, WHITE_, TEAL).move_to(ctag)), run_time=0.45, rate_func=EXPO)
-        share = tag("Send this to your maths teacher", 36, WHITE_, INK).next_to(card, DOWN, buff=px(26))
+        share = tag("Send this to your friend and mentor", 36, WHITE_, INK).next_to(card, DOWN, buff=px(26))
         self.until(C[3] + OFF[3][1] - 0.05); self.ev("tick"); self.play(FadeIn(share, scale=1.08), run_time=0.3)
         FY = next((y for y in range(900, 1660, 5) if Y(y) + px(85) < share.get_bottom()[1] - px(30)), 1640)
         open(os.path.join(KIT, "out", "mk13_layout.txt"), "w").write(
