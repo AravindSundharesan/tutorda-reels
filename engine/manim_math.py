@@ -4951,3 +4951,82 @@ class MethodKiller12(ShortReel2):
         follow_card(self, P, FY)
         self.until(K.DUR)
         json.dump(getattr(self, "_events", []), open(os.path.join(KIT, "out", f"{self.EVENTS}_events.json"), "w"))
+
+
+class MethodKiller13(ShortReel2):
+    """Method Killer #13 (5 Dec): JEE Main 2026, 23 Jan Shift 1, Q1.
+    int_{pi/24}^{5pi/24} dx/(1+cbrt(tan 2x)) = (b-a)/2 = pi/12, because f(x) + f(pi/4 - x) = 1.
+    Pattern break from MK10-12: payoff hook ("takes two seconds"), no school block, share ask to the teacher."""
+    EVENTS = "mk13"; SERIES = "Method Killer #13"
+    CAP_PILL = True; CAP_Y = 1560; CAP_FS = 38; CAP_X = X(490)
+    def construct(self):
+        self.setup_common(); C, wt = K.C, K.wt
+        RD = "#E5484D"; P = lambda x, y: [X(x), Y(y), 0]
+        OFF = json.load(open(os.path.join(KIT, "topics/jee_mk13/vo/offsets.json")))
+        self.add(self.hdr); lb = self.label(self.SERIES, False); self.add(lb)
+        self.add(Line(P(96, 318), P(870, 318), color=RULE, stroke_width=3))
+        # ---------- frame 0: the payoff promise ----------
+        title = VGroup(H("2-SECOND", 104, OR), H("INTEGRAL", 104, INK)).arrange(RIGHT, buff=px(24)); fitw(title, 720); title.move_to(P(490, 410))
+        pyq = tag("JEE Main 2026 · 23 Jan, Shift 1", 30, WHITE_, INK).next_to(title, DOWN, buff=px(18)).set_x(X(490))
+        q = MathTex(r"\int_{\pi/24}^{5\pi/24}", r"\frac{dx}{1+\sqrt[3]{\tan 2x}}", font_size=110, color=INK); fitw(q, 680)
+        q.next_to(pyq, DOWN, buff=px(56)).set_x(X(490))
+        ans = MathTex(r"=", r"\frac{\pi}{12}", font_size=76, color=INK); ans[1].set_opacity(0)
+        card = RoundedRectangle(width=px(460), height=ans.height + px(76), corner_radius=0.28, fill_color=WHITE_, fill_opacity=1, stroke_color=TEAL, stroke_width=4)
+        ctag = tag("TutorDA way · 2 seconds", 34, WHITE_, TEAL)
+        card.next_to(q, DOWN, buff=px(90)).set_x(X(490)); ctag.move_to(card.get_top()); ans.move_to(card.get_center() + DOWN * px(8))
+        bl = RoundedRectangle(width=ans[1].width + px(40), height=ans[1].height + px(22), corner_radius=0.08, fill_color="#FFF1E0", fill_opacity=1, stroke_width=0).move_to(ans[1])
+        blank = VGroup(bl, DashedVMobject(bl.copy().set_fill(opacity=0).set_stroke(OR, 4), num_dashes=24))
+        cardg = VGroup(card, ctag, ans, blank)
+        self.add(title, pyq, q, cardg)
+        self.until(wt(0, 0, -0.05)); self.ev("stamp"); self.play(Indicate(title[0], color=OR, scale_factor=1.06), run_time=0.45)
+        self.until(wt(0, 6, 0.05)); self.ev("tick"); self.play(Indicate(blank, color=OR, scale_factor=1.1), run_time=0.45)
+        ask = tag("Comment your guess first", 40, WHITE_, OR).next_to(card, DOWN, buff=px(28))
+        self.until(wt(0, 8, 0.05)); self.ev("tick"); self.play(FadeIn(ask, scale=1.12), run_time=0.35)
+        # ---------- layout after the wipe ----------
+        q2 = MathTex(r"\int_{\pi/24}^{5\pi/24}", r"\frac{dx}{1+\sqrt[3]{\tan 2x}}", font_size=84, color=INK); fitw(q2, 520)
+        q2.move_to(P(490, 352)).align_to(P(0, 352), UP)
+        rm = MathTex(r"x\ \to\ \tfrac{\pi}{4}-x", r"\qquad \tan 2x\ \to\ \cot 2x", font_size=56, color=INK); fitw(rm, 680)
+        rm.next_to(q2, DOWN, buff=px(16)).set_x(X(490))
+        rmn = M(r"\tfrac{\pi}{24}+\tfrac{5\pi}{24}=\tfrac{\pi}{4}\ \ (\text{the mirror})", 42, GREY_P); fitw(rmn, 680); rmn.next_to(rm, DOWN, buff=px(8)).set_x(X(490))
+        rs = MathTex(r"\frac{1}{1+\sqrt[3]{t}}+\frac{1}{1+\sqrt[3]{1/t}}", r"=1", font_size=60, color=INK); fitw(rs, 680)
+        rs.next_to(rmn, DOWN, buff=px(20)).set_x(X(490))
+        rule = MathTex(r"\int_a^b \frac{f}{f+\text{mirror}}\,dx", r"=\frac{b-a}{2}", font_size=62, color=INK); fitw(rule, 660)
+        rule.next_to(rs, DOWN, buff=px(30)).set_x(X(490))
+        rb = SurroundingRectangle(rule, buff=px(14), corner_radius=0.12, color=TEAL, stroke_width=4)
+        rw = MathTex(r"b-a=\tfrac{5\pi}{24}-\tfrac{\pi}{24}=\tfrac{\pi}{6}", r"\ \ \Rightarrow\ \tfrac12\cdot\tfrac{\pi}{6}", font_size=56, color=INK); fitw(rw, 680)
+        rw.next_to(rb, DOWN, buff=px(18)).set_x(X(490))
+        cy = rw.get_bottom()[1] - px(40) - card.height / 2
+        # ---------- clip 1: ignore the root, look at the limits, mirror ----------
+        self.until(C[1] - 0.4); self.ev("wipe")
+        self.play(FadeOut(VGroup(title, pyq, ask), shift=UP * 0.2), ReplacementTransform(q, q2),
+                  cardg.animate.move_to([X(490), cy, 0]), run_time=0.45, rate_func=EXPO)
+        self.until(wt(1, 0, 0.05)); self.ev("tick"); self.play(q2[1].animate.set_opacity(0.3), run_time=0.35)
+        self.until(wt(1, 8, 0.05)); self.play(q2[0].animate.set_color(OR), Indicate(q2[0], color=OR, scale_factor=1.05), run_time=0.45)
+        self.until(wt(1, 9, 0.05)); self.ev("tick"); self.play(FadeIn(rm[0], shift=DOWN * 0.06), q2[1].animate.set_opacity(1), run_time=0.35)
+        self.until(wt(1, 14, 0.05)); self.play(FadeIn(rmn), run_time=0.3)
+        self.until(wt(1, 19, 0.05)); self.play(FadeIn(rm[1], shift=LEFT * 0.06), run_time=0.35)
+        # ---------- clip 2: sum is one, half the width ----------
+        self.until(wt(2, 2, 0.05)); self.ev("tick"); self.play(FadeIn(rs[0], shift=DOWN * 0.06), run_time=0.35)
+        self.until(wt(2, 7, 0.05)); self.play(FadeIn(rs[1].set_color(OR), scale=1.2), run_time=0.3)
+        self.until(wt(2, 12, 0.05)); self.ev("stamp"); self.play(FadeIn(rule, shift=DOWN * 0.08), Create(rb), run_time=0.5)
+        self.until(wt(2, 15, 0.05)); self.play(FadeIn(rw[0], shift=DOWN * 0.06), run_time=0.35)
+        self.until(wt(2, 17, 0.05)); self.play(FadeIn(rw[1], shift=LEFT * 0.06), run_time=0.3)
+        self.until(wt(2, 20, 0.05)); self.play(Indicate(blank, color=OR, scale_factor=1.1), run_time=0.4)
+        T0 = K.wt(2, len(K.WT[2]["words"]) - 1) + 0.75; T1 = C[3] - 0.1
+        cnt = always_redraw(lambda: H(str(max(1, 3 - int((self.renderer.time - T0) / ((T1 - T0) / 3)))), 72, OR).move_to(bl))
+        self.until(T0); self.add(cnt)
+        # ---------- clip 3: reveal, teacher share, follow ----------
+        self.until(T1); self.ev("stamp"); cnt.clear_updaters()
+        a2 = ans[1].copy().set_opacity(1).set_color(TEAL)
+        box = SurroundingRectangle(ans, buff=px(16), corner_radius=0.14, color=TEAL, stroke_width=6)
+        self.play(FadeOut(cnt), FadeOut(blank, scale=0.9), FadeIn(a2, scale=1.25), Create(box),
+                  Transform(ctag, tag("half the width · no substitution", 34, WHITE_, TEAL).move_to(ctag)), run_time=0.45, rate_func=EXPO)
+        share = tag("Send this to your maths teacher", 36, WHITE_, INK).next_to(card, DOWN, buff=px(26))
+        self.until(C[3] + OFF[3][1] - 0.05); self.ev("tick"); self.play(FadeIn(share, scale=1.08), run_time=0.3)
+        FY = next((y for y in range(900, 1660, 5) if Y(y) + px(85) < share.get_bottom()[1] - px(30)), 1640)
+        open(os.path.join(KIT, "out", "mk13_layout.txt"), "w").write(
+            f"FY {FY} card_bottom_px {(Y(0)-card.get_bottom()[1])/px(1):.0f} share_bottom {(Y(0)-share.get_bottom()[1])/px(1):.0f} rw_bottom {(Y(0)-rw.get_bottom()[1])/px(1):.0f} T0 {T0:.2f} T1 {T1:.2f}\n")
+        self.until(C[3] + OFF[3][2] - 0.15); self.ev("tick")
+        follow_card(self, P, FY)
+        self.until(K.DUR)
+        json.dump(getattr(self, "_events", []), open(os.path.join(KIT, "out", f"{self.EVENTS}_events.json"), "w"))

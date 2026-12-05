@@ -1,0 +1,11 @@
+Comment your guess before you watch: this JEE Main 2026 integral takes two seconds.
+
+JEE Main 2026, 23 January, Shift 1, question 1: the integral of dx / (1 + ∛(tan 2x)) from π/24 to 5π/24.
+
+The TutorDA way: ignore the cube root and look only at the limits. They add to π/4, so the mirror of x is π/4 − x, and tan 2x becomes cot 2x. The integrand plus its mirror is exactly 1, so the definite integral is half the width: (5π/24 − π/24)/2 = π/12.
+
+The rule: if f(x) + f(a + b − x) adds to a constant, the integral is that constant times (b − a)/2. Check that the two halves add to a constant before you use it.
+
+Method Killer series, part 13, for JEE Main 2027.
+
+#JEE #JEEMain2027 #JEEMaths #DefiniteIntegration #JEEMain2026

@@ -228,3 +228,13 @@ _k = _m14.log(16/4) / 12; _thalf = _m14.log(2) / _k
 _t_prac = _m14.log(80/10) / (_m14.log(2) / 5)   # practice: t1/2 = 5 min, 80 -> 10
 _ok14 = [abs(_thalf - 6) < 1e-12, abs(16 * 0.5**(12/6) - 4) < 1e-12, abs(_t_prac - 15) < 1e-9]
 print("CHEM1 checks:", "ALL OK" if all(_ok14) else _ok14, "| t1/2 =", _thalf, "months | practice 80 -> 10 with t1/2 5 min:", _t_prac, "min")
+
+# ---- MK13: JEE Main 2026, 23 Jan Shift 1: int_{pi/24}^{5pi/24} dx / (1 + cbrt(tan 2x)) = pi/12 ----
+import mpmath as _mp15, sympy as _s15
+_f15 = lambda x: 1 / (1 + _mp15.cbrt(_mp15.tan(2*x)))
+_I15 = _mp15.quad(_f15, [_mp15.pi/24, 5*_mp15.pi/24])
+_xs = [_mp15.pi/24 + k*(_mp15.pi/6)/7 for k in range(1, 7)]
+_mirror_ok = all(abs(_f15(x) + _f15(_mp15.pi/4 - x) - 1) < 1e-20 for x in _xs)
+_pr15 = _mp15.quad(lambda x: 1/(1 + _mp15.sqrt(_mp15.tan(x))), [_mp15.pi/6, _mp15.pi/3])
+_ok15 = [abs(_I15 - _mp15.pi/12) < 1e-12, _mirror_ok, abs(_pr15 - _mp15.pi/12) < 1e-12]
+print("MK13 checks:", "ALL OK" if all(_ok15) else _ok15, "| I =", _mp15.nstr(_I15, 15), "pi/12 =", _mp15.nstr(_mp15.pi/12, 15), "| practice int_{pi/6}^{pi/3} 1/(1+sqrt tan) =", _mp15.nstr(_pr15, 12))
