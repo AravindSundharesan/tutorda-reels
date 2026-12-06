@@ -238,3 +238,12 @@ _mirror_ok = all(abs(_f15(x) + _f15(_mp15.pi/4 - x) - 1) < 1e-20 for x in _xs)
 _pr15 = _mp15.quad(lambda x: 1/(1 + _mp15.sqrt(_mp15.tan(x))), [_mp15.pi/6, _mp15.pi/3])
 _ok15 = [abs(_I15 - _mp15.pi/12) < 1e-12, _mirror_ok, abs(_pr15 - _mp15.pi/12) < 1e-12]
 print("MK13 checks:", "ALL OK" if all(_ok15) else _ok15, "| I =", _mp15.nstr(_I15, 15), "pi/12 =", _mp15.nstr(_mp15.pi/12, 15), "| practice int_{pi/6}^{pi/3} 1/(1+sqrt tan) =", _mp15.nstr(_pr15, 12))
+
+# ---- MK14: JEE Main 2023 (8 Apr Shift 2): 36(4cos^2 9-1)(4cos^2 27-1)(4cos^2 81-1)(4cos^2 243-1) = 36 ----
+import mpmath as _m16
+_d = lambda a: _m16.radians(a)
+_v16 = 36 * _m16.fprod([4*_m16.cos(_d(a))**2 - 1 for a in (9, 27, 81, 243)])
+_id16 = all(abs(4*_m16.cos(t)**2 - 1 - _m16.sin(3*t)/_m16.sin(t)) < 1e-12 for t in (0.3, 0.7, 1.1, 2.0))
+_pr16 = _m16.fprod([4*_m16.cos(_d(a))**2 - 1 for a in (10, 30, 90)])   # practice: (4cos^2 10-1)(4cos^2 30-1)(4cos^2 90-1) = sin270/sin10
+_ok16 = [abs(_v16 - 36) < 1e-10, _id16, abs(_pr16 - (_m16.sin(_d(270))/_m16.sin(_d(10)))) < 1e-10]
+print("MK14 checks:", "ALL OK" if all(_ok16) else _ok16, "| value", _m16.nstr(_v16, 15))

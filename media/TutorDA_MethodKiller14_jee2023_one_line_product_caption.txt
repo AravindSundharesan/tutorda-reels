@@ -1,0 +1,11 @@
+Comment your guess before you watch: 36(4cos²9° − 1)(4cos²27° − 1)(4cos²81° − 1)(4cos²243° − 1) = ?
+
+JEE Main 2023, 8 April, Shift 2. It looks like a page of trigonometry. It takes one line.
+
+The TutorDA way: 4cos²θ − 1 = sin 3θ / sin θ, because sin 3θ = sin θ (3 − 4 sin²θ). The angles triple, 9° → 27° → 81° → 243°, so the product telescopes and everything cancels except sin 729° / sin 9°. 729° is two full turns plus 9°, so that's 1. The answer is 36.
+
+The rule works whenever each angle is three times the one before. Spot the tripling first.
+
+Method Killer series, part 14, for JEE Main 2027.
+
+#JEE #JEEMain2027 #JEEMaths #Trigonometry #JEEPreparation

@@ -1,0 +1,6 @@
+[
+ [["This JEE question looks like a page of work.", 1.0, 0.1], ["It takes one line.", 1.0, 0.1], ["Comment your guess first.", 1.02, 0]],
+ [["Four cos squared theta, minus one, is sine three theta over sine theta.", 1.06, 0.1], ["And the angles triple: nine, twenty-seven, eighty-one, two forty-three.", 1.06, 0]],
+ [["So everything cancels, except sine seven twenty-nine over sine nine.", 1.06, 0.1], ["Seven twenty-nine is two full turns plus nine, so that's one.", 1.06, 0.1], ["So the answer is...?", 0.95, 1.3]],
+ [["Thirty-six.", 0.95, 0.2], ["Send this to your friend and mentor.", 1.06, 0.1], ["Follow TutorDA.", 1.0, 0]]
+]
