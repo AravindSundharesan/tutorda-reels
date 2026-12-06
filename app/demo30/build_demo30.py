@@ -166,13 +166,15 @@ HTML = f"""<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:P;src:url({font('Poppins-ExtraBold.ttf')});font-weight:800}}
 :root{{--paper:#F2ECE3;--ink:#121326;--body:#45434F;--or:#E8641B;--bl:#1F4FD8;--yel:#FFC83D;--app:#4F46E5}}
 *{{box-sizing:border-box;margin:0;padding:0}}
-body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:var(--paper);color:var(--ink);position:relative}}
-.hdr{{position:absolute;left:70px;width:782px;top:230px;height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #DDD3C6}}
-.wm{{font-weight:800;font-size:50px;letter-spacing:-.5px}}.wm b{{color:var(--bl);font-weight:800}}.wm i{{font-style:normal;color:var(--or)}}
-.tag{{font-weight:700;font-size:30px;color:var(--or);letter-spacing:.5px}}
+body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:#0B1026;color:#fff;position:relative}}
+.bgl{{position:absolute;border-radius:50%;filter:blur(110px);pointer-events:none}}
+.bgd{{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 2px,transparent 2px);background-size:34px 34px}}
+.hdr{{position:absolute;left:70px;width:782px;top:230px;height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #262B52}}
+.wm{{font-weight:800;font-size:50px;letter-spacing:-.5px}}.wm b{{color:#8DAAFF;font-weight:800}}.wm i{{font-style:normal;color:var(--or)}}
+.tag{{font-weight:700;font-size:30px;color:var(--yel);letter-spacing:.5px}}
 .stp{{position:absolute;left:70px;width:782px;top:345px;opacity:0}}
 .pill{{display:inline-block;font-weight:700;font-size:28px;letter-spacing:1.5px;color:#fff;background:var(--or);padding:6px 16px;border-radius:10px}}
-.ttl{{font-weight:800;font-size:66px;letter-spacing:-1.5px;line-height:1.05;margin-top:12px;white-space:nowrap}}
+.ttl{{font-weight:800;font-size:66px;letter-spacing:-1.5px;line-height:1.05;margin-top:12px;white-space:nowrap;color:#fff}}
 @font-face{{font-family:Ta;src:url({font('noto-sans-tamil-tamil-700-normal.woff2')})}}
 @font-face{{font-family:Hi;src:url({font('noto-sans-devanagari-devanagari-700-normal.woff2')})}}
 @font-face{{font-family:Te;src:url({font('noto-sans-telugu-telugu-700-normal.woff2')})}}
@@ -211,7 +213,7 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:var(--
 .tap{{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:5px solid var(--yel);background:rgba(255,200,61,.35);opacity:0;z-index:3}}
 .chip{{position:absolute;z-index:25;display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);font-weight:700;font-size:32px;padding:14px 22px;border-radius:16px;box-shadow:0 14px 34px rgba(10,10,40,.32);white-space:nowrap;opacity:0}}
 .chip:before{{content:"";width:14px;height:14px;border-radius:50%;background:var(--or);flex:0 0 14px}}
-#sub{{z-index:60;position:absolute;left:461px;top:1560px;transform:translate(-50%,-50%);max-width:800px;background:rgba(18,19,38,.92);color:#fff;font-weight:600;font-size:42px;line-height:1.25;padding:16px 30px;border-radius:22px;text-align:center;white-space:nowrap;display:none}}
+#sub{{z-index:60;position:absolute;left:461px;top:1560px;transform:translate(-50%,-50%);max-width:800px;background:#fff;color:#121326;box-shadow:0 12px 30px rgba(0,0,0,.35);font-weight:600;font-size:42px;line-height:1.25;padding:16px 30px;border-radius:22px;text-align:center;white-space:nowrap;display:none}}
 .badge{{position:absolute;z-index:26;left:540px;top:520px;width:260px;height:260px;border-radius:50%;background:var(--yel);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:56px;line-height:.95;box-shadow:0 16px 40px rgba(10,10,40,.35);opacity:0}}
 .badge small{{font-size:26px;font-weight:700;letter-spacing:2px}}
 .note{{position:absolute;z-index:26;left:70px;width:782px;top:1250px;text-align:center;background:#fff;border:2px solid #E3D9CC;border-radius:22px;padding:18px 24px;font-weight:600;font-size:33px;line-height:1.3;color:var(--body);opacity:0}}
@@ -228,6 +230,7 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:var(--
 .mph img{{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:24px;display:block}}
 
 </style></head><body>
+<div class="bgl" style="left:-180px;top:380px;width:760px;height:760px;background:#4F46E5;opacity:.45"></div><div class="bgl" style="left:520px;top:1180px;width:700px;height:700px;background:#E8641B;opacity:.22"></div><div class="bgd"></div>
 <div class="hdr"><div class="wm"><b>Tutor</b><i>DA</i></div><div class="tag">APP DEMO</div></div>
 {steps_html}
 {"".join(f'<div class="stg" data-k="{k}" style="background:{c}"><div class="dots"></div><div class="ring" style="width:660px;height:660px;margin:-330px 0 0 -330px"></div><div class="ring" style="width:900px;height:900px;margin:-450px 0 0 -450px"></div><div class="word" style="-webkit-text-stroke:4px {wc}">{w}</div></div>' for k, (c, w, wc) in enumerate(STAGES))}
