@@ -64,23 +64,7 @@ def cut(t, z=1.0, fx=0.5, fy=0.5):
     return (t, 0.01, z, fx, fy)
 
 
-CAM = [
-    cut(0.0, 1.0), (tw(0, "First"), 0.8, 1.25, 0.45, 0.55),
-    cut(SCREENS[1][0], 1.0), (tw(0, "language"), 0.7, 1.4, 0.45, 0.62),
-    cut(C[1] - 0.08, 1.0), (tw(1, "Open") - 0.2, 0.6, 1.4, 0.45, 0.52),
-    cut(SCREENS[3][0], 1.0), (tw(1, "problem"), 0.6, 1.4, 0.45, 0.66), (tw(1, "tap", 1) - 0.3, 0.6, 1.25, 0.45, 0.8),
-    cut(SCREENS[4][0], 1.25, 0.45, 0.3), (tw(1, "step"), 1.0, 1.35, 0.5, 0.55), (tw(1, "download") - 0.3, 0.6, 1.4, 0.45, 0.84),
-    cut(C[2] - 0.08, 1.0), (tw(2, "go") - 0.2, 0.6, 1.4, 0.45, 0.58),
-    cut(SCREENS[6][0], 1.0), (tw(2, "level"), 0.6, 1.4, 0.45, 0.25), (tw(2, "tap") - 0.25, 0.6, 1.4, 0.45, 0.45), (tw(2, "Each"), 0.8, 1.4, 0.45, 0.52),
-    cut(C[3] - 0.08, 1.0), (tw(3, "easy") - 0.3, 0.6, 1.4, 0.45, 0.5),
-    cut(SCREENS[8][0], 1.4, 0.45, 0.33), (tw(3, "answer") - 0.3, 0.7, 1.4, 0.45, 0.58), (tw(3, "explanation") - 0.2, 0.7, 1.4, 0.45, 0.86),
-    cut(C[4] - 0.08, 1.0), (tw(4, "quick") - 0.2, 0.6, 1.35, 0.45, 0.32), (tw(4, "twenty-one") - 0.2, 0.7, 1.4, 0.45, 0.8),
-    cut(SCREENS[10][0], 1.0), (tw(4, "numbers"), 0.8, 1.2, 0.35, 0.6),
-    cut(SCREENS[11][0], 1.4, 0.4, 0.2),
-    cut(C[5] - 0.08, 1.0), (tw(5, "AI") - 0.2, 0.6, 1.4, 0.45, 0.5),
-    cut(C[6] - 0.08, 1.0), (tw(6, "real") - 0.3, 0.6, 1.4, 0.45, 0.21), (tw(6, "progress") - 0.2, 0.8, 1.35, 0.45, 0.7),
-    cut(C[7] - 0.08, 1.0),
-]
+CAM = [cut(0.0, 1.0)]   # no zoom: the full width of every real screen stays visible (Aro, 6 Dec)
 
 # ---------------- taps on real buttons: (t, x px, y px) in the 1080x2400 screenshot ----------------
 TAPS = [
@@ -125,8 +109,8 @@ for i in range(len(W)):
             s = re.sub(a, b, s)
         SUBS.append([round(starts[j], 3), round(e, 3), s])
 
-PH_W, PH_X, PH_Y = 500, 211, 520            # outer phone; inner screen 480 x 1067
-SW, SH = 480, round(480 * 2400 / 1080)
+PH_W, PH_X, PH_Y = 540, 191, 500            # outer phone; inner screen 520 x 1156
+SW, SH = 520, round(520 * 2400 / 1080)
 
 imgs = sorted({s for _, s in SCREENS})
 layers = "".join(f'<img class="ly" data-src="{s}" src="{shot(s)}">' for s in imgs)
@@ -151,7 +135,7 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:var(--
 .stp{{position:absolute;left:70px;width:782px;top:345px;opacity:0}}
 .pill{{display:inline-block;font-weight:700;font-size:28px;letter-spacing:1.5px;color:#fff;background:var(--or);padding:6px 16px;border-radius:10px}}
 .ttl{{font-weight:800;font-size:66px;letter-spacing:-1.5px;line-height:1.05;margin-top:12px;white-space:nowrap}}
-.stage{{position:absolute;left:70px;width:782px;top:650px;height:900px;background:var(--app);border-radius:44px;overflow:hidden}}
+.stage{{position:absolute;left:70px;width:782px;top:640px;height:960px;background:var(--app);border-radius:44px;overflow:hidden}}
 .stage:after{{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.10) 2px,transparent 2px);background-size:34px 34px}}
 #phone{{position:absolute;left:{PH_X}px;top:{PH_Y}px;width:{PH_W}px;height:{SH + 20}px;border-radius:56px;background:#090A14;padding:10px;box-shadow:0 34px 70px rgba(10,10,40,.45),0 6px 16px rgba(10,10,40,.3);z-index:5}}
 #scr{{position:relative;width:{SW}px;height:{SH}px;border-radius:46px;overflow:hidden;background:#000}}
@@ -160,7 +144,7 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:var(--
 .tap{{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:5px solid var(--yel);background:rgba(255,200,61,.35);opacity:0;z-index:3}}
 .chip{{position:absolute;z-index:8;display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);font-weight:700;font-size:32px;padding:14px 22px;border-radius:16px;box-shadow:0 14px 34px rgba(10,10,40,.32);white-space:nowrap;opacity:0}}
 .chip:before{{content:"";width:14px;height:14px;border-radius:50%;background:var(--or);flex:0 0 14px}}
-#sub{{z-index:20;position:absolute;left:461px;top:1700px;transform:translate(-50%,-50%);max-width:800px;background:rgba(18,19,38,.92);color:#fff;font-weight:600;font-size:42px;line-height:1.25;padding:16px 30px;border-radius:22px;text-align:center;white-space:nowrap;display:none}}
+#sub{{z-index:20;position:absolute;left:461px;top:1745px;transform:translate(-50%,-50%);max-width:800px;background:rgba(18,19,38,.92);color:#fff;font-weight:600;font-size:42px;line-height:1.25;padding:16px 30px;border-radius:22px;text-align:center;white-space:nowrap;display:none}}
 .badge{{position:absolute;z-index:9;left:556px;top:540px;width:260px;height:260px;border-radius:50%;background:var(--yel);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:56px;line-height:.95;box-shadow:0 16px 40px rgba(10,10,40,.35);opacity:0}}
 .badge small{{font-size:26px;font-weight:700;letter-spacing:2px}}
 .note{{position:absolute;z-index:9;left:70px;width:782px;top:1420px;text-align:center;background:#fff;border:2px solid #E3D9CC;border-radius:22px;padding:18px 24px;font-weight:600;font-size:33px;line-height:1.3;color:var(--body);opacity:0}}
