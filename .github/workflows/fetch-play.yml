@@ -1,0 +1,48 @@
+name: fetch-play
+on:
+  push:
+    paths: ["app/play_request.txt"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the Play Store listing images for the app in app/play_request.txt
+        run: |
+          set -e
+          pkg=$(head -1 app/play_request.txt)
+          mkdir -p app/play
+          curl -fsSL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" -H "Accept-Language: en-IN,en;q=0.9" \
+            "https://play.google.com/store/apps/details?id=${pkg}&hl=en_IN&gl=IN" -o /tmp/play.html
+          python3 - <<'PY'
+          import re, html, json, subprocess
+          s = open('/tmp/play.html', encoding='utf-8').read()
+          out, seen = [], set()
+          for m in re.finditer(r'<img[^>]+>', s):
+              tag = m.group(0)
+              alt = re.search(r'alt="([^"]*)"', tag); src = re.search(r'(?:src|srcset)="(https://play-lh\.googleusercontent\.com/[^"\s=]+)', tag)
+              if not src: continue
+              a = html.unescape(alt.group(1)) if alt else ''
+              if not re.search(r'screenshot|icon', a, re.I): continue
+              base = src.group(1)
+              if base in seen: continue
+              seen.add(base); out.append((a, base))
+          meta = []
+          ns = ni = 0
+          for a, base in out:
+              if re.search(r'icon', a, re.I):
+                  ni += 1; name = f'icon{ni}.png'
+              else:
+                  ns += 1; name = f'shot{ns:02d}.png'
+              subprocess.run(['curl', '-fsSL', '-o', f'app/play/{name}', base + '=s0'], check=False)
+              meta.append({'file': name, 'alt': a, 'url': base})
+          json.dump(meta, open('app/play/index.json', 'w'), indent=1)
+          print(len(meta), 'images')
+          PY
+          ls -la app/play
+      - name: Commit
+        run: |
+          git config user.name "play-bot"; git config user.email "play-bot@users.noreply.github.com"
+          git add app/play && git commit -m "Play Store listing images fetched" && git push || echo "nothing new"
