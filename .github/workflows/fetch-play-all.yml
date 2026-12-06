@@ -1,0 +1,37 @@
+name: fetch-play-all
+on:
+  push:
+    paths: ["app/play_all_request.txt"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download every image referenced by the Play Store listing page
+        run: |
+          set -e
+          pkg=$(head -1 app/play_all_request.txt)
+          mkdir -p app/play_all
+          curl -fsSL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" -H "Accept-Language: en-IN,en;q=0.9" \
+            "https://play.google.com/store/apps/details?id=${pkg}&hl=en_IN&gl=IN" -o /tmp/play.html
+          python3 - <<'PY'
+          import re, subprocess, json
+          s = open('/tmp/play.html', encoding='utf-8').read()
+          ids = []
+          for m in re.finditer(r'https://play-lh\.googleusercontent\.com/([A-Za-z0-9_\-]{20,})', s):
+              if m.group(1) not in ids: ids.append(m.group(1))
+          meta = []
+          for k, i in enumerate(ids):
+              f = f'app/play_all/img{k:03d}.png'
+              r = subprocess.run(['curl', '-fsSL', '-o', f, f'https://play-lh.googleusercontent.com/{i}=s0'])
+              meta.append({'file': f, 'id': i, 'ok': r.returncode == 0, 'first_pos': s.find(i)})
+          json.dump(meta, open('app/play_all/index.json', 'w'), indent=1)
+          print(len(ids), 'images')
+          PY
+          ls -la app/play_all | head -80
+      - name: Commit
+        run: |
+          git config user.name "play-bot"; git config user.email "play-bot@users.noreply.github.com"
+          git add app/play_all && git commit -m "Play Store listing: all images fetched" && git push || echo "nothing new"
