@@ -1,10 +1,10 @@
 An AI mentor in your pocket, and every lesson is free.
 
-TutorDA LMS is our new Android app. Type or take a photo of a maths problem and the AI Solver shows every step. Lessons run from Class 1 to 12, with tracks for JEE, CSIR-NET, GATE, TNPSC and Olympiad.
+TutorDA LMS is our new maths app for Android. Stuck on a problem? Type it or take a photo, and the AI Solver shows you every step. Lessons go from Class 1 to 12, and there are tracks for JEE Main and Advanced, CSIR-NET, GATE, TNPSC and Olympiad.
 
-You also get a daily challenge, brain games, a quiz with fresh numbers every time, and lessons in English, Tamil, Hindi, Telugu, Kannada and Malayalam.
+There's a daily challenge, brain games, a quiz that gives you fresh numbers every time, and you can learn in English, Tamil, Hindi, Telugu, Kannada or Malayalam.
 
-A few competitive-exam tracks need a paid subscription. Everything else is free.
+A few competitive-exam tracks need a paid subscription. Everything else costs you nothing.
 
 Search "TutorDA LMS" on Google Play, or scan the QR code on the poster.
 
