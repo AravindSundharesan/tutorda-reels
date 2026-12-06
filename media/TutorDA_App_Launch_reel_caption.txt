@@ -4,6 +4,6 @@ Take a photo of a maths problem and the AI Solver writes out every step. Lessons
 
 You also get 20,000+ practice questions with hints, 21 maths games, a daily challenge, and Dayzi, an AI mentor that picks what you learn next. Learn in English, Tamil, Hindi, Telugu, Kannada or Malayalam.
 
-It's Android only for now.
+It's an Android maths app for now, so you'll need an Android phone to try it.
 
 #TutorDA #MathsApp #JEEMain2027 #TNPSC #CSIRNET
