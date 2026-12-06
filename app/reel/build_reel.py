@@ -38,7 +38,7 @@ S = {
 }
 FOLLOW_T = C[3] + OFF[3][1]
 
-DISPLAY = [(r"\bT N P S C\b", "TNPSC"), (r"\bC S I R net\b", "CSIR-NET"), (r"\bDaisy\b", "Dayzi"),
+DISPLAY = [(r"\bT\. N\. P\. S\. C\.", "TNPSC"), (r"\bC S I R (?:net|NET)\b", "CSIR-NET"), (r"\bDaisy\b", "Dayzi"),
            (r"\bclass one\b", "Class 1"), (r"\bTwenty thousand\b", "20,000"), (r"\bTwenty-one\b", "21")]
 clips = json.load(open(os.path.join(KIT, "topics", "app_promo", "clips.json")))
 SUBS = []
