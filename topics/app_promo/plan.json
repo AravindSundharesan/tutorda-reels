@@ -1,6 +1,60 @@
 [
- [["Stuck on a maths problem? Take a photo.", 0.97, 0.1], ["The new TutorDA app writes out every step.", 1.05, 0]],
- [["Lessons from class one to JEE, T N P S C, and C S I R net.", 1.06, 0.1], ["Twenty thousand practice questions, with hints.", 1.06, 0.1], ["Twenty-one maths games, and a new challenge every day.", 1.06, 0]],
- [["Daisy, your AI mentor, picks what you learn next.", 1.06, 0.1], ["In English, Tamil, Hindi, Telugu, Kannada or Malayalam.", 1.04, 0.15], ["And the first lesson of every course is free.", 1.03, 0]],
- [["Search TutorDA L M S on Google Play.", 1.0, 0.15], ["Follow TutorDA.", 1.0, 0]]
+ [
+  [
+   "Stuck on a maths problem? Take a photo.",
+   0.97,
+   0.1
+  ],
+  [
+   "The new TutorDA app writes out every step.",
+   1.05,
+   0
+  ]
+ ],
+ [
+  [
+   "Lessons from class one to JEE, T N P S C, and C S I R net.",
+   1.06,
+   0.1
+  ],
+  [
+   "Twenty thousand practice questions, with hints.",
+   1.06,
+   0.1
+  ],
+  [
+   "Twenty-one maths games, and a new challenge every day.",
+   1.06,
+   0
+  ]
+ ],
+ [
+  [
+   "Daisy, your AI mentor, picks what you learn next.",
+   1.06,
+   0.1
+  ],
+  [
+   "In English, Tamil, Hindi, Telugu, Kannada or Malayalam.",
+   1.04,
+   0.15
+  ],
+  [
+   "And every lesson, in every course, is free.",
+   1.03,
+   0
+  ]
+ ],
+ [
+  [
+   "Search TutorDA, L M S, on Google Play.",
+   1.0,
+   0.15
+  ],
+  [
+   "Follow TutorDA.",
+   1.0,
+   0
+  ]
+ ]
 ]
