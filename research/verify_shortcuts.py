@@ -267,3 +267,21 @@ _n = _sp.symbols("n", positive=True)
 assert _sp.limit((1 / _n**(1 + 1/_n)) / (1/_n), _n, _sp.oo) == 1   # card 3: FALSE (limit comparison with 1/n)
 assert 15 % 3 == 0 and (5 - 1) % 3 != 0                  # first comment: order 15 = 3*5, 3 does not divide 4, so cyclic (TRUE)
 print("CSIR_APP OK")
+
+
+# ---- MK15 (7 Dec 2026): series instead of L'Hopital. lim_{x->0} (e^(-x^2/2) - cos x) / (x^3 tan x) = 1/12 ----
+import sympy as _s17
+_x17 = _s17.symbols("x")
+_L17 = _s17.limit((_s17.exp(-_x17**2/2) - _s17.cos(_x17)) / (_x17**3*_s17.tan(_x17)), _x17, 0)
+_n17 = _s17.series(_s17.exp(-_x17**2/2) - _s17.cos(_x17), _x17, 0, 6).removeO()
+_e17 = _s17.series(_s17.exp(-_x17**2/2), _x17, 0, 5).removeO(); _c17 = _s17.series(_s17.cos(_x17), _x17, 0, 5).removeO()
+_d17 = _s17.series(_x17**3*_s17.tan(_x17), _x17, 0, 6).removeO()
+_pr17 = _s17.limit((_s17.tan(_x17) - _s17.sin(_x17)) / _x17**3, _x17, 0)          # first comment
+_ok17 = [_L17 == _s17.Rational(1, 12), _s17.expand(_n17 - _x17**4/12) == 0,
+         _s17.expand(_e17 - (1 - _x17**2/2 + _x17**4/8)) == 0, _s17.expand(_c17 - (1 - _x17**2/2 + _x17**4/24)) == 0,
+         _s17.expand(_d17 - _x17**4) == 0, _s17.Rational(1, 8) - _s17.Rational(1, 24) == _s17.Rational(1, 12), _pr17 == _s17.Rational(1, 2)]
+# L'Hopital really needs 4 rounds: numerator and denominator and their first 3 derivatives all vanish at 0
+_N17 = _s17.exp(-_x17**2/2) - _s17.cos(_x17); _D17 = _x17**3*_s17.tan(_x17)
+_ok17.append(all(_s17.limit(_s17.diff(_D17, _x17, k), _x17, 0) == 0 for k in range(4)) and _s17.limit(_s17.diff(_D17, _x17, 4), _x17, 0) != 0)
+_ok17.append(all(_s17.limit(_s17.diff(_N17, _x17, k), _x17, 0) == 0 for k in range(4)))
+print("MK15 checks:", "ALL OK" if all(_ok17) else _ok17, "| L =", _L17, "| practice (tan x - sin x)/x^3 ->", _pr17)

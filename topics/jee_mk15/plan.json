@@ -1,0 +1,66 @@
+[
+ [
+  [
+   "Stop using L'H\u00f4pital four times.",
+   0.97,
+   0.15
+  ],
+  [
+   "Every JEE student gets stuck here.",
+   1.05,
+   0
+  ]
+ ],
+ [
+  [
+   "Comment your guess first.",
+   1.03,
+   0
+  ]
+ ],
+ [
+  [
+   "Near zero, write the series.",
+   1.05,
+   0.1
+  ],
+  [
+   "Both start with one, minus x squared by two, so they cancel.",
+   1.07,
+   0
+  ]
+ ],
+ [
+  [
+   "Only x to the four is left: one by eight, minus one by twenty-four.",
+   1.07,
+   0
+  ]
+ ],
+ [
+  [
+   "And x cubed tan x is just x to the four.",
+   1.06,
+   0
+  ]
+ ],
+ [
+  [
+   "So the answer is...?",
+   0.95,
+   1.5
+  ]
+ ],
+ [
+  [
+   "One by twelve.",
+   0.95,
+   0.2
+  ],
+  [
+   "Follow TutorDA for tomorrow's method killer.",
+   1.04,
+   0
+  ]
+ ]
+]

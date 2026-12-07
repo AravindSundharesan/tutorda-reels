@@ -1,0 +1,37 @@
+[
+ [
+  "A",
+  "SA",
+  "Stop using L'H\u00f4pital four times. | Every JEE student gets stuck here."
+ ],
+ [
+  "A",
+  "SA",
+  "Comment your guess first."
+ ],
+ [
+  "B",
+  "SA",
+  "Near zero, write the series. | Both start with one, | minus x squared by two, | so they cancel."
+ ],
+ [
+  "B",
+  "SA",
+  "Only x to the four is left: | one by eight, | minus one by twenty-four."
+ ],
+ [
+  "C",
+  "SA",
+  "And x cubed tan x | is just x to the four."
+ ],
+ [
+  "D",
+  "SA",
+  "So the answer is...?"
+ ],
+ [
+  "E",
+  "SA",
+  "One by twelve. Follow TutorDA for tomorrow's method killer."
+ ]
+]

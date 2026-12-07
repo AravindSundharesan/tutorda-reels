@@ -1,0 +1,11 @@
+Send this to the friend who still uses L'Hôpital four times on this limit.
+
+lim x→0 (e^(−x²/2) − cos x) / (x³ tan x). The school way: it stays 0/0 for three rounds of differentiation, so you need four, and the derivatives of x³ tan x get ugly fast.
+
+The TutorDA way: near 0, write the series. e^(−x²/2) = 1 − x²/2 + x⁴/8 and cos x = 1 − x²/2 + x⁴/24. The first two terms cancel, so the top is x⁴/8 − x⁴/24 = x⁴/12. The bottom is x³ tan x ≈ x⁴. Answer: 1/12.
+
+The rule: keep series terms up to the power at the bottom. Stop earlier and you get 0/0 again.
+
+Method Killer series, part 15, for JEE Main 2027.
+
+#JEE #JEEMain2027 #JEEMaths #Limits #Calculus
