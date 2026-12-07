@@ -1,4 +1,6 @@
 """TutorDA LMS CSIR-NET promo, cinematic 3D style (Aro picked look A, 7 Dec 2026).
+v3 (7 Dec): opens on the CSIR-NET panic (syllabus topics flood in, an unknown "my prep" card full of ???),
+"Stop guessing." sucks it all away, then the app demo. App cards are now whole UI cards (no cut-off text).
 
 Black stage with a moving spotlight, a tilted 3D phone that whips round on every beat, real app UI cards
 (cropped from the Play listing screenshots) popping out of the screen towards the viewer, yellow tags,
@@ -33,38 +35,55 @@ def font(n):
     return "file://" + os.path.join(FONTS, n)
 
 
-# beats: one per voice clip until the download card
-B = [C[k] - 0.08 for k in range(len(C))] + [DUR]
-B[0] = 0.0
-QR_T, FOL_T = B[5], B[6]
+# clips: 0 panic list, 1 where/weak, 2 stop + meet, 3 assessments, 4 lessons, 5 solver, 6 free, 7 search, 8 follow
+P1 = C[1] - 0.08
+STOP = tw(2, "stop") - 0.06
+A = [tw(2, "meet") - 0.15] + [C[k] - 0.08 for k in range(3, 7)]       # app beats 0..4
+QR_T, FOL_T = C[7] - 0.08, C[8] - 0.08
+BA = A + [QR_T]
 
-HEADS = [  # kicker, line 1, line 2 (yellow)
-    ("CSIR-NET MATHEMATICAL SCIENCES", "Prep that", "adapts to you."),
-    ("1 · ASSESSMENTS", "Dynamic", "assessments."),
-    ("2 · LESSONS", "Dynamic", "lessons."),
-    ("3 · DOUBTS", "AI Solver,", "any time."),
-    ("FREE TO START", "First week", "free."),
+HD = [  # start, end, kicker, line 1, line 2, colour of line 2
+    (0, P1, "CSIR-NET MATHEMATICAL SCIENCES", "So many", "topics.", "r"),
+    (P1, STOP, "SOUND FAMILIAR?", "Where do I", "even start?", "r"),
+    (STOP, A[0], "&nbsp;", "Stop", "guessing.", "y"),
+    (A[0], A[1], "MEET TUTORDA LMS", "Prep that", "adapts to you.", "y"),
+    (A[1], A[2], "1 · ASSESSMENTS", "Dynamic", "assessments.", "y"),
+    (A[2], A[3], "2 · LESSONS", "Dynamic", "lessons.", "y"),
+    (A[3], A[4], "3 · DOUBTS", "AI Solver,", "any time.", "y"),
+    (A[4], QR_T, "FREE TO START", "First week", "free.", "y"),
 ]
-SCREEN = ["shot05.png", "shot10.png", "shot05.png", "shot01.png", "shot02.png"]
-# pop-out cards: (beat, screenshot, crop x, y, w, h, card width, left, top in the rig, depth)
-POPS = [  # crops kept narrow and shown large so the app text is readable on a phone
-    (0, "shot05.png", 40, 780, 720, 210, 500, 350, 90, 170),
-    (0, "shot05.png", 40, 1060, 720, 210, 500, 380, 360, 250),
-    (1, "shot10.png", 40, 600, 800, 330, 520, 340, 40, 170),
-    (1, "shot10.png", 40, 1040, 720, 190, 500, 380, 330, 260),
-    (1, "shot10.png", 40, 1230, 720, 190, 500, 360, 530, 150),
-    (2, "shot05.png", 40, 1060, 720, 210, 500, 380, 90, 240),
-    (2, "shot05.png", 40, 780, 720, 210, 500, 350, 370, 160),
-    (3, "shot01.png", 60, 430, 800, 760, 500, 350, 20, 210),
-    (3, "shot01.png", 40, 1960, 680, 140, 480, 370, 520, 150),
+# the syllabus flood (all CSIR-NET Mathematical Sciences syllabus areas); spoken ones land on their word
+FL = tw(0, "equations") + 0.25
+CHIPS = [("Real Analysis", 90, 650, -5, tw(0, "real")), ("Linear Algebra", 440, 760, 4, tw(0, "linear")),
+         ("Complex Analysis", 120, 900, 3, tw(0, "complex")), ("Topology", 560, 1010, -6, tw(0, "topology")),
+         ("Differential Equations", 150, 1130, -3, tw(0, "differential"))]
+CHIPS += [("Group Theory", 500, 1380, -3, 0), ("Statistics", 100, 1030, 8, 0.45), ("PDEs", 680, 870, -9, 0.9)]
+for j, (txt, l, t_, r) in enumerate([("Abstract Algebra", 380, 640, 7), ("Numerical Analysis", 330, 1260, 5),
+                                     ("Calculus of Variations", 80, 1360, -4), ("Integral Equations", 90, 790, -7),
+                                     ("Classical Mechanics", 320, 960, 6), ("Probability", 540, 1150, -5)]):
+    CHIPS.append((txt, l, t_, r, round(FL + 0.2 * j, 3)))
+UNK_ROWS = [("Where to start", tw(1, "start") - 0.1), ("Weak topics", tw(1, "weak") - 0.15), ("Revise next", tw(1, "weak") + 0.35)]
+
+SCREEN = ["shot02.png", "shot07.png", "shot05.png", "shot01.png", "shot10.png"]
+# pop-out cards: whole UI cards cut on their own edges. (beat, screenshot, crop x, y, w, h, card width, left, top, depth)
+POPS = [
+    (0, "shot02.png", 40, 165, 1000, 185, 600, 250, 70, 170),      # Learn · 291 lessons
+    (0, "shot02.png", 40, 799, 1000, 475, 600, 270, 240, 240),     # a lesson card
+    (1, "shot07.png", 60, 520, 960, 150, 600, 235, 30, 170),       # the quiz question
+    (1, "shot07.png", 80, 679, 920, 256, 600, 245, 170, 230),      # hint (feedback)
+    (1, "shot07.png", 80, 1174, 920, 207, 600, 235, 380, 190),     # right answer
+    (2, "shot05.png", 40, 1043, 1000, 250, 600, 225, 80, 210),     # AI Path · adaptive
+    (2, "shot05.png", 40, 767, 1000, 250, 600, 240, 300, 170),     # daily challenge
+    (3, "shot01.png", 117, 431, 846, 1497, 460, 310, 0, 200),      # full worked solution
 ]
 TAGS = [  # (beat, text, page left, page top, word it lands on)
-    (1, "Built on your feedback", 360, 1300, ("1", "feedback")),
-    (2, "Shaped by your feedback", 340, 1300, ("2", "feedback")),
-    (3, "Every step, any time", 380, 1300, ("3", "every")),
-    (4, "Every lesson free", 420, 1300, ("4", "free")),
+    (1, "Built on your feedback", 330, 1300, ("3", "feedback")),
+    (2, "Shaped by your feedback", 250, 1300, ("4", "feedback")),
+    (3, "Every step, any time", 360, 1300, ("5", "every")),
+    (4, "Every lesson free", 420, 1300, ("6", "free")),
 ]
-TAGS = [(b, txt, l, t, round(tw(int(c), w) - 0.1 - (C[b] - 0.08), 3)) for b, txt, l, t, (c, w) in TAGS]
+TAGS = [(b, txt, l, t, round(tw(int(c), w) - 0.1 - A[b], 3)) for b, txt, l, t, (c, w) in TAGS]
+BADGE_T = tw(6, "week") - 0.1
 
 DISPLAY = [(r"\bC S I R NET\b", "CSIR-NET"), (r"\bL M S\b", "LMS")]
 clips = json.load(open(os.path.join(KIT, "topics", "csir_cine", "clips.json")))
@@ -94,9 +113,13 @@ def crop(img, x, y, w, h, cw):
 
 
 heads_html = "".join(
-    f'<div class="hd" data-b="{k}"><div class="kick"><span>{kk}</span></div><div class="l"><span>{a}</span></div><div class="l y"><span>{b}</span></div></div>'
-    for k, (kk, a, b) in enumerate(HEADS))
+    f'<div class="hd" data-s="{a0}" data-e="{e0}"><div class="kick {c}"><span>{kk}</span></div><div class="l"><span>{a}</span></div><div class="l {c}"><span>{b}</span></div></div>'
+    for (a0, e0, kk, a, b, c) in HD)
 screens_html = "".join(f'<img class="ly" data-b="{k}" src="{shot(s)}">' for k, s in enumerate(SCREEN))
+chips_html = "".join(f'<div class="chip" data-t="{t_}" data-r="{r}" data-k="{j}" style="left:{l}px;top:{tp}px">{txt}</div>'
+                     for j, (txt, l, tp, r, t_) in enumerate(CHIPS))
+unk_html = ('<div id="unk"><div class="uh">MY CSIR-NET PREP</div>' + "".join(
+    f'<div class="ur" data-t="{t_}"><span>{lab}</span><b><i>?</i><i>?</i><i>?</i></b></div>' for lab, t_ in UNK_ROWS) + '</div>')
 pops_html = "".join(
     f'<div class="pop" data-b="{b}" data-z="{z}" data-k="{k}" style="left:{l}px;top:{t}px">{crop(img, x, y, w, h, cw)}</div>'
     for k, (b, img, x, y, w, h, cw, l, t, z) in enumerate(POPS))
@@ -113,8 +136,15 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:#04050
 .hd{{position:absolute;left:70px;top:300px;width:800px;z-index:5}}
 .hd .kick{{overflow:hidden;height:40px}} .hd .kick span{{display:block;font-weight:700;font-size:28px;letter-spacing:6px;color:#FFC83D}}
 .hd .l{{overflow:hidden;height:112px}} .hd .l span{{display:block;font-weight:800;font-size:104px;line-height:1.06;letter-spacing:-4px;white-space:nowrap}}
-.hd .y span{{color:#FFC83D}}
-.scene{{position:absolute;left:0;top:590px;width:1080px;height:1000px;perspective:1700px;z-index:3}}
+.hd .y span{{color:#FFC83D}} .hd .r span{{color:#FF6B5B}} .hd .kick.y span{{color:#FFC83D}} .hd .kick.r span{{color:#FF8A7E}}
+.chip{{position:absolute;z-index:4;font-weight:700;font-size:40px;color:#fff;background:rgba(22,16,30,.94);border:3px solid rgba(255,107,91,.75);padding:10px 24px;border-radius:18px;white-space:nowrap;opacity:0;box-shadow:0 16px 36px rgba(0,0,0,.55)}}
+#unk{{position:absolute;left:150px;top:820px;width:620px;z-index:7;background:#0E1022;border:3px solid rgba(255,255,255,.14);border-radius:30px;padding:30px 38px 18px;opacity:0;box-shadow:0 40px 90px rgba(0,0,0,.7)}}
+#unk .uh{{font-weight:700;font-size:28px;letter-spacing:5px;color:#9EA3C7;margin-bottom:10px}}
+#unk .ur{{display:flex;justify-content:space-between;align-items:center;height:86px;border-top:2px solid rgba(255,255,255,.08);font-weight:700;font-size:46px;opacity:0}}
+#unk .ur b{{color:#FF5B4F;font-weight:800;font-size:56px;letter-spacing:6px}} #unk .ur i{{font-style:normal;display:inline-block}}
+#panic{{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 80% 55% at 50% 72%,rgba(229,72,77,.42),rgba(229,72,77,0) 70%),radial-gradient(ellipse 120% 80% at 50% 50%,rgba(0,0,0,0) 55%,rgba(120,10,20,.45))}}
+#flash{{position:absolute;inset:0;z-index:50;background:#fff;opacity:0;pointer-events:none}}
+.scene{{position:absolute;left:0;top:590px;width:1080px;height:1000px;perspective:1700px;z-index:3;opacity:0}}
 #rig{{position:absolute;inset:0;transform-style:preserve-3d}}
 #phone{{position:absolute;left:150px;top:30px;width:{PW}px;height:{PH}px;border-radius:54px;background:#090A14;padding:10px;box-shadow:0 60px 120px rgba(0,0,0,.85),0 0 0 2px rgba(255,255,255,.08);transform-style:preserve-3d}}
 #scr{{position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:#000}}
@@ -137,9 +167,12 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:#04050
 </style></head><body>
 <div class="spot" id="sp1" style="width:1000px;height:1200px;background:radial-gradient(closest-side,rgba(79,70,229,.55),rgba(79,70,229,0))"></div>
 <div class="spot" id="sp2" style="width:760px;height:760px;background:radial-gradient(closest-side,rgba(255,200,61,.20),rgba(255,200,61,0))"></div>
+<div id="panic"></div>
 <div class="wm"><b>Tutor</b><i>DA</i></div>
 {heads_html}
-<div class="scene"><div id="rig">
+{chips_html}
+{unk_html}
+<div class="scene" id="scene"><div id="rig">
  <div id="phone"><div id="scr">{screens_html}</div></div>
  {pops_html}
  <div class="badge" id="badge"><small>FIRST</small>1 WEEK<small>FREE</small></div>
@@ -166,36 +199,62 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:#04050
  <div class="mph fr" data-i="0.45" data-r="9" style="left:606px;top:1030px"><img src="{shot('shot10.png')}"></div>
  <div class="mph fr" data-i="0.25" data-r="0" style="left:351px;top:990px;z-index:3"><img src="{shot('shot01.png')}"></div>
 </div>
+<div id="flash"></div>
 <div id="sub"></div>
 <script>
-const B={json.dumps(B)}, SUBS={json.dumps(SUBS)}, QR_T={QR_T}, FOL_T={FOL_T}, FBT={C[6] + 0.05};
+const BA={json.dumps(BA)}, SUBS={json.dumps(SUBS)}, QR_T={QR_T}, FOL_T={FOL_T}, FBT={C[8] + 0.05}, P1={P1}, STOP={STOP}, BADGE_T={BADGE_T};
 const cl=x=>Math.max(0,Math.min(1,x)), ease=p=>1-Math.pow(1-p,3), io=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
 function backo(p){{const c1=1.5,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2);}}
-function beat(t){{ let b=0; for(let k=0;k<5;k++) if(t>=B[k]) b=k; return b; }}
+function beat(t){{ let b=-1; for(let k=0;k<5;k++) if(t>=BA[k]) b=k; return b; }}
 function render(t){{
-  const b=beat(t), a=B[b], since=t-a;
+  const b=beat(t), since=b<0?0:t-BA[b], A0=BA[0];
+  // ambience: red panic glow until "Stop", indigo spotlights from the app on
+  const pa=(t<STOP?1:1-cl((t-STOP)/0.35)); document.getElementById('panic').style.opacity=pa*(0.75+0.25*Math.abs(Math.sin(t*4.2)));
+  const so=cl((t-STOP-0.2)/0.8);
+  document.getElementById('sp1').style.opacity=so; document.getElementById('sp2').style.opacity=so;
   document.getElementById('sp1').style.transform=`translate(${{40+60*Math.sin(t*0.5)}}px,${{460+40*Math.cos(t*0.4)}}px)`;
   document.getElementById('sp2').style.transform=`translate(${{380+50*Math.cos(t*0.6)}}px,${{960+30*Math.sin(t*0.5)}}px)`;
-  // headline: lines rise out of a mask, the old one rises away
-  document.querySelectorAll('.hd').forEach(el=>{{ const k=+el.dataset.b, s=k===0?-1:B[k], e=B[k+1];
+  document.getElementById('flash').style.opacity = t>=STOP ? 0.65*(1-cl((t-STOP)/0.2)) : 0;
+  // headlines: lines rise out of a mask, the old one rises away
+  document.querySelectorAll('.hd').forEach(el=>{{ const s=+el.dataset.s, e=+el.dataset.e;
     const vis = t>=s-0.01 && t<e+0.3 && t<QR_T; el.style.display=vis?'block':'none'; if(!vis) return;
-    el.querySelectorAll('span').forEach((sp,j)=>{{ const pin=k===0?1:ease(cl((t-s-j*0.07)/0.45)), pout=ease(cl((t-(e-0.18)-j*0.04)/0.3));
+    const shake = (t<STOP && t>P1) ? 3*Math.sin(t*37) : 0; el.style.transform=`translateX(${{shake}}px)`;
+    el.querySelectorAll('span').forEach((sp,j)=>{{ const pin=s===0?1:ease(cl((t-s-j*0.07)/(s===STOP?0.25:0.45))), pout=ease(cl((t-(e-0.18)-j*0.04)/0.3));
       sp.style.transform=`translateY(${{(1-pin)*110 - pout*110}}%)`; }}); }});
-  // rig: slow drift, a whip turn on every beat, face front for the free beat
-  const whip = b===0 ? 0 : 30*(1-ease(cl(since/0.5)));
-  let ry = -22 + 5*Math.sin(t*0.45) + whip, rx = 8 + 2*Math.sin(t*0.35);
+  // panic: topics slam in and shake harder and harder; "Stop" freezes them, then they are sucked away
+  const amp = t<STOP ? 1.5+5*cl((t-3)/7) : 0, dim = 1-0.6*cl((t-P1-0.1)/0.4), suck = io(cl((t-STOP-0.3)/0.5));
+  document.querySelectorAll('.chip').forEach(el=>{{ const ct=+el.dataset.t, r=+el.dataset.r, j=+el.dataset.k;
+    if(t<ct || suck>=1){{ el.style.opacity=0; return; }}
+    const p=ct===0?1:cl((t-ct)/0.25), sc=1+0.5*(1-ease(p)), tt=Math.min(t,STOP);
+    const dx=amp*Math.sin(tt*31+j*1.7), dy=amp*Math.cos(tt*27+j*2.3);
+    const cx=el.offsetLeft+el.offsetWidth/2, cy=el.offsetTop+el.offsetHeight/2;
+    el.style.opacity=Math.min(1,p*2)*dim*(1-suck);
+    el.style.filter=`blur(${{(1-dim)*5}}px)`;
+    el.style.transform=`translate(${{dx+(540-cx)*suck}}px,${{dy+(1060-cy)*suck}}px) rotate(${{r+amp*0.5*Math.sin(tt*19+j)}}deg) scale(${{sc*(1-0.9*suck)}})`; }});
+  const uk=document.getElementById('unk'), up=ease(cl((t-P1-0.05)/0.4));
+  if(t<P1 || suck>=1) uk.style.opacity=0; else {{
+    const tt=Math.min(t,STOP), cx=460, cy=995;
+    uk.style.opacity=up*(1-suck);
+    uk.style.transform=`translate(${{2*Math.sin(tt*29)+(540-cx)*suck}}px,${{(1-up)*120+(1060-cy)*suck}}px) rotate(${{-2+Math.sin(tt*21)*0.8}}deg) scale(${{1-0.9*suck}})`;
+    uk.querySelectorAll('.ur').forEach(r=>{{ const rt=+r.dataset.t, q=ease(cl((t-rt)/0.3)); r.style.opacity=q; r.style.transform=`translateX(${{(1-q)*-40}}px)`; }});
+    uk.querySelectorAll('i').forEach((q,i)=>{{ q.style.opacity = t<STOP ? 0.45+0.55*Math.abs(Math.sin(t*8+i*1.3)) : 1;
+      q.style.transform=`translateY(${{t<STOP?4*Math.sin(t*23+i*2):0}}px)`; }}); }}
+  // the app: phone flies in on "Meet", then a whip turn on every beat, face front for the free beat
+  document.getElementById('scene').style.opacity = b<0 ? 0 : ease(cl(since/0.25)+(b>0?1:0));
+  const fly = b===0 ? 1-ease(cl(since/0.75)) : 0, whip = b>0 ? 30*(1-ease(cl(since/0.5))) : 0;
+  let ry = -22 + 5*Math.sin(t*0.45) + whip + 75*fly, rx = 8 + 2*Math.sin(t*0.35);
   if(b===4){{ const f=io(cl(since/0.8)); ry = ry*(1-f) + (-6)*f; }}
-  document.getElementById('rig').style.transform=`translateZ(${{-40*(1-ease(cl(since/0.7)))*(b>0?1:0)}}px) rotateY(${{ry}}deg) rotateX(${{rx}}deg)`;
+  document.getElementById('rig').style.transform=`translateZ(${{-40*(1-ease(cl(since/0.7)))*(b>0?1:0) - 500*fly}}px) rotateY(${{ry}}deg) rotateX(${{rx}}deg)`;
   document.querySelectorAll('.ly').forEach(el=>{{ const k=+el.dataset.b; el.style.opacity = k===b ? (b===0?1:ease(cl(since/0.25))) : (k===b-1 && since<0.25 ? 1 : 0); el.style.zIndex = k===b?2:1; }});
   document.querySelectorAll('.pop').forEach(el=>{{ const k=+el.dataset.b, z=+el.dataset.z, j=+el.dataset.k;
     if(k!==b){{ el.style.opacity=0; return; }}
-    const d = k===0 ? 0 : 0.08 + 0.14*(j%3), p = k===0 ? 1 : backo(cl((since-d)/0.45)), out=cl((t-(B[k+1]-0.25))/0.25);
-    el.style.opacity = k===0 ? 1-out : Math.min(cl((since-d)/0.15),1-out);
+    const d = (k===0?0.35:0.08) + 0.14*(j%3), p = backo(cl((since-d)/0.45)), out=cl((t-(BA[k+1]-0.25))/0.25);
+    el.style.opacity = Math.min(cl((since-d)/0.15),1-out);
     el.style.transform=`translateZ(${{z*p + 14*Math.sin(t*1.3+j)}}px)`; }});
-  const bd=document.getElementById('badge'), bp=cl((t-B[4]-0.1)/0.5);
+  const bd=document.getElementById('badge'), bp=cl((t-BADGE_T)/0.5);
   bd.style.opacity = b===4 && t<QR_T ? cl(bp*3) : 0; bd.style.transform=`translateZ(${{260*backo(bp)}}px) rotate(${{-10+8*Math.sin(t)}}deg)`;
   document.querySelectorAll('.tag').forEach(el=>{{ const k=+el.dataset.b, d=+el.dataset.d;
-    if(k!==b || t>=QR_T){{ el.style.opacity=0; return; }} const p=ease(cl((since-d)/0.4)), out=cl((t-(B[k+1]-0.2))/0.2);
+    if(k!==b || t>=QR_T){{ el.style.opacity=0; return; }} const p=ease(cl((since-d)/0.4)), out=cl((t-(BA[k+1]-0.2))/0.2);
     el.style.opacity=Math.min(p,1-out); el.style.transform=`translateX(${{(1-p)*160}}px) rotate(-3deg)`; }});
   const qt=document.getElementById('qtype'), qa=QR_T+0.3, qs='TutorDA LMS'; qt.textContent=qs.slice(0,Math.round(cl((t-qa)/0.9)*qs.length));
   document.getElementById('qcar').style.opacity=(Math.floor(t*2.5)%2===0||(t>qa&&t<qa+0.9))?1:0;
@@ -230,6 +289,7 @@ def preview(ts):
         b, pg, f = open_page(p)
         for t in ts:
             pg.evaluate(f"render({t})"); pg.screenshot(path=SCR + "ck.png")
+            if "big" in sys.argv: Image.open(SCR + "ck.png").convert("RGB").save(SCR + f"big_{t}.png")
             im = Image.open(SCR + "ck.png").convert("RGB").resize((270, 480)); ImageDraw.Draw(im).text((6, 6), f"{t}s", fill="red"); ims.append(im)
         b.close(); os.remove(f)
     cols = 8; sh = Image.new("RGB", (cols * 275, ((len(ims) + cols - 1) // cols) * 485), "white")
@@ -240,7 +300,8 @@ def preview(ts):
 def main():
     out = os.path.join(KIT, "out", "csir_cine"); fr = os.path.join(out, "frames"); os.makedirs(fr, exist_ok=True)
     for f in os.listdir(fr): os.remove(os.path.join(fr, f))
-    ev = [["wipe", B[k]] for k in range(1, 5)] + [["stamp", B[4] + 0.1], ["wipe", QR_T], ["wordmark", FOL_T], ["chime", C[6] + 0.05]]
+    ev = ([["tick", c[4]] for c in CHIPS[:5]] + [["glitch", t_] for _, t_ in UNK_ROWS] + [["hit", STOP], ["wipe", STOP + 0.3]]
+          + [["wipe", A[k]] for k in range(0, 5)] + [["stamp", BADGE_T], ["wipe", QR_T], ["wordmark", FOL_T], ["chime", C[8] + 0.05]])
     json.dump(ev, open(os.path.join(KIT, "out", "csircine_events.json"), "w"))
     n = int(DUR * FPS)
     with sync_playwright() as p:
@@ -252,14 +313,14 @@ def main():
     subprocess.run(["bash", "-c", f"cd {KIT}/engine && python3 -c \"import aud_csircine as A; A.make_audio('../out/csir_cine/mix.wav')\" > /dev/null"], check=True)
     dst = os.path.join(KIT, "out" if DRAFT else "media", "TutorDA_App_CSIR_promo_reel" + ("_draft" if DRAFT else "") + ".mp4")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(fr, "f%05d.jpg"),
-                    "-i", os.path.join(out, "mix.wav"), "-c:v", "libx264", "-preset", "slow", "-crf", "21", "-maxrate", "4500k",
-                    "-bufsize", "9000k", "-pix_fmt", "yuv420p", "-r", "30", "-af", "loudnorm=I=-14:TP=-1.5:LRA=9", "-c:a", "aac",
+                    "-i", os.path.join(out, "mix.wav"), "-c:v", "libx264", "-preset", "slow", "-crf", "23", "-maxrate", "3600k",
+                    "-bufsize", "7200k", "-pix_fmt", "yuv420p", "-r", "30", "-af", "loudnorm=I=-14:TP=-1.5:LRA=9", "-c:a", "aac",
                     "-b:a", "160k", "-ar", "48000", "-shortest", "-movflags", "+faststart", dst], check=True)
     print(dst, n, "frames")
 
 
 if __name__ == "__main__":
     if "preview" in sys.argv:
-        preview([float(x) for x in sys.argv[sys.argv.index("preview") + 1:]])
+        preview([float(x) for x in sys.argv[sys.argv.index("preview") + 1:] if x != "big"])
     else:
         main()

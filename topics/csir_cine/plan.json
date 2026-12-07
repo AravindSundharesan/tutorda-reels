@@ -1,9 +1,33 @@
 [
  [
   [
-   "C S I R NET maths preparation that adapts to you.",
+   "C S I R NET maths.",
    0.92,
-   0.2
+   0.3
+  ],
+  [
+   "Real analysis, linear algebra, complex analysis, topology, differential equations.",
+   0.96,
+   0
+  ]
+ ],
+ [
+  [
+   "Where do you even start?",
+   0.94,
+   0.3
+  ],
+  [
+   "Which topic is weak?",
+   0.94,
+   0
+  ]
+ ],
+ [
+  [
+   "Stop guessing.",
+   0.9,
+   0.35
   ],
   [
    "Meet TutorDA, our new learning app.",

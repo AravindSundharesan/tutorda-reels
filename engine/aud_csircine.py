@@ -50,6 +50,8 @@ def sfx_schedule(s):
         elif name == "chime": smp(t - 0.02, "rw_chime", 0.20)
         elif name == "stamp": smp(t - 0.02, "rw_marker", 0.26)
         elif name == "wordmark": smp(t - 0.04, "rw_impact", 0.26)
+        elif name == "hit": smp(t - 0.02, "stinger-hit-short", 0.30)
+        elif name == "glitch": smp(t - 0.02, "error-2", 0.09)
 
 def make_audio(path):
     R.build_audio(path, schedule=sfx_schedule, music_gain=0.5, music_dips=[], samples=load_samples())
