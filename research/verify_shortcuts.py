@@ -255,3 +255,15 @@ _x = _sp.symbols("x")
 assert _sp.simplify(_sp.integrate(2*_x*_sp.exp(_x**2), _x) - _sp.exp(_x**2)) == 0
 assert _sp.simplify(_sp.integrate(3*_x**2*_sp.exp(_x**3), _x) - _sp.exp(_x**3)) == 0
 print("JEE_APP OK")
+
+
+# CSIR_APP promo (7 Dec 2026): the three true/false cards and the first-comment question
+import sympy as _sp
+from sympy.combinatorics.named_groups import SymmetricGroup as _S
+_A = _sp.Matrix(5, 5, lambda i, j: 2 if i == j else 1)
+assert _A.det() == 6                                     # card 1: TRUE
+assert _S(3).order() == 6 and not _S(3).is_abelian       # card 2: FALSE (S3 is order 6, not cyclic)
+_n = _sp.symbols("n", positive=True)
+assert _sp.limit((1 / _n**(1 + 1/_n)) / (1/_n), _n, _sp.oo) == 1   # card 3: FALSE (limit comparison with 1/n)
+assert 15 % 3 == 0 and (5 - 1) % 3 != 0                  # first comment: order 15 = 3*5, 3 does not divide 4, so cyclic (TRUE)
+print("CSIR_APP OK")

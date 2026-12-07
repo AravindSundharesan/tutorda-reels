@@ -1,0 +1,9 @@
+How many did you get right? Comment your score out of 3. Your first week of the subscription is completely free: search "TutorDA LMS" on Google Play.
+
+1. The 5×5 matrix with 2 on the diagonal and 1 everywhere else has determinant 6. TRUE: A = I + J, so the eigenvalues are 6, 1, 1, 1, 1.
+2. Every group of order 6 is cyclic. FALSE: S₃ has order 6 and isn't even abelian.
+3. The sum of 1/n^(1 + 1/n) converges. FALSE: n^(1/n) → 1, so the terms behave like 1/n and the series diverges.
+
+Practise CSIR-NET Mathematical Sciences questions like these in our new maths app, with hints and full explanations. Every lesson in every course is free. It's an Android app for now.
+
+#CSIRNET #CSIRNETMaths #TutorDA #MathsApp #LinearAlgebra

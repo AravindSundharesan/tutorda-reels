@@ -1,0 +1,81 @@
+[
+ [
+  [
+   "Three C S I R NET statements. True or false?",
+   0.97,
+   0.1
+  ],
+  [
+   "Decide before the card flips.",
+   1.0,
+   0
+  ]
+ ],
+ [
+  [
+   "One. This five by five matrix has determinant six.",
+   1.02,
+   1.2
+  ],
+  [
+   "True. It's I plus J, so the eigenvalues are six, one, one, one, one.",
+   1.04,
+   0
+  ]
+ ],
+ [
+  [
+   "Two. Every group of order six is cyclic.",
+   1.02,
+   1.2
+  ],
+  [
+   "False. S three has order six, and it isn't even abelian.",
+   1.04,
+   0
+  ]
+ ],
+ [
+  [
+   "Three. The sum of one over n to the power one plus one over n converges.",
+   1.04,
+   1.2
+  ],
+  [
+   "False. It behaves like one over n, so it diverges.",
+   1.04,
+   0
+  ]
+ ],
+ [
+  [
+   "How many did you get?",
+   1.0,
+   0.1
+  ],
+  [
+   "Practise for C S I R NET in TutorDA's new app, with hints and full explanations.",
+   1.04,
+   0
+  ]
+ ],
+ [
+  [
+   "Your first week of the subscription is free.",
+   1.0,
+   0.12
+  ],
+  [
+   "Search TutorDA, L M S, on Google Play.",
+   1.0,
+   0
+  ]
+ ],
+ [
+  [
+   "Follow TutorDA.",
+   1.0,
+   0
+  ]
+ ]
+]
