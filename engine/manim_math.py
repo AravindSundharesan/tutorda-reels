@@ -5112,91 +5112,100 @@ class MethodKiller14(ShortReel2):
 
 
 class MethodKiller15(ShortReel2):
-    """Method Killer #15 (7 Dec): series instead of L'Hopital x4.
-    lim_{x->0} (e^{-x^2/2} - cos x)/(x^3 tan x): both series start 1 - x^2/2 and cancel, numerator = x^4/8 - x^4/24,
-    denominator ~ x^4, answer 1/12. Trap: keep terms up to the denominator's power. MK5 shape (best reach)."""
+    """Method Killer #15 (7 Dec, v2 on Aro's ask for a PYQ): JEE Main 26 Jun 2022 Shift 2 (also 17 Mar 2021 Shift 1, k = 6).
+    lim (cos(sin x) - cos x)/x^4: cos u = 1 - u^2/2 + u^4/24, the 1s and the u^4 terms cancel, only (x^2 - sin^2 x)/2 is left,
+    sin^2 x = x^2 - x^4/3, so the top is x^4/6 and the answer is 1/6. Trap: sin x ~ x gives 0. MK5 shape."""
     EVENTS = "mk15"; SERIES = "Method Killer #15"
     CAP_PILL = True; CAP_Y = 1560; CAP_FS = 38; CAP_X = X(490)
     def construct(self):
         self.setup_common(); C, wt = K.C, K.wt
         RD = "#E5484D"; P = lambda x, y: [X(x), Y(y), 0]
-        OFF = json.load(open(os.path.join(KIT, "topics/jee_mk15/vo/offsets.json")))  # 7 clips: hook, ask, series, x^4 left, bottom, predict, answer
+        OFF = json.load(open(os.path.join(KIT, "topics/jee_mk15/vo/offsets.json")))  # 8 clips: hook, ask, cos u, cancel, squares, sin^2, predict, answer
         self.add(self.hdr); lb = self.label(self.SERIES, False); self.add(lb)
         self.add(Line(P(96, 318), P(870, 318), color=RULE, stroke_width=3))
         # ---------- frame 0 ----------
-        title = VGroup(H("STOP", 84, INK), H("L'HÔPITAL ×4", 84, RD)).arrange(RIGHT, buff=px(22)); fitw(title, 700); title.move_to(P(490, 385))
-        I1 = M(r"\lim_{x\to0}\frac{e^{-x^2/2}-\cos x}{x^3\tan x}", 76); fitw(I1, 640); I1.next_to(title, DOWN, buff=px(30)).set_x(X(490))
-        st = tag("School method", 28, WHITE_, GREY_P).next_to(I1, DOWN, buff=px(24)).set_x(X(490))
+        title = VGroup(H("STOP", 84, INK), H("L'HÔPITAL ×4", 84, RD)).arrange(RIGHT, buff=px(22)); fitw(title, 700); title.move_to(P(490, 380))
+        pyq = tag("JEE Main 2022 · 26 Jun, Shift 2  ·  also 2021", 28, WHITE_, INK).next_to(title, DOWN, buff=px(14)).set_x(X(490))
+        I1 = M(r"\lim_{x\to0}\frac{\cos(\sin x)-\cos x}{x^4}", 76); fitw(I1, 640); I1.next_to(pyq, DOWN, buff=px(22)).set_x(X(490))
+        st = tag("School method", 28, WHITE_, GREY_P).next_to(I1, DOWN, buff=px(20)).set_x(X(490))
         eqs = M(r"\frac{0}{0}\ \xrightarrow{\ \text{diff}\ }\ \frac{0}{0}\ \xrightarrow{\ \text{diff}\ }\ \frac{0}{0}\ \xrightarrow{\ \text{diff}\ }\ \cdots", 66)
-        fitw(eqs, 660); eqs.next_to(st, DOWN, buff=px(16)).set_x(X(490))
-        note = B("4 rounds of differentiating x³ tan x…", 32, GREY_P, SEMIBOLD).next_to(eqs, DOWN, buff=px(12))
+        fitw(eqs, 660); eqs.next_to(st, DOWN, buff=px(14)).set_x(X(490))
+        note = B("4 rounds of differentiating cos(sin x)…", 32, GREY_P, SEMIBOLD).next_to(eqs, DOWN, buff=px(10))
         school = VGroup(st, eqs, note)
-        ans = MathTex(r"=", r"\frac{1}{12}", font_size=62, color=INK); ans[1].set_opacity(0)
-        card = RoundedRectangle(width=px(520), height=ans.height + px(100), corner_radius=0.28, fill_color=WHITE_, fill_opacity=1, stroke_color=TEAL, stroke_width=4)
+        ans = MathTex(r"=", r"\frac{1}{6}", font_size=62, color=INK); ans[1].set_opacity(0)
+        card = RoundedRectangle(width=px(520), height=ans.height + px(92), corner_radius=0.28, fill_color=WHITE_, fill_opacity=1, stroke_color=TEAL, stroke_width=4)
         ctag = tag("TutorDA way · series", 30, WHITE_, TEAL)
-        card.next_to(note, DOWN, buff=px(44)).set_x(X(490)); ctag.move_to(card.get_top()); ans.move_to(card.get_center() + DOWN * px(4))
+        card.next_to(note, DOWN, buff=px(40)).set_x(X(490)); ctag.move_to(card.get_top()); ans.move_to(card.get_center() + DOWN * px(4))
         bl = RoundedRectangle(width=max(ans[1].width + px(30), px(120)), height=ans[1].height + px(16), corner_radius=0.08, fill_color="#FFF1E0", fill_opacity=1, stroke_width=0).move_to(ans[1])
         blank = VGroup(bl, DashedVMobject(bl.copy().set_fill(opacity=0).set_stroke(OR, 4), num_dashes=22))
         cardg = VGroup(card, ctag, ans, blank)
-        self.add(title, I1, school, cardg)
+        self.add(title, pyq, I1, school, cardg)
         x1 = Line(school.get_corner(UL) + LEFT * px(8), school.get_corner(DR) + RIGHT * px(8), color=RD, stroke_width=10)
         x2 = Line(school.get_corner(DL) + LEFT * px(8), school.get_corner(UR) + RIGHT * px(8), color=RD, stroke_width=10)
         self.until(wt(0, 0, -0.12)); self.ev("stamp")
         self.play(Create(x1), Create(x2), school.animate.set_opacity(0.35), run_time=0.4, rate_func=EXPO)
         self.play(Indicate(blank, color=OR, scale_factor=1.1), run_time=0.6)
-        rf = tag("Every JEE student does this", 30, WHITE_, OR).move_to(st)
-        self.until(wt(0, 5, 0.05)); self.play(FadeIn(rf, scale=1.1), run_time=0.3)
-        ask = tag("Comment your guess first", 34, WHITE_, OR).next_to(card, DOWN, buff=px(26))
+        twice = tag("Asked twice in JEE Main", 30, WHITE_, OR).move_to(st)
+        self.until(wt(0, 5, 0.05)); self.ev("tick"); self.play(FadeIn(twice, scale=1.1), Indicate(pyq, color=OR, scale_factor=1.06), run_time=0.4)
+        ask = tag("Comment your guess first", 34, WHITE_, OR).next_to(card, DOWN, buff=px(24))
         self.until(wt(1, 0, 0.05)); self.ev("tick"); self.play(FadeIn(ask, scale=1.12), run_time=0.35)
         # ---------- target layout after the wipe (measured) ----------
-        I1t = I1.copy().scale(0.58).move_to(P(490, 402))
-        chip = tag("near 0: write the series", 30, WHITE_, TEAL).next_to(I1t, DOWN, buff=px(14)).set_x(X(490))
-        FS = 54
-        rE = MathTex(r"e^{-x^2/2}", r"=", r"1-\frac{x^2}{2}", r"+\frac{x^4}{8}", font_size=FS, color=INK)
-        rC = MathTex(r"\cos x", r"=", r"1-\frac{x^2}{2}", r"+\frac{x^4}{24}", font_size=FS, color=INK)
-        rE.next_to(chip, DOWN, buff=px(18)).set_x(X(470))
-        rC.next_to(rE, DOWN, buff=px(10)); rC.shift(RIGHT * (rE[1].get_x() - rC[1].get_x()))
-        nr = MathTex(r"e^{-x^2/2}-\cos x", r"=\frac{x^4}{8}-\frac{x^4}{24}", font_size=FS, color=INK)
-        fitw(nr, 700); nr.next_to(rC, DOWN, buff=px(20)).set_x(X(490))
-        dr = MathTex(r"x^3\tan x", r"\approx x^3\cdot x", r"=x^4", font_size=FS, color=INK)
-        fitw(dr, 700); dr.next_to(nr, DOWN, buff=px(12)).set_x(X(490))
-        cy = dr.get_bottom()[1] - px(44) - card.height / 2
-        # ---------- clip 1: wipe, the two series ----------
+        I1t = I1.copy().scale(0.52).move_to(P(490, 392))
+        FS = 50
+        rule = MathTex(r"\cos u", r"=", r"1", r"-\frac{u^2}{2}", r"+\frac{u^4}{24}", font_size=42, color=INK)
+        rule.next_to(I1t, DOWN, buff=px(16)).set_x(X(490))
+        rb = SurroundingRectangle(rule, buff=px(12), corner_radius=0.12, color=TEAL, stroke_width=4)
+        rS = MathTex(r"\cos(\sin x)", r"=", r"1", r"-\frac{\sin^2 x}{2}", r"+\frac{\sin^4 x}{24}", font_size=FS, color=INK)
+        rX = MathTex(r"\cos x", r"=", r"1", r"-\frac{x^2}{2}", r"+\frac{x^4}{24}", font_size=FS, color=INK)
+        rS.next_to(rb, DOWN, buff=px(16)).set_x(X(464))
+        rX.next_to(rS, DOWN, buff=px(6)); rX.shift(RIGHT * (rS[1].get_x() - rX[1].get_x()))
+        for r_ in (rS, rX):
+            r_[2].shift(RIGHT * (rS[2].get_x() - r_[2].get_x())) if r_ is rX else None
+        dq = MathTex(r"\text{top}", r"\approx\frac{x^2-\sin^2 x}{2}", font_size=46, color=INK)
+        sq = MathTex(r"\sin^2 x", r"=x^2-\frac{x^4}{3}", font_size=46, color=INK)
+        dsq = VGroup(dq, sq).arrange(RIGHT, buff=px(60)); fitw(dsq, 740); dsq.next_to(rX, DOWN, buff=px(20)).set_x(X(490))
+        grp = VGroup(rule, rb, rS, rX, dq, sq)
+        if grp.width > px(740): grp.scale(px(740) / grp.width)
+        cy = dsq.get_bottom()[1] - px(40) - card.height / 2
+        # ---------- clip 2: wipe, cos u ----------
         self.until(C[2] - 0.05); self.ev("wipe")
-        self.play(FadeOut(VGroup(school, x1, x2, rf, ask), shift=DOWN * 0.2), FadeOut(title, shift=UP * 0.2),
+        self.play(FadeOut(VGroup(school, x1, x2, twice, ask, pyq), shift=DOWN * 0.2), FadeOut(title, shift=UP * 0.2),
                   I1.animate.become(I1t), cardg.animate.move_to([X(490), cy, 0]), run_time=0.45, rate_func=EXPO)
-        self.until(wt(2, 2, 0.05)); self.play(FadeIn(chip, shift=DOWN * 0.08), run_time=0.3)
-        self.until(wt(2, 4, 0.0)); self.ev("tick")
-        self.play(FadeIn(rE, shift=DOWN * 0.06), run_time=0.35); self.play(FadeIn(rC, shift=DOWN * 0.06), run_time=0.35)
-        self.until(wt(2, 8, 0.05)); self.play(Indicate(rE[2], color=OR, scale_factor=1.08), Indicate(rC[2], color=OR, scale_factor=1.08), run_time=0.6)
-        s1 = Line(rE[2].get_corner(DL), rE[2].get_corner(UR), color=RD, stroke_width=6)
-        s2 = Line(rC[2].get_corner(DL), rC[2].get_corner(UR), color=RD, stroke_width=6)
-        self.until(wt(2, 16, 0.0)); self.ev("stamp")
-        self.play(Create(s1), Create(s2), rE[2].animate.set_opacity(0.3), rC[2].animate.set_opacity(0.3), run_time=0.4)
-        self.until(wt(3, 0, 0.05)); self.play(rE[3].animate.set_color(TEAL), rC[3].animate.set_color(TEAL), run_time=0.3)
-        self.until(wt(3, 7, 0.0)); self.ev("tick"); self.play(FadeIn(nr[0]), run_time=0.25)
-        self.play(FadeIn(nr[1], shift=LEFT * 0.08), run_time=0.35)
-        # ---------- clip 2: the bottom ----------
-        self.until(wt(4, 0, 0.05)); self.play(FadeIn(dr[0], shift=DOWN * 0.06), run_time=0.3)
-        self.until(wt(4, 3, 0.05)); self.play(FadeIn(dr[1], shift=LEFT * 0.06), run_time=0.3)
-        self.until(wt(4, 10, 0.0)); self.ev("stamp"); self.play(FadeIn(dr[2], scale=1.2), run_time=0.35)
-        self.until(wt(5, 0, 0.05)); self.play(Indicate(blank, color=OR, scale_factor=1.12), run_time=0.4)
-        T0 = wt(5, 3) + 0.5; T1 = C[6] - 0.1
+        self.until(wt(2, 2, 0.0)); self.play(FadeIn(rule[0:2]), run_time=0.25)
+        self.until(wt(2, 5, 0.0)); self.ev("tick"); self.play(FadeIn(rule[2], scale=1.2), run_time=0.25)
+        self.until(wt(2, 6, 0.0)); self.play(FadeIn(rule[3], shift=LEFT * 0.06), run_time=0.3)
+        self.until(wt(2, 11, 0.0)); self.play(FadeIn(rule[4], shift=LEFT * 0.06), Create(rb), run_time=0.35)
+        self.play(FadeIn(rS, shift=DOWN * 0.06), run_time=0.35); self.play(FadeIn(rX, shift=DOWN * 0.06), run_time=0.35)
+        # ---------- clip 3: cancel ----------
+        def strike(m): return Line(m.get_corner(DL) + LEFT * px(6), m.get_corner(UR) + RIGHT * px(6), color=RD, stroke_width=6) if m.width > px(40) else Line(m.get_corner(DL) + (LEFT + DOWN) * px(10), m.get_corner(UR) + (RIGHT + UP) * px(10), color=RD, stroke_width=6)
+        self.until(wt(3, 1, 0.0)); self.ev("stamp")
+        self.play(Create(strike(rS[2])), Create(strike(rX[2])), rS[2].animate.set_opacity(0.3), rX[2].animate.set_opacity(0.3), run_time=0.35)
+        self.until(wt(3, 4, 0.0)); self.ev("stamp")
+        self.play(Create(strike(rS[4])), Create(strike(rX[4])), rS[4].animate.set_opacity(0.3), rX[4].animate.set_opacity(0.3), run_time=0.35)
+        # ---------- clip 4: only the squares ----------
+        self.until(wt(4, 2, 0.0)); self.play(rS[3].animate.set_color(TEAL), rX[3].animate.set_color(TEAL), run_time=0.3)
+        self.until(wt(4, 5, 0.0)); self.ev("tick"); self.play(FadeIn(dq, shift=DOWN * 0.06), run_time=0.4)
+        # ---------- clip 5: sin^2 x ----------
+        self.until(wt(5, 1, 0.0)); self.play(FadeIn(sq[0]), run_time=0.25)
+        self.until(wt(5, 5, 0.0)); self.ev("stamp"); self.play(FadeIn(sq[1], shift=LEFT * 0.08), run_time=0.4)
+        # ---------- clip 6: predict ----------
+        self.until(C[6] + 0.05); self.play(Indicate(blank, color=OR, scale_factor=1.12), run_time=0.4)
+        T0 = wt(6, 3) + 0.5; T1 = C[7] - 0.1
         cnt = always_redraw(lambda: H(str(max(1, 3 - int((self.renderer.time - T0) / ((T1 - T0) / 3)))), 72, OR).move_to(bl))
         self.until(T0); self.add(cnt)
-        # ---------- clip 3: reveal, trap, follow ----------
+        # ---------- clip 7: reveal, trap, follow ----------
         self.until(T1); self.ev("stamp"); cnt.clear_updaters()
         a2 = ans[1].copy().set_opacity(1).set_color(TEAL)
         box = SurroundingRectangle(ans, buff=px(10), corner_radius=0.14, color=TEAL, stroke_width=6)
-        why = tag("1/8 − 1/24 = 1/12", 30, WHITE_, TEAL).move_to(ctag)
-        trap = B("Trap: keep terms up to x⁴, the power at the bottom", 31, GREY_P, SEMIBOLD); fitw(trap, 700)
+        why = tag("top = (x⁴/3) ÷ 2 = x⁴/6", 30, WHITE_, TEAL).move_to(ctag)
+        trap = B("Trap: sin x ≈ x gives 0. Keep the x³ term.", 31, GREY_P, SEMIBOLD); fitw(trap, 700)
         trap.next_to(card, DOWN, buff=px(16)).set_x(X(490))
         self.play(FadeOut(cnt), FadeOut(blank, scale=0.9), FadeIn(a2, scale=1.25), Create(box), Transform(ctag, why), run_time=0.45, rate_func=EXPO)
         self.play(FadeIn(trap, shift=UP * 0.05), run_time=0.3)
         FY = next((y for y in range(900, 1600, 5) if Y(y) + px(85) < trap.get_bottom()[1] - px(30)), 1600)
         open(os.path.join(KIT, "out", "mk15_layout.txt"), "w").write(
-            f"FY {FY} card_bottom_px {(Y(0)-card.get_bottom()[1])/px(1):.0f} trap_bottom {(Y(0)-trap.get_bottom()[1])/px(1):.0f} dr_bottom {(Y(0)-dr.get_bottom()[1])/px(1):.0f} T0 {T0:.2f} T1 {T1:.2f}\n")
-        self.until(C[6] + OFF[6][1] - 0.15); self.ev("tick")
+            f"FY {FY} card_bottom_px {(Y(0)-card.get_bottom()[1])/px(1):.0f} trap_bottom {(Y(0)-trap.get_bottom()[1])/px(1):.0f} sq_bottom {(Y(0)-dsq.get_bottom()[1])/px(1):.0f} grp_w {grp.width/px(1):.0f} T0 {T0:.2f} T1 {T1:.2f}\n")
+        self.until(C[7] + OFF[7][1] - 0.15); self.ev("tick")
         follow_card(self, P, FY, cx=486)
         self.until(K.DUR)
         json.dump(getattr(self, "_events", []), open(os.path.join(KIT, "out", f"{self.EVENTS}_events.json"), "w"))

@@ -2,7 +2,7 @@
  [
   "A",
   "SA",
-  "Stop using L'H\u00f4pital four times. | Every JEE student gets stuck here."
+  "Stop using L'H\u00f4pital four times. | JEE Main asked this limit twice."
  ],
  [
   "A",
@@ -12,17 +12,22 @@
  [
   "B",
   "SA",
-  "Near zero, write the series. | Both start with one, | minus x squared by two, | so they cancel."
+  "Near zero, cos u is one, | minus u squared by two, | plus u to the four by twenty-four."
  ],
  [
   "B",
   "SA",
-  "Only x to the four is left: | one by eight, | minus one by twenty-four."
+  "The ones cancel. | The fourth powers cancel."
  ],
  [
   "C",
   "SA",
-  "And x cubed tan x | is just x to the four."
+  "Only the squares are left: | x squared minus sine squared x, | by two."
+ ],
+ [
+  "C",
+  "SA",
+  "And sine squared x is x squared, | minus x to the four by three."
  ],
  [
   "D",
@@ -32,6 +37,6 @@
  [
   "E",
   "SA",
-  "One by twelve. Follow TutorDA for tomorrow's method killer."
+  "One by six. Follow TutorDA for tomorrow's method killer."
  ]
 ]

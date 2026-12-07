@@ -6,8 +6,8 @@
    0.15
   ],
   [
-   "Every JEE student gets stuck here.",
-   1.05,
+   "JEE Main asked this limit twice.",
+   1.08,
    0
   ]
  ],
@@ -20,27 +20,29 @@
  ],
  [
   [
-   "Near zero, write the series.",
-   1.05,
-   0.1
-  ],
-  [
-   "Both start with one, minus x squared by two, so they cancel.",
-   1.07,
+   "Near zero, cos u is one, minus u squared by two, plus u to the four by twenty-four.",
+   1.11,
    0
   ]
  ],
  [
   [
-   "Only x to the four is left: one by eight, minus one by twenty-four.",
-   1.07,
+   "The ones cancel. The fourth powers cancel.",
+   1.11,
    0
   ]
  ],
  [
   [
-   "And x cubed tan x is just x to the four.",
-   1.06,
+   "Only the squares are left: x squared minus sine squared x, by two.",
+   1.11,
+   0
+  ]
+ ],
+ [
+  [
+   "And sine squared x is x squared, minus x to the four by three.",
+   1.11,
    0
   ]
  ],
@@ -48,12 +50,12 @@
   [
    "So the answer is...?",
    0.95,
-   1.5
+   1.3
   ]
  ],
  [
   [
-   "One by twelve.",
+   "One by six.",
    0.95,
    0.2
   ],

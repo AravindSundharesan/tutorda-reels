@@ -285,3 +285,23 @@ _N17 = _s17.exp(-_x17**2/2) - _s17.cos(_x17); _D17 = _x17**3*_s17.tan(_x17)
 _ok17.append(all(_s17.limit(_s17.diff(_D17, _x17, k), _x17, 0) == 0 for k in range(4)) and _s17.limit(_s17.diff(_D17, _x17, 4), _x17, 0) != 0)
 _ok17.append(all(_s17.limit(_s17.diff(_N17, _x17, k), _x17, 0) == 0 for k in range(4)))
 print("MK15 checks:", "ALL OK" if all(_ok17) else _ok17, "| L =", _L17, "| practice (tan x - sin x)/x^3 ->", _pr17)
+
+
+# ---- MK15 v2 (7 Dec 2026, Aro asked for a PYQ): JEE Main 26 Jun 2022 Shift 2 (and 17 Mar 2021 Shift 1, k = 6):
+# lim_{x->0} (cos(sin x) - cos x)/x^4 = 1/6 via cos u = 1 - u^2/2 + u^4/24 ----
+import sympy as _s18
+_x18 = _s18.symbols("x")
+_N18 = _s18.cos(_s18.sin(_x18)) - _s18.cos(_x18)
+_L18 = _s18.limit(_N18 / _x18**4, _x18, 0)
+_sq18 = _s18.series(_s18.sin(_x18)**2, _x18, 0, 6).removeO()
+_ok18 = [_L18 == _s18.Rational(1, 6), _s18.expand(_sq18 - (_x18**2 - _x18**4/3)) == 0,
+         _s18.expand(_s18.series(_N18, _x18, 0, 6).removeO() - _x18**4/6) == 0,
+         _s18.expand(_s18.series(_s18.sin(_x18)**4/24 - _x18**4/24, _x18, 0, 6).removeO()) == 0,     # fourth powers cancel to x^4 order
+         all(_s18.limit(_s18.diff(_N18, _x18, k), _x18, 0) == 0 for k in range(4)),                   # L'Hopital: 4 rounds
+         _s18.limit((_s18.cos(_x18) - _s18.cos(_x18))/_x18**4, _x18, 0) == 0]                          # trap: sin x ~ x gives 0
+_pr18 = _s18.limit((_s18.tan(_x18) - _s18.sin(_x18)) / _x18**3, _x18, 0)
+_ok18.append(_pr18 == _s18.Rational(1, 2))
+print("MK15 PYQ checks:", "ALL OK" if all(_ok18) else _ok18, "| L =", _L18, "| k =", 1/_L18)
+_pr18b = _s18.limit((_s18.cos(_s18.tan(_x18)) - _s18.cos(_x18)) / _x18**4, _x18, 0)       # first comment for MK15 PYQ
+assert _pr18b == -_s18.Rational(1, 3), _pr18b
+print("MK15 first comment: (cos(tan x) - cos x)/x^4 ->", _pr18b)

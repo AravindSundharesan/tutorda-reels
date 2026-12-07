@@ -1,0 +1,11 @@
+Send this to the friend who still uses L'Hôpital four times on this limit.
+
+JEE Main 2022, 26 June, Shift 2: lim x→0 (cos(sin x) − cos x) / x⁴. JEE Main 2021 (17 March, Shift 1) asked the same limit as f(0) = 1/k. The school way stays 0/0 for three rounds, so you differentiate cos(sin x) four times.
+
+The TutorDA way: near 0, cos u = 1 − u²/2 + u⁴/24. Put u = sin x and u = x. The 1s cancel, the fourth powers cancel, and only (x² − sin²x)/2 is left. Since sin²x = x² − x⁴/3, the top is x⁴/6. Answer: 1/6, so k = 6.
+
+The rule: keep the series up to the power at the bottom. The trap: sin x ≈ x makes the top 0, so keep the x³ term of sin x.
+
+Method Killer series, part 15, for JEE Main 2027.
+
+#JEE #JEEMain2027 #JEEMaths #Limits #JEEPYQ
