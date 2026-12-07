@@ -247,3 +247,11 @@ _id16 = all(abs(4*_m16.cos(t)**2 - 1 - _m16.sin(3*t)/_m16.sin(t)) < 1e-12 for t 
 _pr16 = _m16.fprod([4*_m16.cos(_d(a))**2 - 1 for a in (10, 30, 90)])   # practice: (4cos^2 10-1)(4cos^2 30-1)(4cos^2 90-1) = sin270/sin10
 _ok16 = [abs(_v16 - 36) < 1e-10, _id16, abs(_pr16 - (_m16.sin(_d(270))/_m16.sin(_d(10)))) < 1e-10]
 print("MK14 checks:", "ALL OK" if all(_ok16) else _ok16, "| value", _m16.nstr(_v16, 15))
+
+
+# JEE_APP promo (7 Dec 2026): hook integral and first-comment variant
+import sympy as _sp
+_x = _sp.symbols("x")
+assert _sp.simplify(_sp.integrate(2*_x*_sp.exp(_x**2), _x) - _sp.exp(_x**2)) == 0
+assert _sp.simplify(_sp.integrate(3*_x**2*_sp.exp(_x**3), _x) - _sp.exp(_x**3)) == 0
+print("JEE_APP OK")
