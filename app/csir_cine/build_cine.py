@@ -47,23 +47,24 @@ HEADS = [  # kicker, line 1, line 2 (yellow)
 ]
 SCREEN = ["shot05.png", "shot10.png", "shot05.png", "shot01.png", "shot02.png"]
 # pop-out cards: (beat, screenshot, crop x, y, w, h, card width, left, top in the rig, depth)
-POPS = [
-    (0, "shot05.png", 40, 780, 1000, 230, 420, 470, 110, 170),
-    (0, "shot05.png", 40, 1060, 1000, 230, 420, 500, 380, 250),
-    (1, "shot10.png", 40, 600, 1000, 340, 420, 470, 80, 170),
-    (1, "shot10.png", 40, 1040, 1000, 190, 420, 500, 380, 260),
-    (1, "shot10.png", 40, 1230, 1000, 190, 420, 480, 560, 150),
-    (2, "shot05.png", 40, 1060, 1000, 230, 420, 500, 120, 240),
-    (2, "shot05.png", 40, 780, 1000, 230, 420, 470, 400, 160),
-    (3, "shot01.png", 60, 430, 960, 760, 420, 480, 60, 210),
-    (3, "shot01.png", 40, 1960, 1000, 140, 420, 490, 520, 150),
+POPS = [  # crops kept narrow and shown large so the app text is readable on a phone
+    (0, "shot05.png", 40, 780, 720, 210, 500, 350, 90, 170),
+    (0, "shot05.png", 40, 1060, 720, 210, 500, 380, 360, 250),
+    (1, "shot10.png", 40, 600, 800, 330, 520, 340, 40, 170),
+    (1, "shot10.png", 40, 1040, 720, 190, 500, 380, 330, 260),
+    (1, "shot10.png", 40, 1230, 720, 190, 500, 360, 530, 150),
+    (2, "shot05.png", 40, 1060, 720, 210, 500, 380, 90, 240),
+    (2, "shot05.png", 40, 780, 720, 210, 500, 350, 370, 160),
+    (3, "shot01.png", 60, 430, 800, 760, 500, 350, 20, 210),
+    (3, "shot01.png", 40, 1960, 680, 140, 480, 370, 520, 150),
 ]
-TAGS = [  # (beat, text, page left, page top, delay)
-    (1, "Built on your feedback", 360, 1300, 0.9),
-    (2, "Shaped by your feedback", 340, 1300, 0.9),
-    (3, "Every step, any time", 380, 1300, 0.9),
-    (4, "Every lesson free", 420, 1300, 1.0),
+TAGS = [  # (beat, text, page left, page top, word it lands on)
+    (1, "Built on your feedback", 360, 1300, ("1", "feedback")),
+    (2, "Shaped by your feedback", 340, 1300, ("2", "feedback")),
+    (3, "Every step, any time", 380, 1300, ("3", "every")),
+    (4, "Every lesson free", 420, 1300, ("4", "free")),
 ]
+TAGS = [(b, txt, l, t, round(tw(int(c), w) - 0.1 - (C[b] - 0.08), 3)) for b, txt, l, t, (c, w) in TAGS]
 
 DISPLAY = [(r"\bC S I R NET\b", "CSIR-NET"), (r"\bL M S\b", "LMS")]
 clips = json.load(open(os.path.join(KIT, "topics", "csir_cine", "clips.json")))
@@ -123,7 +124,7 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:#04050
 .tag{{position:absolute;z-index:6;font-weight:800;font-size:40px;background:#FFC83D;color:#121326;padding:12px 24px;border-radius:16px;white-space:nowrap;opacity:0;box-shadow:0 18px 40px rgba(0,0,0,.45)}}
 .badge{{position:absolute;left:470px;top:180px;width:360px;height:360px;border-radius:50%;background:#FFC83D;color:#121326;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:86px;line-height:.95;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 10px rgba(255,200,61,.25);opacity:0}}
 .badge small{{font-size:34px;letter-spacing:3px;font-weight:700}}
-#sub{{z-index:60;position:absolute;left:461px;top:1595px;transform:translate(-50%,-50%);max-width:800px;background:#fff;color:#121326;font-weight:600;font-size:42px;line-height:1.25;padding:16px 30px;border-radius:22px;text-align:center;white-space:nowrap;display:none;box-shadow:0 12px 30px rgba(0,0,0,.4)}}
+#sub{{z-index:60;position:absolute;left:461px;top:1548px;transform:translate(-50%,-50%);max-width:800px;background:#fff;color:#121326;font-weight:600;font-size:42px;line-height:1.25;padding:16px 30px;border-radius:22px;text-align:center;white-space:nowrap;display:none;box-shadow:0 12px 30px rgba(0,0,0,.4)}}
 .end{{position:absolute;inset:0;background:#04050C;opacity:0;z-index:40}}
 .end .h{{position:absolute;left:70px;width:782px;text-align:center;font-weight:800}}
 .qr{{position:absolute;left:291px;top:930px;width:340px;height:340px;background:#fff;border-radius:28px;padding:18px;box-shadow:0 0 0 10px rgba(255,200,61,.25)}}
@@ -148,8 +149,8 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:#04050
  <div class="spot" style="left:150px;top:700px;width:780px;height:780px;background:radial-gradient(closest-side,rgba(79,70,229,.5),rgba(79,70,229,0))"></div>
  <img src="{shot('icon1.png')}" style="position:absolute;left:371px;top:330px;width:180px;height:180px;border-radius:42px;box-shadow:0 18px 44px rgba(0,0,0,.6)">
  <div class="h" style="top:560px;font-size:70px;letter-spacing:-1.5px">Get it on <span style="color:#FFC83D">Google Play</span></div>
- <div class="srch"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6B6577" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>TutorDA LMS</div>
- <div class="qr"><img src="{shot('qr_play.png')}"></div>
+ <div class="srch" id="qsrch"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6B6577" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span id="qtype"></span><span id="qcar" style="display:inline-block;width:4px;height:52px;background:#E8641B;margin-left:2px"></span></div>
+ <div class="qr" id="qbox"><img src="{shot('qr_play.png')}"></div>
  <div class="h" style="top:1300px;font-size:38px;font-weight:600;color:#C9CBE0">Scan to download · Android</div>
 </div>
 <div class="end" id="fol">
@@ -181,21 +182,25 @@ function render(t){{
     el.querySelectorAll('span').forEach((sp,j)=>{{ const pin=k===0?1:ease(cl((t-s-j*0.07)/0.45)), pout=ease(cl((t-(e-0.18)-j*0.04)/0.3));
       sp.style.transform=`translateY(${{(1-pin)*110 - pout*110}}%)`; }}); }});
   // rig: slow drift, a whip turn on every beat, face front for the free beat
-  const whip = b===0 ? 0 : 38*(1-ease(cl(since/0.7)));
+  const whip = b===0 ? 0 : 30*(1-ease(cl(since/0.5)));
   let ry = -22 + 5*Math.sin(t*0.45) + whip, rx = 8 + 2*Math.sin(t*0.35);
   if(b===4){{ const f=io(cl(since/0.8)); ry = ry*(1-f) + (-6)*f; }}
   document.getElementById('rig').style.transform=`translateZ(${{-40*(1-ease(cl(since/0.7)))*(b>0?1:0)}}px) rotateY(${{ry}}deg) rotateX(${{rx}}deg)`;
   document.querySelectorAll('.ly').forEach(el=>{{ const k=+el.dataset.b; el.style.opacity = k===b ? (b===0?1:ease(cl(since/0.25))) : (k===b-1 && since<0.25 ? 1 : 0); el.style.zIndex = k===b?2:1; }});
   document.querySelectorAll('.pop').forEach(el=>{{ const k=+el.dataset.b, z=+el.dataset.z, j=+el.dataset.k;
     if(k!==b){{ el.style.opacity=0; return; }}
-    const d = k===0 ? 0 : 0.35 + 0.18*(j%3), p = k===0 ? 1 : backo(cl((since-d)/0.5)), out=cl((t-(B[k+1]-0.25))/0.25);
+    const d = k===0 ? 0 : 0.08 + 0.14*(j%3), p = k===0 ? 1 : backo(cl((since-d)/0.45)), out=cl((t-(B[k+1]-0.25))/0.25);
     el.style.opacity = k===0 ? 1-out : Math.min(cl((since-d)/0.15),1-out);
     el.style.transform=`translateZ(${{z*p + 14*Math.sin(t*1.3+j)}}px)`; }});
-  const bd=document.getElementById('badge'), bp=cl((t-B[4]-0.35)/0.55);
+  const bd=document.getElementById('badge'), bp=cl((t-B[4]-0.1)/0.5);
   bd.style.opacity = b===4 && t<QR_T ? cl(bp*3) : 0; bd.style.transform=`translateZ(${{260*backo(bp)}}px) rotate(${{-10+8*Math.sin(t)}}deg)`;
   document.querySelectorAll('.tag').forEach(el=>{{ const k=+el.dataset.b, d=+el.dataset.d;
     if(k!==b || t>=QR_T){{ el.style.opacity=0; return; }} const p=ease(cl((since-d)/0.4)), out=cl((t-(B[k+1]-0.2))/0.2);
     el.style.opacity=Math.min(p,1-out); el.style.transform=`translateX(${{(1-p)*160}}px) rotate(-3deg)`; }});
+  const qt=document.getElementById('qtype'), qa=QR_T+0.3, qs='TutorDA LMS'; qt.textContent=qs.slice(0,Math.round(cl((t-qa)/0.9)*qs.length));
+  document.getElementById('qcar').style.opacity=(Math.floor(t*2.5)%2===0||(t>qa&&t<qa+0.9))?1:0;
+  document.getElementById('qbox').style.boxShadow=`0 0 0 ${{10+8*Math.abs(Math.sin(t*3))}}px rgba(255,200,61,.3)`;
+  document.getElementById('qbox').style.transform=`scale(${{0.85+0.15*ease(cl((t-QR_T-0.6)/0.4))}})`;
   document.getElementById('qrsc').style.opacity = t>=FOL_T ? 0 : ease(cl((t-QR_T)/0.3));
   document.getElementById('fol').style.opacity = ease(cl((t-FOL_T)/0.3));
   const fb=document.getElementById('fbtn'), fp=cl((t-FOL_T-0.45)/0.4); fb.style.opacity=cl(fp*3); fb.style.transform=`scale(${{0.6+0.4*backo(fp)}})`;
@@ -235,7 +240,7 @@ def preview(ts):
 def main():
     out = os.path.join(KIT, "out", "csir_cine"); fr = os.path.join(out, "frames"); os.makedirs(fr, exist_ok=True)
     for f in os.listdir(fr): os.remove(os.path.join(fr, f))
-    ev = [["wipe", B[k]] for k in range(1, 5)] + [["stamp", B[4] + 0.35], ["wipe", QR_T], ["wordmark", FOL_T], ["chime", C[6] + 0.05]]
+    ev = [["wipe", B[k]] for k in range(1, 5)] + [["stamp", B[4] + 0.1], ["wipe", QR_T], ["wordmark", FOL_T], ["chime", C[6] + 0.05]]
     json.dump(ev, open(os.path.join(KIT, "out", "csircine_events.json"), "w"))
     n = int(DUR * FPS)
     with sync_playwright() as p:
