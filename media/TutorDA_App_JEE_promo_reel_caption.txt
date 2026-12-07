@@ -1,11 +1,7 @@
-Search "TutorDA LMS" on Google Play. Your first week of the subscription is completely free.
+JEE Main is getting closer. Still not sure which chapters you're weak at? Search "TutorDA LMS" on Google Play: your first week of the subscription is completely free.
 
-Did you get ∫2x·e^(x²) dx in five seconds? Put u = x², so du = 2x dx, and it becomes ∫e^u du = e^(x²) + C.
+Stop guessing. Our new maths app gives you dynamic assessments built on your feedback, dynamic lessons shaped by your feedback, and an AI Solver that shows every step, any time.
 
-Questions like this are in our new maths app, each with a hint and a full explanation. You also get JEE Maths lessons for Main and Advanced, and an AI Solver for every doubt.
+Every lesson in every course is free, including JEE Maths for Main and Advanced. It's an Android app for now.
 
-JEE Main 2027 Session 1 starts on 20 January, so practise a little every day. Every lesson in every course is free.
-
-It's an Android app for now.
-
-#TutorDA #JEEMain2027 #JEEMaths #MathsApp #JEEPreparation
+#JEEMain2027 #JEE #JEEMaths #TutorDA #MathsApp

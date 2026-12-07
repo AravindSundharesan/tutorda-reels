@@ -1,0 +1,238 @@
+[
+ {
+  "words": [
+   "JEE",
+   "Main",
+   "is",
+   "getting",
+   "closer,",
+   "every",
+   "single",
+   "day."
+  ],
+  "starts": [
+   0.1,
+   0.491,
+   0.98,
+   1.14,
+   1.5,
+   2.1,
+   2.42,
+   2.94
+  ],
+  "match": 0.75,
+  "clip_start": 0.1
+ },
+ {
+  "words": [
+   "You",
+   "practise",
+   "every",
+   "day,",
+   "but",
+   "you're",
+   "stuck.",
+   "Same",
+   "mistakes",
+   "in",
+   "every",
+   "mock",
+   "test."
+  ],
+  "starts": [
+   3.63,
+   3.79,
+   4.31,
+   4.59,
+   4.87,
+   5.03,
+   5.31,
+   5.87,
+   6.19,
+   6.75,
+   6.95,
+   7.23,
+   7.59
+  ],
+  "match": 1.0,
+  "clip_start": 3.63
+ },
+ {
+  "words": [
+   "What",
+   "are",
+   "you",
+   "weak",
+   "at?",
+   "You",
+   "don't",
+   "even",
+   "know."
+  ],
+  "starts": [
+   8.423,
+   8.543,
+   8.663,
+   8.783,
+   9.103,
+   9.303,
+   9.503,
+   9.823,
+   10.103
+  ],
+  "match": 1.0,
+  "clip_start": 8.423
+ },
+ {
+  "words": [
+   "Stop",
+   "guessing.",
+   "Meet",
+   "TutorDA,",
+   "our",
+   "new",
+   "learning",
+   "app."
+  ],
+  "starts": [
+   10.822,
+   11.222,
+   12.102,
+   12.502,
+   13.302,
+   13.502,
+   13.702,
+   14.13
+  ],
+  "match": 0.88,
+  "clip_start": 10.822
+ },
+ {
+  "words": [
+   "Dynamic",
+   "assessments,",
+   "built",
+   "on",
+   "your",
+   "feedback."
+  ],
+  "starts": [
+   14.718,
+   15.238,
+   15.958,
+   16.278,
+   16.398,
+   16.64
+  ],
+  "match": 0.83,
+  "clip_start": 14.718
+ },
+ {
+  "words": [
+   "Dynamic",
+   "lessons,",
+   "shaped",
+   "by",
+   "your",
+   "feedback."
+  ],
+  "starts": [
+   17.515,
+   18.035,
+   18.675,
+   19.115,
+   19.235,
+   19.493
+  ],
+  "match": 0.83,
+  "clip_start": 17.475
+ },
+ {
+  "words": [
+   "And",
+   "an",
+   "AI",
+   "Solver",
+   "that",
+   "shows",
+   "every",
+   "step,",
+   "any",
+   "time."
+  ],
+  "starts": [
+   20.358,
+   20.478,
+   20.738,
+   20.998,
+   21.398,
+   21.558,
+   21.918,
+   22.198,
+   22.678,
+   23.038
+  ],
+  "match": 0.9,
+  "clip_start": 20.358
+ },
+ {
+  "words": [
+   "Every",
+   "lesson",
+   "is",
+   "free.",
+   "And",
+   "your",
+   "first",
+   "week",
+   "of",
+   "the",
+   "subscription",
+   "is",
+   "free",
+   "too."
+  ],
+  "starts": [
+   23.825,
+   24.145,
+   24.545,
+   24.745,
+   25.105,
+   25.345,
+   25.585,
+   25.825,
+   26.145,
+   26.225,
+   26.345,
+   27.025,
+   27.265,
+   27.623
+  ],
+  "match": 0.93,
+  "clip_start": 23.825
+ },
+ {
+  "words": [
+   "Search",
+   "TutorDA,",
+   "L",
+   "M",
+   "S,",
+   "on",
+   "Google",
+   "Play."
+  ],
+  "starts": [
+   28.332,
+   28.652,
+   29.492,
+   29.772,
+   30.012,
+   30.212,
+   30.412,
+   30.892
+  ],
+  "match": 1.0,
+  "clip_start": 28.332
+ }
+]

@@ -1,0 +1,11 @@
+Search "TutorDA LMS" on Google Play. Your first week of the subscription is completely free.
+
+Did you get ∫2x·e^(x²) dx in five seconds? Put u = x², so du = 2x dx, and it becomes ∫e^u du = e^(x²) + C.
+
+Questions like this are in our new maths app, each with a hint and a full explanation. You also get JEE Maths lessons for Main and Advanced, and an AI Solver for every doubt.
+
+JEE Main 2027 Session 1 starts on 20 January, so practise a little every day. Every lesson in every course is free.
+
+It's an Android app for now.
+
+#TutorDA #JEEMain2027 #JEEMaths #MathsApp #JEEPreparation
