@@ -1,0 +1,168 @@
+[
+ {
+  "words": [
+   "C",
+   "S",
+   "I",
+   "R",
+   "NET",
+   "maths",
+   "prep",
+   "that",
+   "adapts",
+   "to",
+   "you.",
+   "Meet",
+   "TutorDA's",
+   "new",
+   "app."
+  ],
+  "starts": [
+   0.1,
+   0.38,
+   0.54,
+   0.74,
+   0.94,
+   1.34,
+   1.74,
+   2.02,
+   2.14,
+   2.58,
+   2.7,
+   2.98,
+   3.353,
+   4.1,
+   4.309
+  ],
+  "match": 0.8,
+  "clip_start": 0.1
+ },
+ {
+  "words": [
+   "Dynamic",
+   "assessments,",
+   "built",
+   "on",
+   "your",
+   "feedback."
+  ],
+  "starts": [
+   4.871,
+   5.391,
+   6.071,
+   6.391,
+   6.511,
+   6.739
+  ],
+  "match": 0.83,
+  "clip_start": 4.871
+ },
+ {
+  "words": [
+   "Dynamic",
+   "lessons,",
+   "shaped",
+   "by",
+   "your",
+   "feedback."
+  ],
+  "starts": [
+   7.495,
+   8.015,
+   8.615,
+   8.975,
+   9.095,
+   9.33
+  ],
+  "match": 0.83,
+  "clip_start": 7.495
+ },
+ {
+  "words": [
+   "And",
+   "an",
+   "AI",
+   "Solver",
+   "that",
+   "shows",
+   "every",
+   "step,",
+   "any",
+   "time."
+  ],
+  "starts": [
+   10.1,
+   10.22,
+   10.46,
+   10.7,
+   11.14,
+   11.3,
+   11.62,
+   11.94,
+   12.42,
+   12.74
+  ],
+  "match": 0.9,
+  "clip_start": 10.1
+ },
+ {
+  "words": [
+   "Every",
+   "lesson",
+   "is",
+   "free,",
+   "and",
+   "your",
+   "first",
+   "week",
+   "of",
+   "the",
+   "subscription",
+   "is",
+   "free",
+   "too."
+  ],
+  "starts": [
+   13.454,
+   13.734,
+   14.094,
+   14.294,
+   14.654,
+   14.814,
+   15.054,
+   15.334,
+   15.614,
+   15.694,
+   15.774,
+   16.454,
+   16.654,
+   16.966
+  ],
+  "match": 0.93,
+  "clip_start": 13.454
+ },
+ {
+  "words": [
+   "Search",
+   "TutorDA,",
+   "L",
+   "M",
+   "S,",
+   "on",
+   "Google",
+   "Play."
+  ],
+  "starts": [
+   17.579,
+   18.034,
+   18.619,
+   18.939,
+   19.179,
+   19.339,
+   19.579,
+   20.019
+  ],
+  "match": 0.88,
+  "clip_start": 17.579
+ }
+]
