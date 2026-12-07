@@ -75,7 +75,7 @@ CHIPS = [
 
 SEC = [(max(0.0, a), b) for a, b, _, _ in TITLES]
 STAGES = [  # colour, giant word behind the phone, word colour
-    ("#4F46E5", "5 SEC", "rgba(255,255,255,.16)"),
+    ("#4F46E5", "", "rgba(255,255,255,.16)"),   # no watermark word on the hook (Aro, 7 Dec)
     ("#0F766E", "TRICK", "rgba(255,255,255,.16)"),
     ("#4F46E5", "HINT", "rgba(255,255,255,.16)"),
     ("#1E3A8A", "JEE", "rgba(255,255,255,.15)"),
