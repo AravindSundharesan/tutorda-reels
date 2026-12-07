@@ -41,8 +41,8 @@ TITLES = [  # (t_in, t_out, pill, title)
     (-1, C[1] - 0.08, "JEE MAIN · 5-SECOND CHALLENGE", "Can you solve this?"),
     (C[1] - 0.08, C[2] - 0.08, "THE TRICK", "Substitute u = x²"),
     (C[2] - 0.08, C[3] - 0.08, "IN THE TUTORDA APP", "Practise with hints"),
-    (C[3] - 0.08, tw(3, "And") - 0.1, "JEE MATHS", "Main + Advanced"),
-    (tw(3, "And") - 0.1, C[4] - 0.08, "AI SOLVER", "Every doubt, solved"),
+    (C[3] - 0.08, tw(3, "And", 1) - 0.1, "JEE MATHS", "Main + Advanced"),
+    (tw(3, "And", 1) - 0.1, C[4] - 0.08, "AI SOLVER", "Every doubt, solved"),
     (C[4] - 0.08, C[5] - 0.08, "JEE MAIN 2027", "Starts 20 January"),
     (C[5] - 0.08, QR_T, "SUBSCRIPTION", "First week free"),
 ]
@@ -69,14 +69,14 @@ TAPS = [
 ]
 
 CHIPS = [
-    (tw(2, "Questions"), C[3] - 0.1, "Same question, in the app", "r", 700),
+    (tw(2, "Questions"), C[3] - 0.1, "Same question, in the app", "r", 600),
     (tw(2, "explanation") + 0.3, C[3] - 0.1, "Hint + full explanation", "l", 1290),
 ]
 
 SEC = [(max(0.0, a), b) for a, b, _, _ in TITLES]
 STAGES = [  # colour, giant word behind the phone, word colour
     ("#4F46E5", "", "rgba(255,255,255,.16)"),   # no watermark word on the hook (Aro, 7 Dec)
-    ("#0F766E", "TRICK", "rgba(255,255,255,.16)"),
+    ("#0F766E", "", "rgba(255,255,255,.16)"),   # keep the maths panel clean
     ("#4F46E5", "HINT", "rgba(255,255,255,.16)"),
     ("#1E3A8A", "JEE", "rgba(255,255,255,.15)"),
     ("#312E81", "SOLVE", "rgba(255,255,255,.15)"),
@@ -96,19 +96,19 @@ def tex(n):
 FX = []
 # HOOK: the question, a 3-2-1 ring, then the substitution and the answer
 H_OUT = PHONE_IN
-FX.append(an("pop", -1, H_OUT, "left:181px;top:700px;width:560px", f'<img src="{tex("q.png")}" style="width:560px;display:block">', "hq"))
+FX.append(an("pop", -1, H_OUT, "left:181px;top:700px;width:560px", f'<img src="{tex("q.svg")}" style="width:560px;display:block">', "hq"))
 cd0 = tw(0, "seconds") + 0.55
 for k in range(3):
     FX.append(an("pop", cd0 + k * 0.62, cd0 + k * 0.62 + 0.5, "left:371px;top:1060px", str(3 - k), "cd"))
-FX.append(an("up", tw(1, "Put") - 0.1, H_OUT, "left:131px;top:1040px;width:660px", f'<img src="{tex("m.png")}" style="width:520px;display:block;margin:0 auto">', "hm"))
-FX.append(an("pop", tw(1, "answer") - 0.05, H_OUT, "left:111px;top:1160px;width:700px", f'<img src="{tex("a.png")}" style="width:480px;display:block"><span class="ok">✓</span>', "ha"))
+FX.append(an("up", tw(1, "Put") - 0.1, H_OUT, "left:131px;top:1040px;width:660px", f'<img src="{tex("m.svg")}" style="width:520px;display:block;margin:0 auto">', "hm"))
+FX.append(an("pop", tw(1, "answer") - 0.05, H_OUT, "left:111px;top:1160px;width:700px", f'<img src="{tex("a.svg")}" style="width:480px;display:block"><span class="ok">✓</span>', "ha"))
 # app: cross and tick on the real quiz screen
 FX.append(an("draw", tw(2, "explanation") - 0.3, C[3] - 0.1, f"left:{sx(880):.0f}px;top:{sy(1044) - 30:.0f}px", '<svg width="60" height="60" viewBox="0 0 60 60"><path class="dp" d="M14 14L46 46M46 14L14 46" stroke="#E5484D" stroke-width="9" stroke-linecap="round" fill="none"/></svg>', "mark"))
 FX.append(an("draw", tw(2, "explanation"), C[3] - 0.1, f"left:{sx(880):.0f}px;top:{sy(1278) - 30:.0f}px", '<svg width="60" height="60" viewBox="0 0 60 60"><path class="dp" d="M10 32L25 46L50 15" stroke="#16A34A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>', "mark"))
 # JEE Main / Advanced fly out of the Learn screen
 for k, (txt, side, y, t) in enumerate([("JEE Main", "l", 720, tw(3, "Main")), ("JEE Advanced", "r", 760, tw(3, "Advanced")), ("3D Geometry", "l", 900, tw(3, "Advanced") + 0.2)]):
     pos = f"left:84px;top:{y}px" if side == "l" else f"right:242px;top:{y}px"
-    FX.append(an("fly", t - 0.05, tw(3, "And") - 0.12, pos, txt, "lvl", f'data-fx="{461 - (160 if side == "l" else 760)}" data-fy="{980 - y}"'))
+    FX.append(an("fly", t - 0.05, tw(3, "And", 1) - 0.12, pos, txt, "lvl", f'data-fx="{461 - (160 if side == "l" else 760)}" data-fy="{980 - y}"'))
 # AI Solver: the steps light up
 for k, y in enumerate([677, 838, 1127]):
     t = tw(3, "every") + k * 0.18
