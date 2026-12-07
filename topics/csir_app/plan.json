@@ -1,70 +1,65 @@
 [
  [
   [
-   "Three C S I R NET statements. True or false?",
+   "Preparing for C S I R NET maths?",
    0.97,
    0.1
   ],
   [
-   "Decide before the card flips.",
+   "Here's what changes with TutorDA's new app.",
    1.0,
    0
   ]
  ],
  [
   [
-   "One. This five by five matrix has determinant six.",
+   "Old way: the same fixed test for everyone.",
    1.02,
-   1.2
+   0.25
   ],
   [
-   "True. It's I plus J, so the eigenvalues are six, one, one, one, one.",
-   1.04,
-   0
-  ]
- ],
- [
-  [
-   "Two. Every group of order six is cyclic.",
+   "TutorDA: dynamic assessments, built on your feedback.",
    1.02,
-   1.2
-  ],
-  [
-   "False. S three has order six, and it isn't even abelian.",
-   1.04,
    0
   ]
  ],
  [
   [
-   "Three. The sum of one over n to the power one plus one over n converges.",
-   1.04,
-   1.2
+   "Old way: the same lessons, in the same order.",
+   1.02,
+   0.25
   ],
   [
-   "False. It behaves like one over n, so it diverges.",
-   1.04,
+   "TutorDA: dynamic lessons that change with your feedback.",
+   1.02,
    0
   ]
  ],
  [
   [
-   "How many did you get?",
+   "Old way: your doubt waits for the next class.",
+   1.02,
+   0.25
+  ],
+  [
+   "TutorDA: the AI Solver shows every step, any time.",
+   1.02,
+   0
+  ]
+ ],
+ [
+  [
+   "Your first week of the subscription is completely free.",
    1.0,
    0.1
   ],
   [
-   "Practise for C S I R NET in TutorDA's new app, with hints and full explanations.",
-   1.04,
+   "And every lesson in every course is free.",
+   1.0,
    0
   ]
  ],
  [
-  [
-   "Your first week of the subscription is free.",
-   1.0,
-   0.12
-  ],
   [
    "Search TutorDA, L M S, on Google Play.",
    1.0,

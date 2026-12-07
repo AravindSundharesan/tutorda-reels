@@ -1,4 +1,4 @@
-"""TutorDA LMS CSIR-NET promo reel: a 3-card true/false quiz, then the app. Built from the JEE app reel (1080x1920, ~30.7 s): the short cut of app/demo/build_demo.py.
+"""TutorDA LMS CSIR-NET promo reel v2: old way vs TutorDA flip cards (pure promotion, no problem solving). Built from the JEE app reel (1080x1920, ~30.7 s): the short cut of app/demo/build_demo.py.
 
 A student's tour of the app on one phone that stays on screen: real listing screenshots (app/play/shot01-11),
 tap ripples on the real buttons, camera zooms into the part being talked about, step labels and subtitles.
@@ -21,7 +21,7 @@ SCR = "/tmp/claude-0/-home-claude/e6c84629-6587-5520-9af9-68613b079764/scratchpa
 
 
 def tw(clip, word, nth=0):
-    hits = [t for w, t in W[clip] if w.strip(",.?!'").lower() == word.lower().strip("'")]
+    hits = [t for w, t in W[clip] if w.strip(",.?!':").lower() == word.lower().strip("'")]
     return round(hits[nth], 3)
 
 
@@ -35,18 +35,17 @@ def font(n):
 
 # ---------------- steps (one per voice clip) ----------------
 ST = [(C[k] - 0.08, C[k + 1] - 0.08) for k in range(len(C) - 1)] + [(C[-1] - 0.08, DUR)]
-QR_T = tw(5, "Search") - 0.1           # the download card replaces the phone here
-PHONE_IN = tw(4, "Practise") - 0.15     # the quiz has no phone; the app arrives after "How many did you get?"
+QR_T = tw(5, "Search") - 0.1           # the download card
+PHONE_IN = 999.0                        # this reel has no phone walkthrough: the real screens live on the cards
 TITLES = [  # (t_in, t_out, pill, title)
-    (-1, C[1] - 0.08, "CSIR-NET MATHS · QUICK QUIZ", "True or false?"),
-    (C[1] - 0.08, C[2] - 0.08, "STATEMENT 1 OF 3", "Linear algebra"),
-    (C[2] - 0.08, C[3] - 0.08, "STATEMENT 2 OF 3", "Group theory"),
-    (C[3] - 0.08, C[4] - 0.08, "STATEMENT 3 OF 3", "Real analysis"),
-    (C[4] - 0.08, C[5] - 0.08, "IN THE TUTORDA APP", "Practise for CSIR-NET"),
-    (C[5] - 0.08, QR_T, "SUBSCRIPTION", "First week free"),
+    (-1, C[1] - 0.08, "CSIR-NET MATHS · NEW APP", "Prep, upgraded"),
+    (C[1] - 0.08, C[2] - 0.08, "1 OF 3 · ASSESSMENTS", "Tests that adapt"),
+    (C[2] - 0.08, C[3] - 0.08, "2 OF 3 · LESSONS", "Lessons that adapt"),
+    (C[3] - 0.08, C[4] - 0.08, "3 OF 3 · DOUBTS", "Solved, any time"),
+    (C[4] - 0.08, QR_T, "SUBSCRIPTION", "First week free"),
 ]
 
-SCREENS = [(0.0, "shot07.png"), (C[5] - 0.08, "shot02.png")]
+SCREENS = [(0.0, "shot07.png")]
 
 
 def cut(t, z=1.0, fx=0.5, fy=0.5):
@@ -54,20 +53,11 @@ def cut(t, z=1.0, fx=0.5, fy=0.5):
 
 
 CAM = [cut(0.0, 1.0)]
-
-TAPS = [(tw(4, "hints"), 300, 800)]
-
-CHIPS = [(tw(4, "NET") - 0.05, C[5] - 0.1, "CSIR-NET Mathematical Sciences", "l", 1290)]
+TAPS = []
+CHIPS = []
 
 SEC = [(max(0.0, a), b) for a, b, _, _ in TITLES]
-STAGES = [  # colour, giant word behind the phone, word colour
-    ("#0F766E", "", ""),
-    ("#1E3A8A", "", ""),
-    ("#0F766E", "", ""),
-    ("#C2410C", "", ""),
-    ("#4F46E5", "CSIR", "rgba(255,255,255,.15)"),
-    ("#FFC83D", "FREE", "rgba(18,19,38,.12)"),
-]
+STAGES = [("#0F766E", "", ""), ("#1E3A8A", "", ""), ("#0F766E", "", ""), ("#C2410C", "", ""), ("#FFC83D", "FREE", "rgba(18,19,38,.12)")]
 
 def sx(x): return 231 + 10 + x * 440 / 1080
 def sy(y): return 495 + 10 + y * 978 / 2400
@@ -78,26 +68,22 @@ def an(kind, t_in, t_out, style, inner, cls="", extra=""):
 def tex(n):
     return "file://" + os.path.join(HERE, n)
 
-# ---- the quiz cards: (appear, decide-from, flip, leave, verdict, front html, back html) ----
+def scr(name, pos):
+    return f'<div class="cimg"><img src="{shot(name)}" style="object-position:{pos}"></div>'
+
+# ---- old way -> TutorDA flip cards: (appear, flip, leave, old-way text, feature, detail, real screen) ----
 CARDS = [
-    (C[1] - 0.08, tw(1, "six") + 0.35, tw(1, "True") - 0.15, C[2] - 0.4, True,
-     f'<div class="cf-l">STATEMENT 1</div><div class="cf-t">This 5×5 matrix has determinant 6.</div><img src="{tex("m1.svg")}" style="height:250px;margin-top:18px">',
-     f'<img src="{tex("e1.svg")}" style="width:500px">'),
-    (C[2] - 0.08, tw(2, "cyclic") + 0.35, tw(2, "False") - 0.15, C[3] - 0.4, False,
-     '<div class="cf-l">STATEMENT 2</div><div class="cf-t" style="font-size:62px;margin-top:40px">Every group of order 6 is cyclic.</div>',
-     f'<img src="{tex("e2.svg")}" style="height:150px"><div class="cb-x">S₃ has order 6, so a group of order 6 need not be cyclic.</div>'),
-    (C[3] - 0.08, tw(3, "converges") + 0.35, tw(3, "False") - 0.15, C[4] - 0.4, False,
-     f'<div class="cf-l">STATEMENT 3</div><img src="{tex("s3.svg")}" style="height:190px;margin-top:26px"><div class="cf-t" style="margin-top:14px">converges.</div>',
-     f'<img src="{tex("e3.svg")}" style="height:190px"><div class="cb-x">So the series diverges, like the harmonic series.</div>'),
+    (C[1] - 0.08, tw(1, "TutorDA") - 0.1, C[2] - 0.4, "The same fixed test for everyone",
+     "Dynamic assessments", "Built on your feedback", scr("shot10.png", "50% 30%")),
+    (C[2] - 0.08, tw(2, "TutorDA") - 0.1, C[3] - 0.4, "The same lessons, in the same order",
+     "Dynamic lessons", "Change with your feedback", scr("shot05.png", "50% 42%")),
+    (C[3] - 0.08, tw(3, "TutorDA") - 0.1, C[4] - 0.4, "Your doubt waits for the next class",
+     "AI Solver", "Every step, any time", scr("shot01.png", "50% 18%")),
 ]
 FX = []
-# recap of the three answers while the voice asks "How many did you get?"
-FX.append(an("pop", C[4] - 0.05, PHONE_IN + 0.25, "left:131px;top:900px;width:660px", '<span class="rt">1 · TRUE</span><span class="rf">2 · FALSE</span><span class="rf">3 · FALSE</span>', "recap"))
-FX.append(an("draw", tw(4, "explanations") - 0.3, C[5] - 0.1, f"left:{sx(880):.0f}px;top:{sy(1044) - 30:.0f}px", '<svg width="60" height="60" viewBox="0 0 60 60"><path class="dp" d="M14 14L46 46M46 14L14 46" stroke="#E5484D" stroke-width="9" stroke-linecap="round" fill="none"/></svg>', "mark"))
-FX.append(an("draw", tw(4, "explanations"), C[5] - 0.1, f"left:{sx(880):.0f}px;top:{sy(1278) - 30:.0f}px", '<svg width="60" height="60" viewBox="0 0 60 60"><path class="dp" d="M10 32L25 46L50 15" stroke="#16A34A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>', "mark"))
 FX_HTML = "".join(FX)
 
-DISPLAY = [(r"\bC S I R NET\b", "CSIR-NET"), (r"\bL M S\b", "LMS"), (r"\bfive by five\b", "5 × 5"), (r"\bS three\b", "S₃"), (r"\bI plus J\b", "I + J")]
+DISPLAY = [(r"\bC S I R NET\b", "CSIR-NET"), (r"\bL M S\b", "LMS")]
 clips = json.load(open(os.path.join(KIT, "topics", "csir_app", "clips.json")))
 SUBS = []
 for i in range(len(W)):
@@ -119,11 +105,11 @@ SW, SH = 440, round(440 * 2400 / 1080)
 
 imgs = sorted({s for _, s in SCREENS})
 layers = "".join(f'<img class="ly" data-src="{s}" src="{shot(s)}">' for s in imgs)
-cards_html = '<div class="card hero" id="card0"><div class="face front"><div class="hero-tf"><span class="t">TRUE</span><span class="o">or</span><span class="f">FALSE</span></div><div class="hero-s">3 CSIR-NET maths statements</div><div class="hero-d"><i></i><i></i><i></i></div><div class="hero-n">Decide before the card flips</div></div></div>' + "".join(
-    f'<div class="card" id="card{k + 1}" data-a="{a:.3f}" data-d="{d:.3f}" data-f="{f:.3f}" data-o="{o:.3f}" data-v="{1 if v else 0}">'
-    f'<div class="face front">{fr}<div class="timer"><i></i></div></div>'
-    f'<div class="face back"><div class="verdict {"vt" if v else "vf"}">{"TRUE" if v else "FALSE"}</div>{bk}</div></div>'
-    for k, (a, d, f, o, v, fr, bk) in enumerate(CARDS))
+cards_html = '<div class="card hero" id="card0"><div class="face front"><div class="hero-s">CSIR-NET Mathematical Sciences</div><div class="hero-tf"><span class="f">OLD WAY</span><span class="o">vs</span><span class="t">TUTORDA</span></div><div class="hero-d"><i></i><i></i><i></i></div><div class="hero-n">3 things that change</div></div></div>' + "".join(
+    f'<div class="card" id="card{k + 1}" data-a="{a:.3f}" data-f="{f:.3f}" data-o="{o:.3f}">'
+    f'<div class="face front" style="justify-content:center"><div class="ow-l">OLD WAY</div><div class="ow-t">{old}<i class="strike"></i></div><div class="ow-x">✕</div></div>'
+    f'<div class="face back"><div class="nw-l">TUTORDA APP</div><div class="nw-t">{feat}</div><div class="nw-s">{det}</div>{img}</div></div>'
+    for k, (a, f, o, old, feat, det, img) in enumerate(CARDS))
 steps_html = "".join(
     f'<div class="stp" data-s="{a:.3f}" data-e="{b:.3f}"><div class="pill">{p}</div><div class="ttl">{t}</div></div>'
     for a, b, p, t in TITLES)
@@ -176,11 +162,21 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:#061A1
 .timer{{position:absolute;left:40px;right:40px;bottom:34px;height:14px;border-radius:7px;background:#EEE7DC;overflow:hidden}}
 .timer i{{position:absolute;left:0;top:0;bottom:0;width:100%;background:#FFC83D;transform-origin:left center}}
 .hero .face{{background:#121326;color:#fff;justify-content:center;gap:28px;border:4px solid rgba(255,255,255,.12)}}
-.hero-tf{{display:flex;align-items:baseline;gap:22px;font-weight:800}} .hero-tf .t{{font-size:96px;color:#22C55E}} .hero-tf .o{{font-size:44px;color:#9A9DB8}} .hero-tf .f{{font-size:96px;color:#F87171}}
-.hero-s{{font-weight:700;font-size:38px;color:#fff}} .hero-n{{font-weight:600;font-size:30px;color:#FFC83D}}
+.hero-tf{{display:flex;align-items:baseline;gap:18px;font-weight:800;white-space:nowrap}} .hero-tf .t{{font-size:66px;color:#22C55E}} .hero-tf .o{{font-size:36px;color:#9A9DB8}} .hero-tf .f{{font-size:66px;color:#F87171}}
+.hero-s{{font-weight:700;font-size:34px;color:#fff;text-align:center}} .hero-n{{font-weight:600;font-size:30px;color:#FFC83D}}
 .hero-d{{display:flex;gap:18px}} .hero-d i{{width:26px;height:26px;border-radius:50%;background:#FFC83D}}
 .tf{{position:absolute;left:131px;width:660px;top:1340px;display:flex;justify-content:space-between;z-index:31;opacity:0}}
 .tf span{{width:310px;height:96px;border-radius:48px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:44px;letter-spacing:2px;color:#fff;border:4px solid rgba(255,255,255,.7);background:rgba(255,255,255,.08)}}
+.ow-l{{font-weight:800;font-size:28px;letter-spacing:3px;color:#9A9DB8}}
+.ow-t{{position:relative;font-weight:800;font-size:60px;line-height:1.15;text-align:center;color:#6B6577;margin-top:30px;padding:0 10px}}
+.strike{{display:none;position:absolute;left:0;right:0;top:50%;height:8px;background:#E5484D;border-radius:4px;transform-origin:left center;transform:scaleX(0)}}
+.ow-x{{margin-top:36px;width:120px;height:120px;border-radius:50%;background:#E5484D;color:#fff;font-size:64px;font-weight:800;display:flex;align-items:center;justify-content:center;opacity:0}}
+.nw-l{{font-weight:800;font-size:26px;letter-spacing:3px;color:#C2410C}}
+.nw-t{{font-weight:800;font-size:56px;line-height:1.05;text-align:center;letter-spacing:-1px;margin-top:6px}}
+.nw-s{{font-weight:700;font-size:32px;color:#0F766E;margin-top:4px}}
+.cimg{{margin-top:18px;width:540px;height:340px;border-radius:24px;overflow:hidden;background:#090A14;padding:8px;box-shadow:0 12px 30px rgba(10,10,40,.3)}}
+.cimg img{{width:100%;height:100%;object-fit:cover;border-radius:17px;display:block}}
+.card .back{{justify-content:flex-start;gap:0;padding-top:30px}}
 .recap{{display:flex;flex-direction:column;gap:18px;align-items:center}}
 .recap span{{width:520px;text-align:center;font-weight:800;font-size:48px;padding:16px 0;border-radius:22px;color:#fff}}
 .recap .rt{{background:#16A34A}} .recap .rf{{background:#E5484D}}
@@ -239,9 +235,8 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:#061A1
 {chips_html}
 {FX_HTML}
 {cards_html}
-<div class="tf" id="tfb"><span id="bt">TRUE</span><span id="bf">FALSE</span></div>
-<div class="badge" id="badge"><small>FIRST</small>1 WEEK<small>FREE</small></div>
-<div class="note" id="note"><b>Plus:</b> every lesson in every course is free</div>
+<div class="badge" id="badge" style="left:271px;top:720px;width:380px;height:380px;font-size:84px"><small style="font-size:34px">FIRST</small>1 WEEK<small style="font-size:34px">FREE</small></div>
+<div class="note" id="note" style="top:1200px"><b>Plus:</b> every lesson in every course is free</div>
 
 <div class="end" id="qrsc">
  <div class="glow" style="left:200px;top:880px;width:520px;height:520px"></div>
@@ -269,7 +264,7 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:#061A1
 <div id="sub"></div>
 <script>
 const SCREENS={json.dumps(SCREENS)}, CAM={json.dumps(CAM)}, TAPS={json.dumps(TAPS)}, SUBS={json.dumps(SUBS)};
-const SW={SW}, SH={SH}, QR_T={QR_T}, FOL_T={ST[6][0]}, FBT={C[6] + 0.05}, FREE_T={tw(5, "first") - 0.05}, SUBT={tw(5, "subscription")}, PHONE_IN={PHONE_IN};
+const SW={SW}, SH={SH}, QR_T={QR_T}, FOL_T={ST[6][0]}, FBT={C[6] + 0.05}, FREE_T={tw(4, "first") - 0.05}, SUBT={tw(4, "And")}, PHONE_IN={PHONE_IN};
 const cl=x=>Math.max(0,Math.min(1,x)), ease=p=>1-Math.pow(1-p,3), io=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
 const SEC={json.dumps(SEC)};
 function backo(p){{const c1=1.4,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2);}}
@@ -296,22 +291,16 @@ function render(t){{
       if(el.classList.contains('pline')){{ el.style.clipPath=`inset(0 0 ${{(1-cl((t-i)/d))*100}}% 0)`; }} }}
     el.style.opacity=op; el.style.transform=tf;
     el.querySelectorAll('.wk i').forEach(d=>{{ d.classList.toggle('on', t>=+d.dataset.d); }}); }});
-  // quiz cards: slide in, a timer runs while you decide, the card flips to the verdict, then swipes away
+  // flip cards: old way slides in, gets struck out, flips to the TutorDA way, then swipes away
   const c0=document.getElementById('card0'); {{ const o=SEC[1][0]-0.25, p=ease(cl((t-o)/0.4)); c0.style.opacity = t<o ? 1 : 1-p; c0.style.transform=`translateY(${{-700*p}}px) rotate(${{-8*p}}deg)`; }}
-  document.querySelectorAll('.card[data-a]').forEach(el=>{{ const a=+el.dataset.a, d=+el.dataset.d, f=+el.dataset.f, o=+el.dataset.o, v=+el.dataset.v;
+  document.querySelectorAll('.card[data-a]').forEach(el=>{{ const a=+el.dataset.a, f=+el.dataset.f, o=+el.dataset.o;
     if(t<a || t>o+0.45){{ el.style.opacity=0; return; }}
-    const pin=ease(cl((t-a)/0.45)), pf=io(cl((t-f)/0.5)), po=ease(cl((t-o)/0.4));
+    const pin=ease(cl((t-a)/0.45)), pf=io(cl((t-f)/0.55)), po=ease(cl((t-o)/0.4));
     el.style.opacity=1;
-    el.style.transform=`translateY(${{(1-pin)*500}}px) translateX(${{(v?1:-1)*1100*po}}px) rotate(${{(v?1:-1)*18*po}}deg)`;
+    el.style.transform=`translateY(${{(1-pin)*500}}px) translateX(${{1100*po}}px) rotate(${{18*po}}deg)`;
     el.querySelector('.front').style.transform=`rotateY(${{180*pf}}deg)`; el.querySelector('.back').style.transform=`rotateY(${{180+180*pf}}deg)`;
-    el.querySelector('.timer i').style.transform=`scaleX(${{1-cl((t-d)/Math.max(0.3,f-d))}})`; }});
-  {{ const tfb=document.getElementById('tfb'); let on=null; document.querySelectorAll('.card[data-a]').forEach(el=>{{ if(t>=+el.dataset.d && t<+el.dataset.o) on=el; }});
-    tfb.style.opacity = on ? 1 : 0;
-    if(on){{ const f=+on.dataset.f, v=+on.dataset.v, pul=0.5+0.5*Math.sin(t*9), rev=t>=f+0.25;
-      const bt=document.getElementById('bt'), bf=document.getElementById('bf');
-      bt.style.background = rev ? (v?'#16A34A':'rgba(255,255,255,.05)') : `rgba(34,197,94,${{0.15+0.25*pul}})`;
-      bf.style.background = rev ? (!v?'#E5484D':'rgba(255,255,255,.05)') : `rgba(248,113,113,${{0.15+0.25*(1-pul)}})`;
-      bt.style.opacity = rev && !v ? .35 : 1; bf.style.opacity = rev && v ? .35 : 1; }} }}
+    el.querySelector('.strike').style.transform=`scaleX(${{ease(cl((t-(f-0.55))/0.35))}})`;
+    el.querySelector('.ow-x').style.opacity=cl((t-(f-0.3))/0.2); }});
   // screens: the latest one whose time has come, cross-faded in over 0.22 s
   let cur=0; SCREENS.forEach((s,i)=>{{ if(t>=s[0]) cur=i; }});
   document.querySelectorAll('.ly').forEach(el=>{{ el.style.opacity=0; el.style.zIndex=1; }});
@@ -370,7 +359,7 @@ def preview(ts):
 def main():
     out = os.path.join(KIT, "out", "csir_app"); fr = os.path.join(out, "frames"); os.makedirs(fr, exist_ok=True)
     for f in os.listdir(fr): os.remove(os.path.join(fr, f))
-    ev = [["wipe", t[0]] for t in TITLES[1:]] + [["stamp", c[2] + 0.2] for c in CARDS] + [["stamp", tw(5, "first") - 0.1], ["wordmark", ST[6][0]], ["chime", C[6] + 0.05]]
+    ev = [["wipe", t[0]] for t in TITLES[1:]] + [["stamp", c[1] + 0.25] for c in CARDS] + [["stamp", tw(4, "first") - 0.1], ["wordmark", ST[6][0]], ["chime", C[6] + 0.05]]
     json.dump(ev, open(os.path.join(KIT, "out", "csirapp_events.json"), "w"))
     n = int(DUR * FPS)
     with sync_playwright() as p:
