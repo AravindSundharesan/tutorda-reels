@@ -1,0 +1,252 @@
+[
+ {
+  "words": [
+   "It's",
+   "eleven",
+   "at",
+   "night,",
+   "and",
+   "you're",
+   "stuck",
+   "on",
+   "one",
+   "question."
+  ],
+  "starts": [
+   0.1,
+   0.3,
+   0.7,
+   0.94,
+   1.22,
+   1.38,
+   1.66,
+   1.94,
+   2.1,
+   2.34
+  ],
+  "match": 1.0,
+  "clip_start": 0.1
+ },
+ {
+  "words": [
+   "You",
+   "ask",
+   "your",
+   "study",
+   "group.",
+   "Nobody",
+   "replies."
+  ],
+  "starts": [
+   3.274,
+   3.394,
+   3.594,
+   3.754,
+   4.114,
+   4.514,
+   5.154
+  ],
+  "match": 1.0,
+  "clip_start": 3.274
+ },
+ {
+  "words": [
+   "And",
+   "tomorrow,",
+   "what",
+   "should",
+   "you",
+   "even",
+   "study",
+   "next?"
+  ],
+  "starts": [
+   6.251,
+   6.571,
+   6.971,
+   7.211,
+   7.371,
+   7.531,
+   7.771,
+   8.251
+  ],
+  "match": 1.0,
+  "clip_start": 6.251
+ },
+ {
+  "words": [
+   "Stop",
+   "waiting",
+   "for",
+   "help.",
+   "TutorDA's",
+   "new",
+   "app",
+   "has",
+   "two",
+   "AI",
+   "helpers."
+  ],
+  "starts": [
+   9.03,
+   9.39,
+   9.83,
+   10.03,
+   10.44,
+   11.123,
+   11.397,
+   11.67,
+   11.87,
+   12.213,
+   12.47
+  ],
+  "match": 0.64,
+  "clip_start": 9.03
+ },
+ {
+  "words": [
+   "The",
+   "AI",
+   "Solver.",
+   "Type",
+   "or",
+   "snap",
+   "your",
+   "question."
+  ],
+  "starts": [
+   13.537,
+   13.834,
+   14.057,
+   14.617,
+   15.137,
+   15.297,
+   15.697,
+   15.897
+  ],
+  "match": 0.88,
+  "clip_start": 13.497
+ },
+ {
+  "words": [
+   "It",
+   "shows",
+   "every",
+   "step,",
+   "and",
+   "you",
+   "can",
+   "share",
+   "it."
+  ],
+  "starts": [
+   16.788,
+   16.948,
+   17.268,
+   17.588,
+   17.948,
+   18.148,
+   18.308,
+   18.508,
+   18.788
+  ],
+  "match": 1.0,
+  "clip_start": 16.788
+ },
+ {
+  "words": [
+   "And",
+   "Daisy,",
+   "your",
+   "AI",
+   "mentor,",
+   "picks",
+   "what",
+   "to",
+   "learn",
+   "next",
+   "and",
+   "tracks",
+   "your",
+   "progress."
+  ],
+  "starts": [
+   19.372,
+   19.572,
+   20.052,
+   20.477,
+   20.732,
+   21.292,
+   21.612,
+   21.812,
+   21.932,
+   22.252,
+   22.612,
+   22.772,
+   23.172,
+   23.412
+  ],
+  "match": 0.93,
+  "clip_start": 19.372
+ },
+ {
+  "words": [
+   "Every",
+   "lesson",
+   "is",
+   "free.",
+   "And",
+   "your",
+   "first",
+   "week",
+   "of",
+   "the",
+   "subscription",
+   "is",
+   "free",
+   "too."
+  ],
+  "starts": [
+   24.333,
+   24.653,
+   25.053,
+   25.253,
+   25.613,
+   25.853,
+   26.093,
+   26.333,
+   26.653,
+   26.733,
+   26.853,
+   27.533,
+   27.773,
+   28.131
+  ],
+  "match": 0.93,
+  "clip_start": 24.333
+ },
+ {
+  "words": [
+   "Search",
+   "TutorDA,",
+   "L",
+   "M",
+   "S,",
+   "on",
+   "Google",
+   "Play."
+  ],
+  "starts": [
+   28.84,
+   29.16,
+   30.0,
+   30.28,
+   30.52,
+   30.72,
+   30.92,
+   31.4
+  ],
+  "match": 1.0,
+  "clip_start": 28.84
+ }
+]
