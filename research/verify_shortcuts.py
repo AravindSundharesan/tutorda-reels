@@ -305,3 +305,18 @@ print("MK15 PYQ checks:", "ALL OK" if all(_ok18) else _ok18, "| L =", _L18, "| k
 _pr18b = _s18.limit((_s18.cos(_s18.tan(_x18)) - _s18.cos(_x18)) / _x18**4, _x18, 0)       # first comment for MK15 PYQ
 assert _pr18b == -_s18.Rational(1, 3), _pr18b
 print("MK15 first comment: (cos(tan x) - cos x)/x^4 ->", _pr18b)
+
+
+# ---- MK16 (8 Dec 2026): e^x(f + f') = d(e^x f). PYQ JEE Main 27 Jun 2022 Shift 1:
+# int (x^2+1) e^x/(x+1)^2 dx = f(x) e^x + C, f = (x-1)/(x+1), f'''(1) = 3/4 ----
+import sympy as _s19
+_x19 = _s19.symbols("x")
+_f19 = (_x19 - 1)/(_x19 + 1)
+_ok19 = [_s19.simplify(_s19.diff(_f19*_s19.exp(_x19), _x19) - (_x19**2 + 1)*_s19.exp(_x19)/(_x19 + 1)**2) == 0,
+         _s19.simplify((_x19**2 + 1)/(_x19 + 1)**2 - (_f19 + 2/(_x19 + 1)**2)) == 0,
+         _s19.simplify(_s19.diff(_f19, _x19) - 2/(_x19 + 1)**2) == 0,
+         _s19.simplify(_s19.diff(_f19, _x19, 3) - 12/(_x19 + 1)**4) == 0,
+         _s19.diff(_f19, _x19, 3).subs(_x19, 1) == _s19.Rational(3, 4)]
+_pr19 = _s19.simplify(_s19.diff(_s19.exp(_x19)/(_x19 + 1), _x19) - _x19*_s19.exp(_x19)/(_x19 + 1)**2) == 0   # first comment
+_ok19.append(_pr19)
+print("MK16 checks:", "ALL OK" if all(_ok19) else _ok19, "| f'''(1) =", _s19.diff(_f19, _x19, 3).subs(_x19, 1))

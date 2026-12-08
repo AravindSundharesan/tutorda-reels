@@ -1,0 +1,11 @@
+Send this to the friend who still uses integration by parts on this one.
+
+JEE Main 2022, 27 June, Shift 1: ∫ (x²+1)eˣ/(x+1)² dx = f(x)eˣ + C. Find f‴(1).
+
+The TutorDA way: write x²+1 = (x²−1) + 2. The bracket becomes (x−1)/(x+1) + 2/(x+1)², and the second part is the derivative of the first. Since ∫ eˣ(f + f′) dx = eˣ f + C, f(x) = (x−1)/(x+1) = 1 − 2/(x+1). Then f‴(x) = 12/(x+1)⁴, so f‴(1) = 3/4.
+
+The rule: when you see eˣ times a bracket, look for f + f′. The trap: check the second part really is the derivative of the first before you use it.
+
+Method Killer series, part 16, for JEE Main 2027.
+
+#JEE #JEEMain2027 #JEEMaths #Integration #JEEPYQ

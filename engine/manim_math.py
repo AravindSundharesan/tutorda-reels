@@ -5209,3 +5209,95 @@ class MethodKiller15(ShortReel2):
         follow_card(self, P, FY, cx=486)
         self.until(K.DUR)
         json.dump(getattr(self, "_events", []), open(os.path.join(KIT, "out", f"{self.EVENTS}_events.json"), "w"))
+
+
+class MethodKiller16(ShortReel2):
+    """Method Killer #16 (8 Dec): e^x (f + f') integrates to e^x f. PYQ JEE Main 27 Jun 2022 Shift 1:
+    int (x^2+1) e^x/(x+1)^2 dx = f(x) e^x + C. Split x^2+1 = (x^2-1)+2 -> (x-1)/(x+1) + 2/(x+1)^2 = f + f', so f = (x-1)/(x+1);
+    the paper then asks f'''(1) = 12/(x+1)^4 at 1 = 3/4. MK5 shape."""
+    EVENTS = "mk16"; SERIES = "Method Killer #16"
+    CAP_PILL = True; CAP_Y = 1560; CAP_FS = 38; CAP_X = X(490)
+    def construct(self):
+        self.setup_common(); C, wt = K.C, K.wt
+        RD = "#E5484D"; P = lambda x, y: [X(x), Y(y), 0]
+        OFF = json.load(open(os.path.join(KIT, "topics/jee_mk16/vo/offsets.json")))  # 7 clips: hook, ask, split, f+f', rule, predict, answer
+        self.add(self.hdr); lb = self.label(self.SERIES, False); self.add(lb)
+        self.add(Line(P(96, 318), P(870, 318), color=RULE, stroke_width=3))
+        # ---------- frame 0 ----------
+        title = VGroup(H("STOP", 84, INK), H("BY PARTS", 84, RD)).arrange(RIGHT, buff=px(22)); fitw(title, 700); title.move_to(P(490, 380))
+        pyq = tag("JEE Main 2022 · 27 Jun, Shift 1", 28, WHITE_, INK).next_to(title, DOWN, buff=px(14)).set_x(X(490))
+        I1 = M(r"\int\frac{(x^2+1)\,e^x}{(x+1)^2}\,dx=f(x)\,e^x+C", 64); fitw(I1, 700); I1.next_to(pyq, DOWN, buff=px(22)).set_x(X(490))
+        st = tag("School method", 28, WHITE_, GREY_P).next_to(I1, DOWN, buff=px(20)).set_x(X(490))
+        eqs = M(r"\text{by parts}\ \to\ \text{by parts}\ \to\ \cdots", 60)
+        fitw(eqs, 640); eqs.next_to(st, DOWN, buff=px(14)).set_x(X(490))
+        note = B("pick u and dv, again and again…", 34, GREY_P, SEMIBOLD).next_to(eqs, DOWN, buff=px(10))
+        school = VGroup(st, eqs, note)
+        ans = MathTex(r"f(x)=", r"\frac{x-1}{x+1}", font_size=56, color=INK); ans[1].set_opacity(0)
+        card = RoundedRectangle(width=px(560), height=ans.height + px(74), corner_radius=0.28, fill_color=WHITE_, fill_opacity=1, stroke_color=TEAL, stroke_width=4)
+        ctag = tag("TutorDA way · eˣ(f + f′)", 30, WHITE_, TEAL)
+        card.next_to(note, DOWN, buff=px(40)).set_x(X(490)); ctag.move_to(card.get_top()); ans.move_to(card.get_center() + DOWN * px(4))
+        bl = RoundedRectangle(width=max(ans[1].width + px(30), px(120)), height=ans[1].height + px(16), corner_radius=0.08, fill_color="#FFF1E0", fill_opacity=1, stroke_width=0).move_to(ans[1])
+        blank = VGroup(bl, DashedVMobject(bl.copy().set_fill(opacity=0).set_stroke(OR, 4), num_dashes=24))
+        cardg = VGroup(card, ctag, ans, blank)
+        self.add(title, pyq, I1, school, cardg)
+        x1 = Line(school.get_corner(UL) + LEFT * px(8), school.get_corner(DR) + RIGHT * px(8), color=RD, stroke_width=10)
+        x2 = Line(school.get_corner(DL) + LEFT * px(8), school.get_corner(UR) + RIGHT * px(8), color=RD, stroke_width=10)
+        self.until(wt(0, 0, -0.12)); self.ev("stamp")
+        self.play(Create(x1), Create(x2), school.animate.set_opacity(0.35), run_time=0.4, rate_func=EXPO)
+        self.play(Indicate(blank, color=OR, scale_factor=1.1), run_time=0.6)
+        real = tag("Real JEE Main question", 30, WHITE_, OR).move_to(st)
+        self.until(wt(0, 6, 0.05)); self.ev("tick"); self.play(FadeIn(real, scale=1.1), Indicate(pyq, color=OR, scale_factor=1.06), run_time=0.4)
+        ask = tag("Comment your guess first", 34, WHITE_, OR).next_to(card, DOWN, buff=px(24))
+        self.until(wt(1, 0, 0.05)); self.ev("tick"); self.play(FadeIn(ask, scale=1.12), run_time=0.35)
+        # ---------- target layout after the wipe (measured) ----------
+        I1t = I1.copy().scale(0.6).move_to(P(490, 392))
+        FS = 50
+        r1 = MathTex(r"x^2+1", r"=(x^2-1)+2", font_size=FS, color=INK)
+        r1.next_to(I1t, DOWN, buff=px(20)).set_x(X(490))
+        r2 = MathTex(r"\frac{x^2+1}{(x+1)^2}=", r"\frac{x-1}{x+1}", r"+", r"\frac{2}{(x+1)^2}", font_size=FS, color=INK)
+        fitw(r2, 700); r2.next_to(r1, DOWN, buff=px(16)).set_x(X(476))
+        lf = tag("f", 30, WHITE_, TEAL).next_to(r2[1], DOWN, buff=px(8)); lfd = tag("f ′", 30, WHITE_, OR).next_to(r2[3], DOWN, buff=px(8))
+        r3 = MathTex(r"\text{check: }\left(\frac{x-1}{x+1}\right)'=\frac{2}{(x+1)^2}", font_size=38, color=GREY_P)
+        r3.next_to(VGroup(lf, lfd), DOWN, buff=px(10)).set_x(X(490))
+        rule = MathTex(r"\int e^x\,(f+f')\,dx", r"=e^x f", font_size=FS, color=INK); rule.next_to(r3, DOWN, buff=px(24)).set_x(X(490))
+        rb = SurroundingRectangle(rule, buff=px(14), corner_radius=0.12, color=TEAL, stroke_width=4)
+        grp = VGroup(r1, r2, lf, lfd, r3, rule, rb)
+        cy = rb.get_bottom()[1] - px(40) - card.height / 2
+        # ---------- clip 2: wipe, split the top ----------
+        self.until(C[2] - 0.05); self.ev("wipe")
+        self.play(FadeOut(VGroup(school, x1, x2, real, ask, pyq), shift=DOWN * 0.2), FadeOut(title, shift=UP * 0.2),
+                  I1.animate.become(I1t), cardg.animate.move_to([X(490), cy, 0]), run_time=0.45, rate_func=EXPO)
+        self.until(wt(2, 3, 0.0)); self.play(FadeIn(r1[0], shift=DOWN * 0.06), run_time=0.3)
+        self.until(wt(2, 8, 0.0)); self.ev("tick"); self.play(FadeIn(r1[1:], shift=LEFT * 0.06), run_time=0.35)
+        self.until(wt(2, 12, 0.0)); self.play(Indicate(r1[1], color=OR, scale_factor=1.08), run_time=0.5)
+        # ---------- clip 3: f + f' ----------
+        self.until(wt(3, 1, 0.0)); self.play(FadeIn(r2[0:2], shift=DOWN * 0.06), run_time=0.3)
+        self.until(wt(3, 9, 0.0)); self.play(FadeIn(r2[2:], shift=LEFT * 0.06), run_time=0.3)
+        self.until(wt(3, 10, 0.0)); self.ev("tick")
+        self.play(r2[1].animate.set_color(TEAL), FadeIn(lf, scale=1.15), run_time=0.25)
+        self.until(wt(3, 12, 0.0)); self.ev("stamp")
+        self.play(r2[3].animate.set_color(OR), FadeIn(lfd, scale=1.15), FadeIn(r3, shift=UP * 0.05), run_time=0.35)
+        # ---------- clip 4: the rule ----------
+        self.until(wt(4, 0, 0.05)); self.play(FadeIn(rule[0], shift=DOWN * 0.06), Create(rb), run_time=0.35)
+        self.until(wt(4, 10, 0.0)); self.ev("stamp"); self.play(FadeIn(rule[1], scale=1.15), run_time=0.35)
+        # ---------- clip 5: predict ----------
+        self.until(C[5] + 0.05); self.play(Indicate(blank, color=OR, scale_factor=1.12), run_time=0.4)
+        T0 = wt(5, 4) + 0.5; T1 = C[6] - 0.1
+        cnt = always_redraw(lambda: H(str(max(1, 3 - int((self.renderer.time - T0) / ((T1 - T0) / 3)))), 72, OR).move_to(bl))
+        self.until(T0); self.add(cnt)
+        # ---------- clip 6: reveal, the PYQ's last step, follow ----------
+        self.until(T1); self.ev("stamp"); cnt.clear_updaters()
+        a2 = ans[1].copy().set_opacity(1).set_color(TEAL)
+        box = SurroundingRectangle(ans[1], buff=px(10), corner_radius=0.14, color=TEAL, stroke_width=6)
+        why = tag("f = 1 − 2/(x+1)", 30, WHITE_, TEAL).move_to(ctag)
+        last = MathTex(r"\text{The paper asks } f'''(1)=\frac{12}{(1+1)^4}=\frac{3}{4}", font_size=44, color=INK); fitw(last, 700)
+        last.next_to(card, DOWN, buff=px(18)).set_x(X(490))
+        self.play(FadeOut(cnt), FadeOut(blank, scale=0.9), FadeIn(a2, scale=1.25), Create(box), Transform(ctag, why), run_time=0.45, rate_func=EXPO)
+        self.play(FadeIn(last, shift=UP * 0.05), run_time=0.3)
+        FY = next((y for y in range(900, 1600, 5) if Y(y) + px(85) < last.get_bottom()[1] - px(30)), 1600)
+        open(os.path.join(KIT, "out", "mk16_layout.txt"), "w").write(
+            f"FY {FY} rb_bottom {(Y(0)-rb.get_bottom()[1])/px(1):.0f} card_bottom {(Y(0)-card.get_bottom()[1])/px(1):.0f} last_bottom {(Y(0)-last.get_bottom()[1])/px(1):.0f} grp_w {grp.width/px(1):.0f} r1_right {(r1.get_right()[0]-X(0))/px(1):.0f} T0 {T0:.2f} T1 {T1:.2f}\n")
+        self.until(C[6] + OFF[6][1] - 0.15); self.ev("tick")
+        follow_card(self, P, FY, cx=486)
+        self.until(K.DUR)
+        json.dump(getattr(self, "_events", []), open(os.path.join(KIT, "out", f"{self.EVENTS}_events.json"), "w"))

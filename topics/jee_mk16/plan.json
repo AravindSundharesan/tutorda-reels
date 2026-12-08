@@ -1,0 +1,61 @@
+[
+ [
+  [
+   "Stop using integration by parts here.",
+   0.97,
+   0.15
+  ],
+  [
+   "This exact question came in JEE Main twenty twenty-two.",
+   1.05,
+   0
+  ]
+ ],
+ [
+  [
+   "Comment your guess first.",
+   1.03,
+   0
+  ]
+ ],
+ [
+  [
+   "Split the top: x squared plus one is x squared minus one, plus two.",
+   1.08,
+   0
+  ]
+ ],
+ [
+  [
+   "That gives x minus one over x plus one, plus its own derivative.",
+   1.08,
+   0
+  ]
+ ],
+ [
+  [
+   "And e to the x times f plus f dash integrates to e to the x times f.",
+   1.08,
+   0
+  ]
+ ],
+ [
+  [
+   "So f of x is...?",
+   0.95,
+   1.4
+  ]
+ ],
+ [
+  [
+   "x minus one over x plus one.",
+   0.97,
+   0.2
+  ],
+  [
+   "Follow TutorDA for tomorrow's method killer.",
+   1.04,
+   0
+  ]
+ ]
+]
