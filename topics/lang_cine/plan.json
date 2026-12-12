@@ -1,12 +1,12 @@
 [
  [
   [
-   "You think in your own language.",
-   0.93,
+   "You knew the maths.",
+   0.95,
    0.25
   ],
   [
-   "But every maths question comes in English.",
+   "You still lost the marks.",
    0.93,
    0
   ]
@@ -14,19 +14,19 @@
  [
   [
    "Locus. Equidistant. Hence. Coefficient.",
-   0.9,
-   0.25
+   0.92,
+   0.2
   ],
   [
-   "One word you don't know, and the whole question is lost.",
-   0.93,
+   "One English word, and the whole question is gone.",
+   0.95,
    0
   ]
  ],
  [
   [
-   "So you translate in your head, while the clock keeps running.",
-   0.93,
+   "While you translate in your head, everyone else is on the next question.",
+   0.97,
    0
   ]
  ],
@@ -71,6 +71,11 @@
  [
   [
    "Search TutorDA, L M S, on Google Play.",
+   0.92,
+   0.3
+  ],
+  [
+   "Or comment link, and we'll D M it to you.",
    0.92,
    0
   ]

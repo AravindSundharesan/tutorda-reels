@@ -43,9 +43,9 @@ QR_T, FOL_T = C[7] - 0.08, C[8] - 0.08
 BA = A + [QR_T]
 
 HD = [  # start, end, kicker, line 1, line 2, colour of line 2
-    (0, P1, "MATHS IN ENGLISH", "You think in", "your language.", "r"),
+    (0, P1, "MATHS IN ENGLISH?", "You knew it.", "Lost marks.", "r"),
     (P1, P2, "SOUND FAMILIAR?", "Lost in", "the words.", "r"),
-    (P2, STOP, "AND THE CLOCK?", "Translating", "in your head.", "r"),
+    (P2, STOP, "MEANWHILE", "Everyone else", "moves on.", "r"),
     (STOP, A[0], "&nbsp;", "Stop", "translating.", "y"),
     (A[0], A[1], "TUTORDA LMS", "Maths in", "your language.", "y"),
     (A[1], A[2], "6 LANGUAGES", "Pick", "yours.", "y"),
@@ -54,8 +54,11 @@ HD = [  # start, end, kicker, line 1, line 2, colour of line 2
 ]
 # panic props: the word problem (jargon turns red, the rest blurs), a draining mock-test timer
 WORDS = [("locus", tw(1, "locus") - 0.05), ("equidistant", tw(1, "equidistant") - 0.05), ("Hence", tw(1, "hence") - 0.05), ("coefficient", tw(1, "coefficient") - 0.05)]
-LOST_T = tw(1, "lost") - 0.1
-TM_T = tw(2, "clock") - 0.15
+LOST_T = tw(1, "gone") - 0.1
+TM_T = tw(2, "translate") - 0.1
+STAMP_T = tw(0, "lost") - 0.05
+OTH = [tw(2, "everyone") - 0.05, tw(2, "question") + 0.1]
+CMT_T = tw(7, "comment") - 0.1
 
 SCREEN = ["shot11.png", "shot11.png", "shot03.png", "shot02.png"]
 # pop-out cards: whole UI cards cut on their own edges. (beat, screenshot, crop x, y, w, h, card width, left, top, depth, delay or None)
@@ -72,7 +75,7 @@ TAGS = [  # (beat, text, page left, page top, word it lands on)
 TAGS = [(b, txt, l, t, round(tw(int(c), w) - 0.1 - A[b], 3)) for b, txt, l, t, (c, w) in TAGS]
 BADGE_T = tw(6, "week") - 0.1
 
-DISPLAY = [(r"\bL M S\b", "LMS")]
+DISPLAY = [(r"\bL M S\b", "LMS"), (r"\bD M\b", "DM")]
 clips = json.load(open(os.path.join(KIT, "topics", "lang_cine", "clips.json")))
 SUBS = []
 for i in range(len(W)):
@@ -108,9 +111,12 @@ def _w(x):
     return f'<span class="jw" data-t="{t_}">{x}<b>?</b></span>'
 qc_html = ('<div id="qc"><div class="hh"><span>Exercise 7.4 · Coordinate Geometry</span><b>Q 12</b></div>'
            f'<div class="qt">Find the {_w("locus")} of a point which is {_w("equidistant")} from A(1, 2) and B(3, 4). '
-           f'{_w("Hence")} find the {_w("coefficient")} of x in its equation.</div></div>')
+           f'{_w("Hence")} find the {_w("coefficient")} of x in its equation.</div>'
+           '<div class="ans"><span>Ans:</span><i>x + y = 5</i><em>✓ maths right</em></div>'
+           f'<div id="stamp" data-t="{STAMP_T}"><span>✕</span>0 MARKS</div></div>')
 tm_html = (f'<div id="tm" data-t="{TM_T}"><div class="tl">MOCK TEST · TIME LEFT</div><div class="td" id="tmd">02:00</div>'
-           '<div class="tb"><i id="tmb"></i></div></div>')
+           '<div class="tb"><i id="tmb"></i></div>'
+           '<div class="race"><span>You <b class="me">Q 12</b></span><span>Everyone else <b id="oth">Q 13</b></span></div></div>')
 pops_html = "".join(
     f'<div class="pop" data-b="{b}" data-z="{z}" data-k="{k}" data-dl="{-1 if dl is None else dl}" style="left:{l}px;top:{t}px">{crop(img, x, y, w, h, cw)}</div>'
     for k, (b, img, x, y, w, h, cw, l, t, z, dl) in enumerate(POPS))
@@ -134,6 +140,12 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:#04050
 #qc .qt{{font-weight:600;font-size:46px;line-height:1.5;margin-top:18px}} #qc .qt .rest{{transition:none}}
 #qc .jw{{position:relative;display:inline-block;padding:0 4px;border-radius:10px}}
 #qc .jw b{{position:absolute;left:calc(100% - 20px);top:-22px;transform:translateX(-50%) scale(0);width:36px;height:36px;border-radius:50%;background:#E5484D;color:#fff;font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,.35)}}
+#qc .ans{{margin-top:14px;padding-top:14px;border-top:3px dashed #E3DACB;font-weight:600;font-size:38px;color:#6B6577;display:flex;align-items:center;gap:18px;white-space:nowrap}}
+#qc .ans i{{font-style:italic;font-weight:700;color:#1F4FD8;font-family:Georgia,serif;font-size:46px}} #qc .ans em{{font-style:normal;font-size:28px;font-weight:700;color:#0D9488;background:rgba(13,148,136,.12);padding:4px 12px;border-radius:10px}}
+#stamp{{position:absolute;right:22px;bottom:118px;display:flex;align-items:center;gap:12px;padding:8px 22px;border:6px solid #E5484D;border-radius:16px;color:#E5484D;font-weight:800;font-size:52px;letter-spacing:3px;background:rgba(246,241,231,.92);opacity:0;transform-origin:50% 50%}}
+#stamp span{{font-size:48px}}
+#tm .race{{display:flex;justify-content:space-between;margin-top:18px;font-weight:700;font-size:30px;color:#C9CBE0}} #tm .race b{{display:inline-block;margin-left:10px;padding:2px 14px;border-radius:12px;font-size:34px}}
+#tm .race .me{{background:rgba(229,72,77,.25);color:#FF6B5B}} #tm .race #oth{{background:rgba(45,212,191,.2);color:#2DD4BF}}
 #tm{{position:absolute;left:190px;top:1120px;width:580px;z-index:6;background:#140E1C;border:3px solid rgba(255,107,91,.6);border-radius:30px;padding:22px 32px 28px;opacity:0;box-shadow:0 40px 90px rgba(0,0,0,.7)}}
 #tm .tl{{font-weight:700;font-size:28px;letter-spacing:4px;color:#FF8A7E}} #tm .td{{font-weight:800;font-size:120px;line-height:1.05;color:#fff;letter-spacing:4px;font-variant-numeric:tabular-nums}}
 #tm .tb{{height:20px;border-radius:10px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:8px}} #tm .tb i{{display:block;height:100%;width:100%;background:#E5484D;border-radius:10px}}
@@ -198,7 +210,7 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:#04050
 <div id="flash"></div>
 <div id="sub"></div>
 <script>
-const BA={json.dumps(BA)}, SUBS={json.dumps(SUBS)}, QR_T={QR_T}, FOL_T={FOL_T}, FBT={C[8] + 0.05}, P1={P1}, P2={P2}, STOP={STOP}, BADGE_T={BADGE_T}, LOST_T={LOST_T};
+const BA={json.dumps(BA)}, SUBS={json.dumps(SUBS)}, QR_T={QR_T}, FOL_T={FOL_T}, FBT={C[8] + 0.05}, P1={P1}, P2={P2}, STOP={STOP}, BADGE_T={BADGE_T}, LOST_T={LOST_T}, STAMP_T={STAMP_T}, OTH={json.dumps(OTH)}, CMT_T={CMT_T};
 const cl=x=>Math.max(0,Math.min(1,x)), ease=p=>1-Math.pow(1-p,3), io=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
 function backo(p){{const c1=1.5,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2);}}
 function beat(t){{ let b=-1; for(let k=0;k<BA.length-1;k++) if(t>=BA[k]) b=k; return b; }}
@@ -224,15 +236,17 @@ function render(t){{
     e.style.color = q>0 ? '#E5484D' : ''; e.style.background = q>0 ? `rgba(229,72,77,${{0.14*q}})` : 'transparent';
     e.style.transform = `scale(${{1+0.18*(1-ease(q))*(q>0?1:0)}})`;
     const bb=e.querySelector('b'); bb.style.transform=`translateX(-50%) scale(${{backo(q)}}) translateY(${{q>0?3*Math.sin(t*9+i):0}}px)`; }});
+  const st=document.getElementById('stamp'), sp_=cl((t-STAMP_T)/0.22); st.style.opacity=sp_; st.style.transform=`rotate(-8deg) scale(${{1+1.2*(1-ease(sp_))}})`;
   const qtx=qc.querySelector('.qt'); qtx.style.color = `rgba(27,29,51,${{1-0.82*lost}})`;
   qc.style.opacity = (1-suck)*(1-0.45*back); qc.style.filter=`blur(${{back*3}}px)`;
   qc.style.transform=`translate(${{amp*Math.sin(tt*29)+(540-480)*suck}}px,${{-120*back+amp*Math.cos(tt*23)+(1060-900)*suck}}px) rotate(${{-1.5*back+amp*0.3*Math.sin(tt*17)}}deg) scale(${{(1-0.1*back)*(1-0.9*suck)}})`;
   const tm=document.getElementById('tm'), tmt=+tm.dataset.t, tu=ease(cl((t-P2-0.05)/0.4));
   if(t<P2 || suck>=1) tm.style.opacity=0; else {{
-    const left = Math.max(12, 120 - Math.floor(108*cl((t-tmt)/1.6)));
+    const left = Math.max(12, 120 - Math.floor(108*cl((t-tmt)/Math.max(1,STOP-tmt-0.2))));
     document.getElementById('tmd').textContent = '0'+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
     document.getElementById('tmd').style.color = left<30 ? '#FF5B4F' : '#fff';
     document.getElementById('tmb').style.width = (100*left/120)+'%';
+    document.getElementById('oth').textContent = 'Q '+(13+Math.floor(6*cl((t-OTH[0])/(OTH[1]-OTH[0]))));
     tm.style.opacity=tu*(1-suck);
     tm.style.transform=`translate(${{amp*Math.sin(tt*31)+(540-480)*suck}}px,${{(1-tu)*140+(1060-1240)*suck}}px) rotate(${{1.5+amp*0.4*Math.sin(tt*19)}}deg) scale(${{(1+0.04*Math.abs(Math.sin(t*6))*(left<30?1:0))*(1-0.9*suck)}})`; }}
   // the app: phone flies in on "Meet", then a whip turn on every beat, face front for the free beat
@@ -257,7 +271,7 @@ function render(t){{
   document.getElementById('qbox').style.boxShadow=`0 0 0 ${{10+8*Math.abs(Math.sin(t*3))}}px rgba(255,200,61,.3)`;
   document.getElementById('qbox').style.transform=`scale(${{0.85+0.15*ease(cl((t-QR_T-0.6)/0.4))}})`;
   document.getElementById('qrsc').style.opacity = t>=FOL_T ? 0 : ease(cl((t-QR_T)/0.3));
-  const cl1=document.getElementById('clink'), cp=cl((t-QR_T-1.0)/0.4); cl1.style.opacity=cp; cl1.style.transform=`translateY(${{(1-ease(cp))*40 + 8*Math.abs(Math.sin((t-QR_T)*4))*(cp>=1?1:0)}}px) scale(${{0.8+0.2*backo(cp)}})`;
+  const cl1=document.getElementById('clink'), cp=cl((t-CMT_T)/0.4); cl1.style.opacity=cp; cl1.style.transform=`translateY(${{(1-ease(cp))*40 + 8*Math.abs(Math.sin((t-QR_T)*4))*(cp>=1?1:0)}}px) scale(${{0.8+0.2*backo(cp)}})`;
   document.getElementById('fol').style.opacity = ease(cl((t-FOL_T)/0.3));
   const fb=document.getElementById('fbtn'), fp=cl((t-FOL_T-0.45)/0.4); fb.style.opacity=cl(fp*3); fb.style.transform=`scale(${{0.6+0.4*backo(fp)}})`;
   const on=t>=FBT+0.75; document.getElementById('fl1').style.display=on?'none':'flex'; document.getElementById('fl2').style.display=on?'flex':'none';
@@ -297,7 +311,8 @@ def preview(ts):
 def main():
     out = os.path.join(KIT, "out", "lang_cine"); fr = os.path.join(out, "frames"); os.makedirs(fr, exist_ok=True)
     for f in os.listdir(fr): os.remove(os.path.join(fr, f))
-    ev = ([["glitch", t_] for _, t_ in WORDS] + [["stamp", LOST_T], ["tick", TM_T], ["tick", TM_T + 0.5], ["tick", TM_T + 1.0]]
+    ev = ([["stamp", STAMP_T]] + [["glitch", t_] for _, t_ in WORDS] + [["stamp", LOST_T], ["tick", TM_T], ["tick", TM_T + 0.5], ["tick", TM_T + 1.0]]
+          + [["tick", OTH[0] + k * (OTH[1] - OTH[0]) / 6] for k in range(1, 7)] + [["stamp", CMT_T]]
           + [["hit", STOP], ["wipe", STOP + 0.3]] + [["wipe", A[k]] for k in range(0, 4)]
           + [["tick", A[1] + p_[-1]] for p_ in POPS if p_[0] == 1]
           + [["stamp", BADGE_T], ["wipe", QR_T], ["wordmark", FOL_T], ["chime", C[8] + 0.05]])
