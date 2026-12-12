@@ -1,0 +1,238 @@
+[
+ {
+  "words": [
+   "You",
+   "think",
+   "in",
+   "your",
+   "own",
+   "language.",
+   "But",
+   "every",
+   "maths",
+   "question",
+   "comes",
+   "in",
+   "English."
+  ],
+  "starts": [
+   0.1,
+   0.26,
+   0.5,
+   0.66,
+   0.86,
+   1.14,
+   1.7,
+   2.02,
+   2.34,
+   2.74,
+   3.22,
+   3.5,
+   3.7
+  ],
+  "match": 1.0,
+  "clip_start": 0.1
+ },
+ {
+  "words": [
+   "Locus.",
+   "Equidistant.",
+   "Hence.",
+   "Coefficient.",
+   "One",
+   "word",
+   "you",
+   "don't",
+   "know,",
+   "and",
+   "the",
+   "whole",
+   "question",
+   "is",
+   "lost."
+  ],
+  "starts": [
+   4.565,
+   5.205,
+   6.005,
+   6.485,
+   7.445,
+   7.765,
+   8.005,
+   8.205,
+   8.525,
+   8.805,
+   8.965,
+   9.165,
+   9.445,
+   9.925,
+   10.165
+  ],
+  "match": 1.0,
+  "clip_start": 4.565
+ },
+ {
+  "words": [
+   "So",
+   "you",
+   "translate",
+   "in",
+   "your",
+   "head,",
+   "while",
+   "the",
+   "clock",
+   "keeps",
+   "running."
+  ],
+  "starts": [
+   11.001,
+   11.161,
+   11.281,
+   11.841,
+   12.001,
+   12.201,
+   12.481,
+   12.681,
+   12.881,
+   13.241,
+   13.601
+  ],
+  "match": 1.0,
+  "clip_start": 11.001
+ },
+ {
+  "words": [
+   "Stop",
+   "translating",
+   "in",
+   "your",
+   "head.",
+   "TutorDA's",
+   "new",
+   "app",
+   "speaks",
+   "your",
+   "language."
+  ],
+  "starts": [
+   14.42,
+   14.78,
+   15.5,
+   15.62,
+   15.82,
+   16.285,
+   17.06,
+   17.28,
+   17.5,
+   17.86,
+   18.06
+  ],
+  "match": 0.82,
+  "clip_start": 14.42
+ },
+ {
+  "words": [
+   "Pick",
+   "English,",
+   "Tamil,",
+   "Hindi,",
+   "Telugu,",
+   "Kannada",
+   "or",
+   "Malayalam."
+  ],
+  "starts": [
+   18.958,
+   19.008,
+   19.758,
+   20.198,
+   20.665,
+   21.198,
+   21.678,
+   21.878
+  ],
+  "match": 0.62,
+  "clip_start": 18.958
+ },
+ {
+  "words": [
+   "Lessons",
+   "and",
+   "quizzes",
+   "are",
+   "translated",
+   "automatically."
+  ],
+  "starts": [
+   22.96,
+   23.44,
+   23.6,
+   24.12,
+   24.32,
+   25.04
+  ],
+  "match": 1.0,
+  "clip_start": 22.96
+ },
+ {
+  "words": [
+   "Every",
+   "lesson",
+   "is",
+   "free.",
+   "And",
+   "your",
+   "first",
+   "week",
+   "of",
+   "the",
+   "subscription",
+   "is",
+   "free",
+   "too."
+  ],
+  "starts": [
+   26.298,
+   26.618,
+   27.018,
+   27.218,
+   27.578,
+   27.818,
+   28.058,
+   28.298,
+   28.618,
+   28.698,
+   28.818,
+   29.498,
+   29.738,
+   30.096
+  ],
+  "match": 0.93,
+  "clip_start": 26.298
+ },
+ {
+  "words": [
+   "Search",
+   "TutorDA,",
+   "L",
+   "M",
+   "S,",
+   "on",
+   "Google",
+   "Play."
+  ],
+  "starts": [
+   30.805,
+   31.125,
+   31.965,
+   32.245,
+   32.485,
+   32.685,
+   32.885,
+   33.365
+  ],
+  "match": 1.0,
+  "clip_start": 30.805
+ }
+]
