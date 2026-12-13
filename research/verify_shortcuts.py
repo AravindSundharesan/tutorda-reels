@@ -320,3 +320,16 @@ _ok19 = [_s19.simplify(_s19.diff(_f19*_s19.exp(_x19), _x19) - (_x19**2 + 1)*_s19
 _pr19 = _s19.simplify(_s19.diff(_s19.exp(_x19)/(_x19 + 1), _x19) - _x19*_s19.exp(_x19)/(_x19 + 1)**2) == 0   # first comment
 _ok19.append(_pr19)
 print("MK16 checks:", "ALL OK" if all(_ok19) else _ok19, "| f'''(1) =", _s19.diff(_f19, _x19, 3).subs(_x19, 1))
+
+# ---- Quick Quiz challenge reel (13 Dec 2026): CP Rs 1333, marked up 40%, then 8% discount -> profit 28.8% (option B).
+# Successive change a, b -> a + b + ab/100. First comment: up 25%, then 20% off -> 25 - 20 - 5 = 0 (no profit, no loss) ----
+from fractions import Fraction as _F20
+def _succ20(a, b): return a + b + _F20(a*b, 100)
+_cp20 = 1333; _sp20 = _cp20*_F20(140, 100)*_F20(92, 100)
+_p20 = (_sp20 - _cp20)/_cp20*100
+_opts20 = {"A": _F20(289, 10), "B": _F20(288, 10), "C": _F20(29), "D": _F20(287, 10)}
+_ok20 = [_p20 == _F20(288, 10), _succ20(40, -8) == _p20, 40 - 8 - _F20(40*8, 100) == _p20,
+         [k for k, v in _opts20.items() if v == _p20] == ["B"],
+         all(((c*_F20(140, 100)*_F20(92, 100) - c)/c*100) == _p20 for c in (1, 100, 1333, 999)),   # CP never matters
+         _succ20(25, -20) == 0, 100*_F20(125, 100)*_F20(80, 100) == 100]
+print("Quick Quiz challenge checks:", "ALL OK" if all(_ok20) else _ok20, "| profit % =", float(_p20))

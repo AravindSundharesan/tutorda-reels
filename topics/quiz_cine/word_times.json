@@ -1,0 +1,286 @@
+[
+ {
+  "words": [
+   "You",
+   "have",
+   "ten",
+   "seconds.",
+   "Go."
+  ],
+  "starts": [
+   0.1,
+   0.26,
+   0.42,
+   0.66,
+   1.42
+  ],
+  "match": 1.0,
+  "clip_start": 0.1
+ },
+ {
+  "words": [
+   "Cost",
+   "price,",
+   "thirteen",
+   "thirty-three.",
+   "Marked",
+   "up",
+   "forty",
+   "percent,",
+   "then",
+   "eight",
+   "percent",
+   "off.",
+   "What's",
+   "the",
+   "profit",
+   "percent?"
+  ],
+  "starts": [
+   2.115,
+   2.435,
+   2.835,
+   3.32,
+   4.075,
+   4.475,
+   4.675,
+   5.011,
+   5.515,
+   5.755,
+   6.064,
+   6.475,
+   6.875,
+   7.195,
+   7.355,
+   7.807
+  ],
+  "match": 0.75,
+  "clip_start": 2.075
+ },
+ {
+  "words": [
+   "Three.",
+   "Two.",
+   "One."
+  ],
+  "starts": [
+   8.749,
+   10.149,
+   11.149
+  ],
+  "match": 0.67,
+  "clip_start": 8.589
+ },
+ {
+  "words": [
+   "It's",
+   "B.",
+   "Twenty-eight",
+   "point",
+   "eight."
+  ],
+  "starts": [
+   12.026,
+   12.306,
+   12.464,
+   13.146,
+   13.426
+  ],
+  "match": 0.8,
+  "clip_start": 12.026
+ },
+ {
+  "words": [
+   "The",
+   "trick:",
+   "forty,",
+   "minus",
+   "eight,",
+   "minus",
+   "forty",
+   "times",
+   "eight",
+   "by",
+   "a",
+   "hundred."
+  ],
+  "starts": [
+   14.01,
+   14.17,
+   14.53,
+   14.97,
+   15.45,
+   15.85,
+   16.29,
+   16.65,
+   16.97,
+   17.25,
+   17.41,
+   17.57
+  ],
+  "match": 1.0,
+  "clip_start": 14.01
+ },
+ {
+  "words": [
+   "And",
+   "thirteen",
+   "thirty-three?",
+   "You",
+   "never",
+   "needed",
+   "it."
+  ],
+  "starts": [
+   18.197,
+   18.357,
+   18.827,
+   19.557,
+   19.797,
+   20.077,
+   20.557
+  ],
+  "match": 0.86,
+  "clip_start": 18.197
+ },
+ {
+  "words": [
+   "That",
+   "question",
+   "is",
+   "from",
+   "Quick",
+   "Quiz,",
+   "in",
+   "TutorDA's",
+   "new",
+   "app."
+  ],
+  "starts": [
+   21.104,
+   21.264,
+   21.704,
+   21.864,
+   22.064,
+   22.384,
+   22.904,
+   23.135,
+   23.904,
+   24.089
+  ],
+  "match": 0.8,
+  "clip_start": 21.104
+ },
+ {
+  "words": [
+   "Plus",
+   "a",
+   "daily",
+   "challenge,",
+   "brain",
+   "teasers,",
+   "and",
+   "maths",
+   "games",
+   "like",
+   "Prime",
+   "Pop."
+  ],
+  "starts": [
+   24.62,
+   24.7,
+   24.86,
+   25.26,
+   25.9,
+   26.34,
+   26.86,
+   27.1,
+   27.46,
+   27.82,
+   28.02,
+   28.38
+  ],
+  "match": 0.92,
+  "clip_start": 24.62
+ },
+ {
+  "words": [
+   "Every",
+   "lesson",
+   "is",
+   "free.",
+   "And",
+   "your",
+   "first",
+   "week",
+   "of",
+   "the",
+   "subscription",
+   "is",
+   "free",
+   "too."
+  ],
+  "starts": [
+   29.032,
+   29.352,
+   29.752,
+   29.952,
+   30.312,
+   30.552,
+   30.792,
+   31.032,
+   31.352,
+   31.432,
+   31.552,
+   32.232,
+   32.472,
+   32.83
+  ],
+  "match": 0.93,
+  "clip_start": 29.032
+ },
+ {
+  "words": [
+   "Search",
+   "TutorDA,",
+   "L",
+   "M",
+   "S,",
+   "on",
+   "Google",
+   "Play.",
+   "Or",
+   "comment",
+   "link,",
+   "and",
+   "we'll",
+   "D",
+   "M",
+   "it",
+   "to",
+   "you."
+  ],
+  "starts": [
+   33.489,
+   33.996,
+   34.649,
+   34.929,
+   35.169,
+   35.369,
+   35.609,
+   36.049,
+   36.569,
+   36.754,
+   37.249,
+   37.609,
+   37.809,
+   38.049,
+   38.209,
+   38.409,
+   38.609,
+   38.769
+  ],
+  "match": 0.89,
+  "clip_start": 33.489
+ }
+]

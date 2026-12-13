@@ -1,0 +1,13 @@
+[
+ ["Q", "SA", "You have ten seconds. Go."],
+ ["Q", "SA", "Cost price, thirteen thirty-three. | Marked up forty percent, | then eight percent off. | What's the profit percent?"],
+ ["Q", "SA", "Three. Two. One."],
+ ["R", "SA", "It's B. | Twenty-eight point eight."],
+ ["R", "SA", "The trick: forty, minus eight, | minus forty times eight | by a hundred."],
+ ["R", "SA", "And thirteen thirty-three? | You never needed it."],
+ ["A", "SA", "That question is from Quick Quiz, | in TutorDA's new app."],
+ ["B", "SA", "Plus a daily challenge, | brain teasers, | and maths games like Prime Pop."],
+ ["D", "SA", "Every lesson is free. | And your first week | of the subscription is free too."],
+ ["E", "SA", "Search TutorDA, L M S, | on Google Play. | Or comment link, | and we'll D M it to you."],
+ ["F", "SA", "Follow TutorDA."]
+]

@@ -1,0 +1,13 @@
+[
+ [["You have ten seconds. Go.", 1.0, 0]],
+ [["Cost price, thirteen thirty-three.", 0.95, 0.15], ["Marked up forty percent, then eight percent off.", 0.95, 0.15], ["What's the profit percent?", 0.97, 0]],
+ [["Three.", 0.9, 0.62], ["Two.", 0.9, 0.62], ["One.", 0.9, 0]],
+ [["It's B. Twenty-eight point eight.", 0.93, 0]],
+ [["The trick: forty, minus eight, minus forty times eight by a hundred.", 0.95, 0]],
+ [["And thirteen thirty-three?", 0.95, 0.1], ["You never needed it.", 0.95, 0]],
+ [["That question is from Quick Quiz, in TutorDA's new app.", 0.95, 0]],
+ [["Plus a daily challenge, brain teasers, and maths games like Prime Pop.", 0.95, 0]],
+ [["Every lesson is free.", 0.92, 0.2], ["And your first week of the subscription is free too.", 0.93, 0]],
+ [["Search TutorDA, L M S, on Google Play.", 0.92, 0.3], ["Or comment link, and we'll D M it to you.", 0.92, 0]],
+ [["Follow TutorDA.", 0.95, 0]]
+]
