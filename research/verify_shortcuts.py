@@ -333,3 +333,9 @@ _ok20 = [_p20 == _F20(288, 10), _succ20(40, -8) == _p20, 40 - 8 - _F20(40*8, 100
          all(((c*_F20(140, 100)*_F20(92, 100) - c)/c*100) == _p20 for c in (1, 100, 1333, 999)),   # CP never matters
          _succ20(25, -20) == 0, 100*_F20(125, 100)*_F20(80, 100) == 100]
 print("Quick Quiz challenge checks:", "ALL OK" if all(_ok20) else _ok20, "| profit % =", float(_p20))
+
+# ---- Quick Quiz promo v2 (14 Dec 2026): sample-run questions and Prime Pop bubbles ----
+import sympy as _s21
+_ok21 = [12*15 == 180, _s21.sqrt(196) == 14, _s21.Rational(15, 100)*80 == 12, 2**10 == 1024,
+         [n for n in (17, 42, 14, 49, 47, 13, 16, 43, 7) if _s21.isprime(n)] == [17, 47, 13, 43, 7]]
+print("Quick Quiz promo v2 checks:", "ALL OK" if all(_ok21) else _ok21)

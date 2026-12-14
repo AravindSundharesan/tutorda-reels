@@ -1,0 +1,12 @@
+[
+ [["Five weeks to JEE Main, and you're still scrolling.", 1.02, 0]],
+ [["Fine.", 0.95, 0.12], ["Keep scrolling.", 1.0, 0]],
+ [["But scroll this.", 0.95, 0]],
+ [["Quick Quiz gives you one maths question, ten seconds to answer it, and three lives.", 1.0, 0]],
+ [["How far can you go?", 0.97, 2.2]],
+ [["When you run out, there's a daily challenge, brain teasers, and maths games like Prime Pop.", 1.0, 0]],
+ [["Same thumb.", 0.95, 0.1], ["Same scroll.", 0.95, 0.15], ["Now it counts.", 0.92, 0]],
+ [["Every lesson is free.", 0.95, 0.2], ["First week of the subscription? Free too.", 0.97, 0]],
+ [["Search TutorDA, L M S, on Google Play.", 0.95, 0.25], ["Or comment link, and we'll D M it to you.", 0.95, 0]],
+ [["Follow TutorDA, and keep scrolling.", 0.97, 0]]
+]
