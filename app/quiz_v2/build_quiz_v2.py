@@ -103,16 +103,20 @@ def crop(img, x, y, w, h, cw):
             f'background:url({shot(img)}) no-repeat;background-size:100% 100%;transform:translate({-x * sc:.0f}px,{-y * sc:.0f}px)"></div></div>')
 
 
-# fake reel feed: abstract cards (no brands, no faces), the last one is the real Quick Quiz screen
-HUES = [("#7C3AED", "#F472B6"), ("#0EA5E9", "#22D3EE"), ("#F97316", "#FACC15"), ("#10B981", "#A3E635"), ("#E11D48", "#FB7185"), ("#6366F1", "#38BDF8")]
-RAIL = ('<div class="rail"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3 1.7-1.8 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>'
-        '<svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.7-5A8.5 8.5 0 1 1 21 12z"/></svg>'
-        '<svg viewBox="0 0 24 24"><path d="M22 3 2 10.5l8 3 3 8z"/></svg></div>')
+# hook feed: a realistic reel feed in a phone (AI-generated stock scenes, no faces, no brands); the last card is Quick Quiz
+FEED = ["cricket", "biryani", "gaming", "puppy", "beach"]
+LIKES = ["48.2K", "12.9K", "203K", "91.4K", "7.3K", "66K", "31.8K"]
+ICON_H = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3 1.7-1.8 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>'
+ICON_C = '<svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.7-5A8.5 8.5 0 1 1 21 12z"/></svg>'
+ICON_S = '<svg viewBox="0 0 24 24"><path d="M22 3 2 10.5l8 3 3 8z"/></svg>'
 feed = []
 for i in range(NCARD - 1):
-    a, b = HUES[i % len(HUES)]
-    feed.append(f'<div class="fc" data-i="{i}" style="background:linear-gradient(160deg,{a},{b})"><div class="blob" style="left:{60 + 70 * (i % 3)}px;top:{140 + 90 * (i % 4)}px"></div>'
-                f'<div class="blob b2" style="left:{220 - 40 * (i % 2)}px;top:{420 + 60 * (i % 3)}px"></div>{RAIL}<div class="cap"><i></i><i style="width:58%"></i></div><div class="pbar"><i style="width:{25 + 13 * i % 60}%"></i></div></div>')
+    img = FEED[i % len(FEED)]
+    feed.append(f'<div class="fc" data-i="{i}"><img src="{shot("feed/" + img + ".jpg")}"><div class="shade"></div>'
+                f'<div class="rtop"><b>Reels</b><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/></svg></div>'
+                f'<div class="rail"><div>{ICON_H}<span>{LIKES[i % len(LIKES)]}</span></div><div>{ICON_C}<span>{(i * 137) % 900 + 64}</span></div><div>{ICON_S}<span>Share</span></div></div>'
+                f'<div class="meta"><div class="who"><i class="av" style="background:linear-gradient(135deg,{["#F59E0B","#EC4899","#8B5CF6","#10B981","#0EA5E9"][i % 5]},#111)"></i><b></b><span>Follow</span></div><p></p><p style="width:52%"></p></div>'
+                f'<div class="pbar"><i style="width:{20 + (i * 23) % 70}%"></i></div></div>')
 feed.append(f'<div class="fc qq" data-i="{NCARD - 1}"><img src="{shot("shot03.png")}"></div>')
 feed_html = "".join(feed)
 
@@ -136,29 +140,48 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:#04050
 .wm{{position:absolute;left:70px;top:226px;font-weight:800;font-size:46px;z-index:30}} .wm b{{color:#8DAAFF}} .wm i{{font-style:normal;color:#E8641B}}
 #heat{{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 90% 60% at 50% 40%,rgba(229,72,77,.38),rgba(229,72,77,0) 70%);opacity:0}}
 /* hook */
-#h0{{position:absolute;left:70px;top:290px;width:800px;z-index:20}}
-#h0 .big{{font-weight:800;font-size:200px;line-height:.9;letter-spacing:-8px;color:#FFC83D;white-space:nowrap}}
-#h0 .big small{{font-size:120px;letter-spacing:-4px}}
-#h0 .sm{{font-weight:800;font-size:72px;letter-spacing:-1.5px;line-height:1.05;white-space:nowrap}}
-#h0 .sm.r{{color:#FF6B5B}}
-#cal{{position:absolute;left:660px;top:470px;width:180px;height:180px;border-radius:30px;background:#fff;color:#121326;z-index:21;box-shadow:0 30px 60px rgba(0,0,0,.6);overflow:hidden;text-align:center;opacity:0}}
-#cal .m{{background:#E5484D;color:#fff;font-weight:800;font-size:34px;letter-spacing:4px;padding:10px 0}}
-#cal .d{{font-weight:800;font-size:96px;line-height:1.05;letter-spacing:-4px}}
-#h1{{position:absolute;left:70px;top:300px;width:800px;z-index:20;opacity:0}}
-#h1 div{{font-weight:800;font-size:112px;letter-spacing:-5px;line-height:1;white-space:nowrap}}
-#feedwin{{position:absolute;left:190px;top:700px;width:560px;height:860px;z-index:5;border-radius:40px;overflow:hidden;box-shadow:0 50px 110px rgba(0,0,0,.8),0 0 0 3px rgba(255,255,255,.08)}}
-.fc{{position:absolute;left:0;top:0;width:560px;height:860px;border-radius:40px;overflow:hidden}}
-.fc .blob{{position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.28);filter:blur(6px)}}
-.fc .blob.b2{{width:220px;height:220px;background:rgba(0,0,0,.22)}}
-.rail{{position:absolute;right:24px;bottom:150px;display:flex;flex-direction:column;gap:30px}}
-.rail svg{{width:58px;height:58px;fill:rgba(255,255,255,.92)}}
-.cap{{position:absolute;left:30px;bottom:70px;width:380px}} .cap i{{display:block;height:20px;border-radius:10px;background:rgba(255,255,255,.75);margin-top:12px;width:90%}}
-.pbar{{position:absolute;left:0;right:0;bottom:0;height:8px;background:rgba(255,255,255,.25)}} .pbar i{{display:block;height:100%;background:#fff}}
-.fc.qq{{background:#000}} .fc.qq img{{width:100%;height:100%;object-fit:cover;object-position:top}}
-#thumb{{position:absolute;left:560px;top:1300px;width:110px;height:110px;z-index:22;opacity:0}}
-#thumb i{{position:absolute;left:25px;top:25px;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 0 0 12px rgba(255,255,255,.25)}}
-#thumb b{{position:absolute;left:51px;top:-120px;width:8px;height:150px;border-radius:4px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.8))}}
-#stop{{position:absolute;left:190px;top:700px;width:560px;height:860px;border-radius:40px;z-index:6;box-shadow:0 0 0 0 rgba(255,200,61,.9);pointer-events:none}}
+#grid{{position:absolute;inset:0;z-index:0;background-image:linear-gradient(rgba(141,170,255,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(141,170,255,.07) 2px,transparent 2px);background-size:90px 90px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 45%,#000,transparent 75%)}}
+#kick{{position:absolute;left:70px;top:290px;z-index:21;display:flex;align-items:center;gap:14px;background:rgba(229,72,77,.16);border:2px solid rgba(255,107,91,.7);color:#FF8A7E;font-weight:800;font-size:28px;letter-spacing:3px;padding:10px 22px;border-radius:30px;white-space:nowrap}}
+#kick i{{width:16px;height:16px;border-radius:50%;background:#FF5B4F;box-shadow:0 0 0 6px rgba(255,91,79,.25)}}
+.lk{{position:absolute;left:70px;top:360px;width:800px;height:300px;z-index:20}}
+.lk .m{{overflow:hidden;position:absolute}} .lk .m>span{{display:block;white-space:nowrap;font-weight:800}}
+#lk0 .n{{left:0;top:-30px;height:330px}} #lk0 .n>span{{font-size:330px;line-height:1;letter-spacing:-14px;color:#FFC83D}}
+#lk0 .w{{left:230px;top:22px;height:140px}} #lk0 .w>span{{font-size:130px;line-height:1.05;letter-spacing:-5px;color:#fff}}
+#lk0 .j{{left:236px;top:170px;height:90px}} #lk0 .j>span{{font-size:66px;line-height:1.2;letter-spacing:-1px;color:#fff;opacity:.92}}
+#lk1 .a{{left:0;top:-10px;height:190px}} #lk1 .a>span{{font-size:180px;line-height:1.02;letter-spacing:-8px;color:#fff}}
+#lk1 .b{{left:0;top:170px;height:120px}} #lk1 .b>span{{font-size:100px;line-height:1.1;letter-spacing:-4px;color:#FFC83D}}
+#lk2 .a{{left:0;top:-10px;height:170px}} #lk2 .a>span{{font-size:160px;line-height:1.02;letter-spacing:-7px;color:#fff}}
+#lk2 .b{{left:0;top:140px;height:170px}} #lk2 .b>span{{font-size:160px;line-height:1.02;letter-spacing:-7px;color:#FFC83D}}
+#still{{position:absolute;left:96px;top:676px;z-index:24;background:#E5484D;color:#fff;font-weight:800;font-size:56px;letter-spacing:-1px;padding:10px 28px 14px;border-radius:18px;white-space:nowrap;opacity:0;box-shadow:0 20px 50px rgba(229,72,77,.45)}}
+#hstage{{position:absolute;left:0;top:0;width:1080px;height:1920px;perspective:1800px;z-index:6}}
+#hp{{position:absolute;left:340px;top:690px;width:480px;height:860px;border-radius:66px;background:#0B0C14;padding:12px;transform-style:preserve-3d;
+  box-shadow:0 70px 140px rgba(0,0,0,.85),0 0 0 3px rgba(255,255,255,.10),inset 0 0 0 2px rgba(255,255,255,.06)}}
+#hscr{{position:relative;width:456px;height:836px;border-radius:54px;overflow:hidden;background:#000}}
+#isl{{position:absolute;left:50%;top:14px;width:120px;height:34px;margin-left:-60px;border-radius:18px;background:#000;z-index:5}}
+#ring{{position:absolute;inset:-10px;border-radius:74px;pointer-events:none;box-shadow:0 0 0 0 rgba(255,200,61,0)}}
+.fc{{position:absolute;left:0;top:0;width:456px;height:836px;overflow:hidden}}
+.fc img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}}
+.fc .shade{{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,0) 18%,rgba(0,0,0,0) 62%,rgba(0,0,0,.6))}}
+.rtop{{position:absolute;left:26px;right:26px;top:56px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:32px}}
+.rtop svg{{width:40px;height:40px;fill:none;stroke:#fff;stroke-width:2.2}}
+.rail{{position:absolute;right:16px;bottom:150px;display:flex;flex-direction:column;gap:24px;align-items:center}}
+.rail div{{display:flex;flex-direction:column;align-items:center;gap:4px}} .rail svg{{width:46px;height:46px;fill:#fff}} .rail span{{font-weight:700;font-size:20px}}
+.meta{{position:absolute;left:22px;bottom:44px;width:330px}}
+.who{{display:flex;align-items:center;gap:12px}} .av{{width:46px;height:46px;border-radius:50%;border:2px solid #fff}} .who b{{display:block;width:120px;height:16px;border-radius:8px;background:rgba(255,255,255,.9)}}
+.who span{{font-weight:700;font-size:20px;border:2px solid rgba(255,255,255,.8);border-radius:10px;padding:2px 12px}}
+.meta p{{height:14px;border-radius:7px;background:rgba(255,255,255,.7);margin-top:12px;width:88%}}
+.pbar{{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.3)}} .pbar i{{display:block;height:100%;background:#fff}}
+.fc.qq{{background:#000}} .fc.qq img{{object-position:top}}
+#touch{{position:absolute;left:250px;top:620px;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;z-index:6;background:rgba(255,255,255,.55);box-shadow:0 0 0 14px rgba(255,255,255,.18);opacity:0}}
+#ctr{{position:absolute;left:70px;top:860px;width:250px;z-index:21}}
+#ctr .lb{{font-weight:800;font-size:26px;letter-spacing:4px;color:#C9CBE0;line-height:1.3}}
+#ctr .nv{{font-weight:800;font-size:150px;letter-spacing:-6px;line-height:1;color:#fff;font-variant-numeric:tabular-nums;margin-top:6px}}
+#ctr .ft{{font-weight:600;font-size:24px;color:#8A8FB0;margin-top:4px}}
+#ctr .bar{{margin-top:22px;width:200px;height:14px;border-radius:7px;background:rgba(255,255,255,.12);overflow:hidden}} #ctr .bar i{{display:block;height:100%;background:#E5484D;width:0}}
+#qtag{{position:absolute;left:60px;top:1180px;z-index:21;opacity:0;width:250px}}
+#qtag .c{{display:inline-flex;align-items:center;gap:10px;background:#0D9488;color:#fff;font-weight:800;font-size:30px;padding:10px 18px;border-radius:18px;white-space:nowrap}}
+#qtag .s{{font-weight:600;font-size:28px;color:#C9CBE0;margin-top:14px;line-height:1.3}}
 /* headings for later scenes */
 .hd{{position:absolute;left:70px;top:300px;width:800px;z-index:20}}
 .hd .kick{{overflow:hidden;height:40px}} .hd .kick span{{display:block;font-weight:700;font-size:28px;letter-spacing:5px;color:#FFC83D;white-space:nowrap}}
@@ -224,12 +247,15 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:#04050
 <div class="spot" id="sp2" style="width:760px;height:760px;background:radial-gradient(closest-side,rgba(255,200,61,.20),rgba(255,200,61,0))"></div>
 <div id="heat"></div>
 <div class="wm"><b>Tutor</b><i>DA</i></div>
-<div id="h0"><div class="big">5 <small>WEEKS</small></div><div class="sm">to JEE Main.</div><div class="sm r" id="stl">Still scrolling?</div></div>
-<div id="cal"><div class="m">JAN</div><div class="d">20</div></div>
-<div id="h1"><div id="h1a">Fine.</div><div id="h1b" style="color:#FFC83D">Keep scrolling.</div></div>
-<div id="feedwin">{feed_html}</div>
-<div id="stop"></div>
-<div id="thumb"><b></b><i></i></div>
+<div id="grid"></div>
+<div id="kick"><i></i>JEE MAIN 2027 &middot; STARTS 20 JAN</div>
+<div class="lk" id="lk0"><div class="m n"><span>5</span></div><div class="m w"><span>WEEKS</span></div><div class="m j"><span>to JEE Main.</span></div></div>
+<div class="lk" id="lk1"><div class="m a"><span>Fine.</span></div><div class="m b"><span>Keep scrolling.</span></div></div>
+<div class="lk" id="lk2"><div class="m a"><span>Scroll</span></div><div class="m b"><span>this.</span></div></div>
+<div id="still">Still scrolling?</div>
+<div id="ctr"><div class="lb">REELS<br>SCROLLED</div><div class="nv" id="ctrn">1</div><div class="ft">in this reel</div><div class="bar"><i id="ctrb"></i></div></div>
+<div id="qtag"><div class="c">&#10003; Quick Quiz</div><div class="s">in TutorDA&rsquo;s<br>new app</div></div>
+<div id="hstage"><div id="hp"><div id="hscr">{feed_html}<div id="isl"></div><div id="touch"></div></div><div id="ring"></div></div></div>
 {heads_html}
 <div class="scene" id="scene"><div id="rig">
  <div id="phone"><div id="scr"><img class="ly" data-b="0" src="{shot('shot03.png')}"><img class="ly" data-b="1" src="{shot('shot05.png')}"><img class="ly" data-b="2" src="{shot('shot08.png')}"><img class="ly" data-b="3" src="{shot('shot02.png')}"></div></div>
@@ -281,32 +307,46 @@ function render(t){{
   // ambience
   $('sp1').style.transform=`translate(${{40+60*Math.sin(t*0.5)}}px,${{460+40*Math.cos(t*0.4)}}px)`;
   $('sp2').style.transform=`translate(${{380+50*Math.cos(t*0.6)}}px,${{960+30*Math.sin(t*0.5)}}px)`;
-  $('heat').style.opacity = t<S_QQ ? 0.6+0.4*Math.sin(t*3) : 0;
+  $('heat').style.opacity = t<SNAP ? (t>=KEEP_T?0.9:0.45)+0.35*Math.sin(t*(t>=KEEP_T?9:3)) : 0;
   let fl=0; for(const k of [SNAP, S_RUN, S_GAME, SAME[2], S_FREE]) if(t>=k) fl=Math.max(fl,(k===SNAP||k===SAME[2]?0.7:0.35)*(1-cl((t-k)/0.2)));
   $('flash').style.opacity=fl;
-  // ---- hook: 5 WEEKS + calendar + a feed that will not stop ----
-  const hook=t<S_QQ+0.4;
-  const h0=$('h0'); h0.style.display = t<FINE_T+0.2?'block':'none';
-  h0.style.opacity = 1-cl((t-FINE_T)/0.15);
-  const pulse=1+0.04*Math.max(0,Math.sin(t*6));
-  h0.querySelector('.big').style.transform=`scale(${{pulse}})`; h0.querySelector('.big').style.transformOrigin='left center';
-  const sp=cl((t-STILL_T)/0.25); $('stl').style.opacity = t<0.01?1:1; $('stl').style.transform=`translateX(${{4*Math.sin(t*40)*sp}}px)`;
-  const ca=$('cal'), cp=cl((t-MAIN_T)/0.3); ca.style.opacity = t<FINE_T ? cp : 1-cl((t-FINE_T)/0.15); ca.style.transform=`scale(${{2.2-1.2*ease(cp)}}) rotate(${{8-14*ease(cp)}}deg)`;
-  const h1=$('h1'); h1.style.opacity = (t>=FINE_T && t<S_QQ) ? cl((t-FINE_T)/0.12)*(1-cl((t-(SNAP-0.1))/0.15)) : 0;
-  $('h1b').style.opacity = cl((t-KEEP_T)/0.12); $('h1b').style.transform=`translateY(${{(1-ease(cl((t-KEEP_T)/0.25)))*60}}px)`;
-  const fpos=feedPos(t), CH=900;
-  document.querySelectorAll('.fc').forEach(el=>{{ const i=+el.dataset.i, y=(i-fpos)*CH; el.style.transform=`translateY(${{y}}px)`; el.style.display=(y>-CH&&y<CH)?'block':'none';
-    const moving = SNAPS.some(s=>t>=s&&t<s+0.26); el.style.filter = moving ? 'blur(4px)' : 'none'; }});
-  const fw=$('feedwin'), sw=$('stop'), sn=cl((t-SNAP)/0.35);
-  // after the snap the feed card shrinks into the phone position
-  const mv=io(cl((t-S_QQ)/0.45));
-  fw.style.opacity = t<S_QQ+0.45 ? 1 : 0; fw.style.display=hook?'block':'none';
-  const sc=(1-mv)*(1+0.05*(1-ease(sn))*(t>=SNAP?1:0)) + mv*0.7, tx=mv*(-160), ty=mv*(-118);
-  fw.style.transform=`translate(${{tx}}px,${{ty}}px) scale(${{sc}})`;
-  sw.style.display=hook?'block':'none'; sw.style.transform=fw.style.transform;
-  sw.style.boxShadow = t>=SNAP && t<S_QQ ? `0 0 0 ${{10+16*(1-ease(sn))}}px rgba(255,200,61,${{0.9*(1-0.5*sn)}})` : 'none';
-  const th=$('thumb'), thp=(t%0.72)/0.72, fast=t>=KEEP_T; const tp2=fast?(t%0.3)/0.3:thp;
-  th.style.opacity = t<SNAP ? 0.9*(1-tp2*0.6) : 0; th.style.transform=`translateY(${{-160*ease(tp2)}}px)`;
+  // ---- h_hook: lockup + a phone with a real-looking feed that will not stop ----
+  const h_hook=t<S_QQ+0.5;
+  $('grid').style.opacity = t<S_QQ ? 1 : 0.4;
+  $('grid').style.backgroundPosition = `0 ${{-feedPos(t)*90}}px`;
+  const kk=$('kick'); kk.style.display = t<SNAP-0.4 ? 'flex':'none'; kk.querySelector('i').style.opacity = 0.4+0.6*Math.abs(Math.sin(t*4));
+  const h_BUT_T=SNAP-0.68;
+  const h_LK=[[0,FINE_T-0.05],[FINE_T,h_BUT_T],[h_BUT_T,S_QQ+0.1]];
+  h_LK.forEach(([s0,e0],k)=>{{ const el=$('lk'+k), vis=t>=s0-0.01&&t<e0+0.3; el.style.display=vis?'block':'none'; if(!vis) return;
+    el.querySelectorAll('.m>span').forEach((h_sp,j)=>{{ const pin = (k===0)?1:io(cl((t-s0-j*0.08)/0.28)), pout=io(cl((t-(e0-0.12)-j*0.03)/0.22));
+      const d = k===1&&j===1 ? cl((t-KEEP_T+0.1)/0.25) : 1; const p2 = k===1&&j===1 ? io(d) : pin;
+      h_sp.style.transform=`translateY(${{(1-p2)*105 - pout*105}}%)`; }}); }});
+  // the 5 breathes, WEEKS lands with the calendar beat
+  const h_fv=$('lk0').querySelector('.n>span'); h_fv.style.transform += ` scale(${{1+0.03*Math.max(0,Math.sin(t*5))}})`; h_fv.style.transformOrigin='left 60%';
+  const stl=$('still'), h_sp=cl((t-STILL_T)/0.28); stl.style.opacity = t<FINE_T-0.05 ? cl(h_sp*3) : 0; stl.style.transform=`rotate(-6deg) scale(${{2.3-1.3*ease(h_sp)}})`;
+  // phone + feed
+  const h_fpos=feedPos(t), h_CH=836, h_hp=$('hp'), h_stg=$('hstage');
+  const h_sn=cl((t-SNAP)/0.5), h_brake=t>=SNAP?Math.sin(h_sn*Math.PI)*(1-h_sn)*0.08:0;
+  document.querySelectorAll('.fc').forEach(el=>{{ const i=+el.dataset.i, y=(i-h_fpos-h_brake)*h_CH; el.style.transform=`translateY(${{y}}px)`; el.style.display=(y>-h_CH&&y<h_CH)?'block':'none';
+    const moving = SNAPS.some(s=>t>=s&&t<s+0.26); el.style.filter = moving ? `blur(${{t>=KEEP_T?7:4}}px)` : 'none'; }});
+  const h_zoomIn = t>=FINE_T ? 0.06*io(cl((t-FINE_T)/0.6)) : 0;
+  const h_face = io(cl((t-SNAP+0.05)/0.45));
+  const h_mv=io(cl((t-S_QQ)/0.45));
+  let h_ry = (-16+3*Math.sin(t*0.9))*(1-h_face) + (-8+4*Math.sin(t*0.5))*h_mv*0, h_rx = (7+1.5*Math.sin(t*0.7))*(1-h_face) + 6*h_mv, h_rz=(-2)*(1-h_face);
+  h_ry = h_ry*(1-h_mv) + (-8+4*Math.sin(t*0.5))*h_mv;
+  const h_shake = (t>=KEEP_T && t<SNAP) ? 4*Math.sin(t*41) : 0;
+  const h_sc=(1+h_zoomIn+0.05*h_face*(1-h_mv))*(1-h_mv) + 0.833*h_mv;
+  h_hp.style.transform=`translate(${{-270*h_mv+h_shake}}px,${{-108*h_mv}}px) rotateY(${{h_ry}}deg) rotateX(${{h_rx}}deg) rotateZ(${{h_rz}}deg) scale(${{h_sc}})`;
+  h_stg.style.display = h_hook?'block':'none'; h_stg.style.opacity = t<S_QQ+0.4 ? 1 : 1-cl((t-S_QQ-0.4)/0.1);
+  $('ring').style.boxShadow = (t>=SNAP && t<S_QQ+0.4) ? `0 0 0 ${{6+18*(1-ease(h_sn))}}px rgba(255,200,61,${{0.95-0.45*h_sn}}), 0 0 90px rgba(255,200,61,.35)` : 'none';
+  const h_tc=$('touch'), h_per=t>=KEEP_T?0.3:0.72, h_ph=((t-0.35)%h_per+h_per)%h_per/h_per; h_tc.style.opacity = t<SNAP-0.25 ? 0.85*(1-h_ph) : 0; h_tc.style.transform=`translateY(${{-300*ease(h_ph)}}px) scale(${{1-0.3*h_ph}})`;
+  // counter: counts the reels this video actually scrolls past
+  const h_n=1+SNAPS.filter(s=>t>=s+0.13).length - (t>=SNAP-0.3+0.13?1:0); const h_ce=$('ctr');
+  h_ce.style.opacity = t<SNAP ? 1 : 1-cl((t-SNAP)/0.15); $('ctrn').textContent=h_n;
+  const h_lastS = Math.max(...SNAPS.filter(s=>t>=s+0.13).concat([-9]));
+  $('ctrn').style.transform=`scale(${{1+0.18*(1-ease(cl((t-h_lastS-0.13)/0.25)))}})`; $('ctrn').style.color = t>=KEEP_T ? '#FF6B5B' : '#fff';
+  $('ctrb').style.width = `${{100*cl(t/SNAP)}}%`;
+  const h_qg=$('qtag'), h_qp=cl((t-SNAP-0.1)/0.35); h_qg.style.opacity = t<S_QQ+0.1 ? cl(h_qp*3) : 1-cl((t-S_QQ-0.1)/0.2); h_qg.style.transform=`translateX(${{(1-backo(h_qp))*-80}}px)`;
   // ---- headings for later scenes ----
   document.querySelectorAll('.hd').forEach(el=>{{ const s=+el.dataset.s, e=+el.dataset.e;
     const vis = t>=s-0.01 && t<e+0.3; el.style.display=vis?'block':'none'; if(!vis) return;
