@@ -65,14 +65,14 @@ SAME = [tw(6, "same", 0) - 0.05, tw(6, "same", 1) - 0.05, tw(6, "now") - 0.05]
 FREE1, FREE2 = tw(7, "free", 0) - 0.08, tw(7, "free", 1) - 0.08
 WEEK_T = tw(7, "first") - 0.05
 CMT_T = tw(8, "comment") - 0.1
-BUB = [(17, 1), (42, 0), (14, 0), (49, 0), (47, 1), (13, 1), (16, 0), (43, 1), (7, 1)]   # Prime Pop: primes pop
-BUB_XY = [(640, 640), (760, 820), (590, 980), (760, 1130), (620, 1290), (120, 700), (170, 1040), (90, 1260), (720, 1400)]
+BUB = [(17, 1), (42, 0), (47, 1), (49, 0), (13, 1), (16, 0)]   # Prime Pop: primes pop
+BUB_XY = [(150, 1378), (276, 1350), (402, 1383), (528, 1350), (654, 1378), (776, 1350)]
 
 HD = [  # start, end, kicker, line 1, line 2, colour of line 2
     (S_QQ, S_RUN, "INSIDE TUTORDA&rsquo;S NEW APP", "Quick", "Quiz.", "y"),
-    (S_RUN, S_GAME, "SAMPLE RUN", "How far can", "you go?", "y"),
-    (S_GAME, S_SAME, "GAME TAB", "Out of lives?", "Keep playing.", "y"),
-    (S_FREE, QR_T, "FREE TO START", "Every lesson", "free.", "y"),
+    (S_RUN, S_GAME, "QUICK QUIZ &middot; SAMPLE RUN", "How far can", "you go?", "y"),
+    (S_GAME, S_SAME, "THE GAME TAB", "Out of lives?", "Keep playing.", "y"),
+    (S_FREE, QR_T, "THE OFFER", "Start for", "free.", "y"),
 ]
 
 DISPLAY = [(r"\bL M S\b", "LMS"), (r"\bD M\b", "DM"), (r"\bten seconds", "10 seconds"), (r"\bthree lives", "3 lives"), (r"\bone maths", "1 maths"),
@@ -124,11 +124,23 @@ heads_html = "".join(
     f'<div class="hd" data-s="{a0}" data-e="{e0}"><div class="kick {c}"><span>{kk}</span></div><div class="l"><span>{a}</span></div><div class="l {c}"><span>{b}</span></div></div>'
     for (a0, e0, kk, a, b, c) in HD)
 
+CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+CROSS = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>'
 run_html = "".join(
-    f'<div class="rq" data-k="{k}"><div class="rh"><span>&#9889; Quick Quiz</span><i class="rbar"><b></b></i></div><div class="rt">{q}</div><div class="ro">'
-    + "".join(f'<div class="o" data-j="{j}" data-pick="{1 if j == pk else 0}" data-ok="{1 if j == ok else 0}"><em>{"ABCD"[j]}</em>{o}<s></s></div>' for j, o in enumerate(opts))
+    f'<div class="rq" data-k="{k}"><div class="rh"><span class="chip">&#9889; Quick Quiz</span><span class="qn">Q {k + 1}</span></div><i class="rbar"><b></b></i><div class="rt">{q}</div><div class="ro">'
+    + "".join(f'<div class="o" data-j="{j}" data-pick="{1 if j == pk else 0}" data-ok="{1 if j == ok else 0}"><em>{"ABCD"[j]}</em><span>{o}</span><s>{CHECK if j == ok else CROSS}</s>'
+              + "".join(f'<u style="--a:{a}deg"></u>' for a in range(0, 360, 45)) + '</div>' for j, o in enumerate(opts))
     + '</div></div>' for k, (q, opts, pk, ok) in enumerate(RUNQ))
-bub_html = "".join(f'<div class="bub" data-k="{k}" data-p="{p}" style="left:{x}px;top:{y}px"><span>{n}</span><i></i></div>' for k, ((n, p), (x, y)) in enumerate(zip(BUB, BUB_XY)))
+GCARDS = [  # exact text from the app's Game tab (shot05)
+    ("gd", G_DAILY, "#10B981", "#047857", '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2"/>', "Daily Challenge", "Today&rsquo;s randomised calculus quiz", ["15 min", "20Q"]),
+    ("gb", G_BRAIN, "#F59E0B", "#C2410C", '<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>', "Brain Teaser", "Sequences, patterns &amp; logic puzzles", ["60 sec", "28Q"]),
+    ("gp", G_PRIME, "#8B5CF6", "#6366F1", '<rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.5" cy="11.5" r=".9"/><circle cx="17.5" cy="13.5" r=".9"/>', "Prime Pop", "Tap prime bubbles before they escape", ["Maths game"]),
+]
+gcards_html = "".join(
+    f'<div class="gc" id="{i}" data-t="{tt}" style="top:{660 + 196 * k}px"><div class="gi" style="background:linear-gradient(145deg,{c1},{c2})"><svg viewBox="0 0 24 24">{ic}</svg></div>'
+    f'<div class="gt"><b>{tt_}</b><p>{sub}</p><div class="gm">' + "".join(f'<span>{m}</span>' for m in meta) + '</div></div></div>'
+    for k, (i, tt, c1, c2, ic, tt_, sub, meta) in enumerate(GCARDS))
+bub_html = "".join(f'<div class="bub" data-k="{k}" data-p="{p}" style="left:{x}px;top:{y}px"><span>{n}</span><i></i>' + "".join(f'<u style="--a:{a}deg"></u>' for a in range(0, 360, 45)) + '</div>' for k, ((n, p), (x, y)) in enumerate(zip(BUB, BUB_XY)))
 
 HTML = f"""<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:P;src:url({font('Poppins-SemiBold.ttf')});font-weight:600}}
@@ -183,54 +195,72 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:#04050
 #qtag .c{{display:inline-flex;align-items:center;gap:10px;background:#0D9488;color:#fff;font-weight:800;font-size:30px;padding:10px 18px;border-radius:18px;white-space:nowrap}}
 #qtag .s{{font-weight:600;font-size:28px;color:#C9CBE0;margin-top:14px;line-height:1.3}}
 /* headings for later scenes */
-.hd{{position:absolute;left:70px;top:300px;width:800px;z-index:20}}
-.hd .kick{{overflow:hidden;height:40px}} .hd .kick span{{display:block;font-weight:700;font-size:28px;letter-spacing:5px;color:#FFC83D;white-space:nowrap}}
-.hd .l{{overflow:hidden;height:112px}} .hd .l span{{display:block;font-weight:800;font-size:104px;line-height:1.06;letter-spacing:-4px;white-space:nowrap}}
+.hd{{position:absolute;left:70px;top:296px;width:800px;z-index:20}}
+.hd .kick{{overflow:hidden;height:58px}} .hd .kick span{{display:inline-block;font-weight:800;font-size:26px;letter-spacing:4px;color:#FFC83D;white-space:nowrap;background:rgba(255,200,61,.12);border:2px solid rgba(255,200,61,.6);border-radius:26px;padding:6px 18px}}
+.hd .l{{overflow:hidden;height:122px}} .hd .l span{{display:block;font-weight:800;font-size:112px;line-height:1.06;letter-spacing:-5px;white-space:nowrap}}
 .hd .y span{{color:#FFC83D}}
 /* phone */
 .scene{{position:absolute;left:0;top:560px;width:1080px;height:1000px;perspective:1700px;z-index:8;opacity:0}}
 #rig{{position:absolute;inset:0;transform-style:preserve-3d}}
-#phone{{position:absolute;left:110px;top:20px;width:{PW}px;height:{PH}px;border-radius:54px;background:#090A14;padding:10px;box-shadow:0 60px 120px rgba(0,0,0,.85),0 0 0 2px rgba(255,255,255,.08);transform-style:preserve-3d}}
-#scr{{position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:#000}}
+#phone{{position:absolute;left:110px;top:40px;width:{PW}px;height:{PH}px;border-radius:60px;background:#0B0C14;padding:11px;box-shadow:0 70px 140px rgba(0,0,0,.85),0 0 0 3px rgba(255,255,255,.10),0 0 120px rgba(79,70,229,.35);transform-style:preserve-3d}}
+#scr{{position:relative;width:100%;height:100%;border-radius:49px;overflow:hidden;background:#000}}
+#scr .isl{{position:absolute;left:50%;top:12px;width:104px;height:30px;margin-left:-52px;border-radius:16px;background:#000;z-index:5}}
 .ly{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0}}
-.pop{{position:absolute;opacity:0}}
-.cin{{border-radius:20px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.75),0 0 0 3px rgba(255,200,61,.95)}}
-/* callouts */
-.co{{position:absolute;left:540px;z-index:12;display:flex;align-items:center;gap:16px;background:#FFC83D;color:#121326;font-weight:800;font-size:40px;padding:12px 22px;border-radius:20px;white-space:nowrap;opacity:0;box-shadow:0 20px 44px rgba(0,0,0,.5)}}
-.co .ic{{font-size:46px}}
-.co:before{{content:"";position:absolute;right:100%;top:50%;width:var(--lw,80px);height:5px;background:#FFC83D;border-radius:3px}}
-.hearts{{color:#E5484D}}
+/* Quick Quiz stat tiles */
+.tile{{position:absolute;left:556px;width:296px;height:172px;z-index:12;border-radius:30px;background:linear-gradient(160deg,#1E2150,#121430);border:3px solid rgba(255,200,61,.55);box-shadow:0 30px 60px rgba(0,0,0,.55);padding:18px 26px;opacity:0}}
+.tile b{{display:block;font-weight:800;font-size:84px;line-height:1;color:#FFC83D;letter-spacing:-3px}} .tile b.h{{color:#FF5B4F;font-size:66px;letter-spacing:4px;padding:6px 0 4px}}
+.tile span{{display:block;font-weight:700;font-size:34px;color:#fff;margin-top:8px}}
+.tile:before{{content:"";position:absolute;right:100%;top:50%;width:56px;height:4px;margin-top:-2px;background:linear-gradient(90deg,rgba(255,200,61,0),#FFC83D)}}
 /* sample run */
 #run{{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:9;opacity:0}}
-#hud{{position:absolute;left:110px;top:560px;width:740px;display:flex;justify-content:space-between;align-items:center}}
-#hud .hp{{font-size:64px;letter-spacing:6px;color:#E5484D}} #hud .hp i{{font-style:normal;transition:none}}
-#hud .sc{{font-weight:800;font-size:56px;color:#fff}} #hud .sc b{{color:#FFC83D;font-size:84px;margin-left:12px;display:inline-block}}
-#rwin{{position:absolute;left:110px;top:680px;width:740px;height:780px;overflow:hidden;border-radius:36px}}
-.rq{{position:absolute;left:0;top:0;width:740px;height:760px;background:#F6F1E7;color:#1B1D33;border-radius:36px;padding:30px 36px}}
-.rh{{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:30px;color:#6B6577}}
-.rbar{{display:block;width:260px;height:14px;border-radius:7px;background:#E3DACB;overflow:hidden}} .rbar b{{display:block;height:100%;width:100%;background:#0D9488}}
-.rt{{font-weight:800;font-size:96px;letter-spacing:-2px;margin:40px 0 36px;white-space:nowrap}} .rt sup{{font-size:56px}}
-.ro{{display:grid;grid-template-columns:1fr 1fr;gap:22px}}
-.o{{position:relative;height:150px;border-radius:26px;background:#fff;border:4px solid #E3DACB;display:flex;align-items:center;gap:20px;padding:0 26px;font-weight:800;font-size:64px}}
-.o em{{font-style:normal;width:64px;height:64px;border-radius:50%;background:#ECE6F7;color:#4338CA;font-size:32px;display:flex;align-items:center;justify-content:center}}
-.o s{{position:absolute;right:22px;top:50%;margin-top:-30px;width:60px;height:60px;border-radius:50%;text-decoration:none;opacity:0}}
-#gameover{{position:absolute;left:110px;top:1480px;width:740px;text-align:center;font-weight:700;font-size:30px;letter-spacing:3px;color:#C9CBE0;opacity:0}}
+#rglow{{position:absolute;left:90px;top:620px;width:900px;height:900px;border-radius:50%;background:radial-gradient(closest-side,rgba(13,148,136,.35),rgba(13,148,136,0))}}
+#rred{{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 55%,rgba(229,72,77,0) 40%,rgba(229,72,77,.55));opacity:0}}
+#hud{{position:absolute;left:110px;top:612px;width:740px;height:96px;display:flex;justify-content:space-between;align-items:center}}
+#hud .hp{{display:flex;gap:12px}} #hud .hp svg{{width:66px;height:66px;fill:#FF4D5E;filter:drop-shadow(0 0 14px rgba(255,77,94,.7))}}
+#hud .sc{{display:flex;align-items:center;gap:14px;background:#FFC83D;color:#121326;border-radius:48px;padding:6px 30px 6px 26px;box-shadow:0 0 40px rgba(255,200,61,.45)}}
+#hud .sc span{{font-weight:800;font-size:28px;letter-spacing:3px}} #hud .sc b{{font-weight:800;font-size:72px;line-height:1;display:inline-block;min-width:46px;text-align:center}}
+#deck{{position:absolute;left:110px;top:740px;width:740px;height:660px}}
+.ghost{{position:absolute;left:0;top:0;width:740px;height:620px;border-radius:44px;background:#181B40;border:3px solid rgba(141,170,255,.25)}}
+.rq{{position:absolute;left:0;top:0;width:740px;height:620px;border-radius:44px;padding:30px 34px;background:linear-gradient(165deg,#23275C,#141632);border:3px solid rgba(141,170,255,.45);box-shadow:0 40px 90px rgba(0,0,0,.6);opacity:0}}
+.rh{{display:flex;justify-content:space-between;align-items:center}}
+.rh .chip{{font-weight:800;font-size:30px;color:#FFC83D;background:rgba(255,200,61,.12);padding:6px 18px;border-radius:20px}} .rh .qn{{font-weight:800;font-size:30px;color:#C9CBE0;letter-spacing:2px}}
+.rbar{{display:block;height:10px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:18px}} .rbar b{{display:block;height:100%;width:100%;background:linear-gradient(90deg,#2DD4BF,#FFC83D)}}
+.rt{{font-weight:800;font-size:118px;letter-spacing:-3px;color:#fff;text-align:center;margin:26px 0 26px;white-space:nowrap;line-height:1.1}} .rt sup{{font-size:66px}}
+.ro{{display:grid;grid-template-columns:1fr 1fr;gap:20px}}
+.o{{position:relative;height:126px;border-radius:28px;background:#2A2E66;border:3px solid rgba(141,170,255,.4);display:flex;align-items:center;gap:20px;padding:0 24px;font-weight:800;font-size:58px;color:#fff}}
+.o em{{font-style:normal;width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.14);color:#C9D3FF;font-size:30px;display:flex;align-items:center;justify-content:center;flex:none}}
+.o s{{position:absolute;right:18px;top:50%;margin-top:-28px;width:56px;height:56px;border-radius:50%;background:#fff;opacity:0;display:flex;align-items:center;justify-content:center}}
+.o s svg{{width:38px;height:38px;fill:none;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}}
+.o[data-ok="1"] s svg{{stroke:#0D9488}} .o[data-ok="0"] s svg{{stroke:#E5484D}}
+.o u,.bub u{{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#FFC83D;opacity:0}}
+.fl{{position:absolute;z-index:11;font-weight:800;font-size:76px;opacity:0;white-space:nowrap;text-shadow:0 8px 24px rgba(0,0,0,.5)}}
+#gameover{{position:absolute;left:110px;top:1418px;width:740px;text-align:center;font-weight:700;font-size:28px;letter-spacing:3px;color:#C9CBE0;opacity:0}}
+/* game tab cards */
+.gc{{position:absolute;left:226px;width:626px;height:176px;z-index:12;display:flex;align-items:center;gap:24px;padding:0 26px;border-radius:32px;background:linear-gradient(160deg,rgba(38,42,92,.96),rgba(22,24,52,.96));border:3px solid rgba(141,170,255,.35);box-shadow:0 30px 70px rgba(0,0,0,.6);opacity:0}}
+.gi{{width:112px;height:112px;border-radius:30px;flex:none;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,.4)}}
+.gi svg{{width:62px;height:62px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}}
+.gt b{{display:block;font-weight:800;font-size:46px;color:#fff;line-height:1.1;white-space:nowrap}} .gt p{{font-weight:600;font-size:27px;color:#C9CBE0;margin-top:4px;white-space:nowrap}}
+.gm{{display:flex;gap:10px;margin-top:10px}} .gm span{{font-weight:700;font-size:22px;color:#E4E7FF;background:rgba(255,255,255,.1);border-radius:12px;padding:3px 12px}}
 /* prime pop bubbles */
-.bub{{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;z-index:14;opacity:0;display:flex;align-items:center;justify-content:center;
-  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9),rgba(141,170,255,.55) 45%,rgba(79,70,229,.75));box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 0 0 3px rgba(255,255,255,.5)}}
-.bub span{{font-weight:800;font-size:58px;color:#fff;text-shadow:0 3px 10px rgba(30,20,90,.6)}}
+.bub{{position:absolute;width:124px;height:124px;margin:-62px 0 0 -62px;border-radius:50%;z-index:14;opacity:0;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(167,139,250,.75) 45%,rgba(99,102,241,.9));box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 0 0 3px rgba(255,255,255,.5)}}
+.bub span{{font-weight:800;font-size:52px;color:#fff;text-shadow:0 3px 10px rgba(30,20,90,.7)}}
 .bub i{{position:absolute;inset:-10px;border-radius:50%;border:8px solid #FFC83D;opacity:0}}
+#ppl{{position:absolute;left:110px;top:1248px;width:800px;z-index:14;font-weight:800;font-size:30px;letter-spacing:3px;color:#C4B5FD;opacity:0}}
 /* same thumb */
 #same{{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:16;opacity:0}}
-#same .ln{{position:absolute;left:70px;width:800px;font-weight:800;letter-spacing:-5px;white-space:nowrap;opacity:0}}
-#same .l1,#same .l2{{font-size:120px;color:#fff}} #same .l3{{font-size:108px;color:#121326;background:#FFC83D;padding:6px 30px;border-radius:26px;left:60px}}
-#sthumb{{position:absolute;left:440px;top:1240px;width:110px;height:110px}}
-#sthumb i{{position:absolute;left:25px;top:25px;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 0 0 12px rgba(255,255,255,.25)}}
-#sthumb b{{position:absolute;left:51px;top:-120px;width:8px;height:150px;border-radius:4px;background:linear-gradient(rgba(255,200,61,0),rgba(255,200,61,.9))}}
+#same .ln{{position:absolute;left:70px;width:800px;font-weight:800;font-size:112px;letter-spacing:-5px;white-space:nowrap;color:#fff;opacity:0}}
+#same .now{{position:absolute;left:100px;top:1384px;width:730px;text-align:center;font-weight:800;font-size:104px;letter-spacing:-4px;color:#121326;background:#FFC83D;border-radius:30px;padding:8px 0 14px;opacity:0;box-shadow:0 30px 80px rgba(255,200,61,.35)}}
+.sp{{position:absolute;top:700px;width:330px;height:640px;border-radius:52px;background:#0B0C14;padding:10px;box-shadow:0 50px 100px rgba(0,0,0,.8),0 0 0 3px rgba(255,255,255,.1)}}
+.sp .in{{position:relative;width:100%;height:100%;border-radius:43px;overflow:hidden}} .sp img{{width:100%;height:100%;object-fit:cover;object-position:top;display:block}}
+.sp .lab{{position:absolute;left:50%;top:-62px;transform:translateX(-50%);font-weight:800;font-size:30px;letter-spacing:3px;white-space:nowrap;padding:6px 18px;border-radius:20px}}
+.sp .tp{{position:absolute;left:50%;top:70%;width:70px;height:70px;margin:-35px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 0 0 12px rgba(255,255,255,.18);z-index:3}}
 /* free */
-.stamp{{position:absolute;z-index:15;font-weight:800;font-size:96px;color:#2DD4BF;border:10px solid #2DD4BF;border-radius:26px;padding:2px 30px;letter-spacing:4px;opacity:0;background:rgba(4,5,12,.6)}}
-.badge{{position:absolute;left:520px;top:860px;width:330px;height:330px;border-radius:50%;background:#FFC83D;color:#121326;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:80px;line-height:.95;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 10px rgba(255,200,61,.25);opacity:0;z-index:15}}
-.badge small{{font-size:32px;letter-spacing:3px;font-weight:700}}
+.fr2{{position:absolute;left:110px;width:740px;height:176px;z-index:12;display:flex;align-items:center;gap:24px;padding:0 28px;border-radius:34px;background:linear-gradient(160deg,#1F2352,#131531);border:3px solid rgba(45,212,191,.45);box-shadow:0 30px 70px rgba(0,0,0,.55);opacity:0}}
+.fr2 .gi{{width:104px;height:104px}} .fr2 .gt b{{font-size:48px}} .fr2 .gt p{{font-size:28px}}
+.fr2 .pill{{margin-left:auto;font-weight:800;font-size:46px;color:#04211E;background:#2DD4BF;border-radius:22px;padding:8px 22px;letter-spacing:2px;box-shadow:0 0 40px rgba(45,212,191,.45)}}
+#lcrop{{position:absolute;left:110px;top:1100px;z-index:11;opacity:0}}
+.cin{{border-radius:26px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 3px rgba(141,170,255,.35)}}
 #sub{{z-index:60;position:absolute;left:461px;top:1590px;transform:translate(-50%,-50%);max-width:800px;background:#fff;color:#121326;font-weight:600;font-size:42px;line-height:1.25;padding:16px 30px;border-radius:22px;text-align:center;white-space:nowrap;display:none;box-shadow:0 12px 30px rgba(0,0,0,.4)}}
 #flash{{position:absolute;inset:0;z-index:50;background:#fff;opacity:0;pointer-events:none}}
 .end{{position:absolute;inset:0;background:#04050C;opacity:0;z-index:40}}
@@ -258,19 +288,26 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:#04050
 <div id="hstage"><div id="hp"><div id="hscr">{feed_html}<div id="isl"></div><div id="touch"></div></div><div id="ring"></div></div></div>
 {heads_html}
 <div class="scene" id="scene"><div id="rig">
- <div id="phone"><div id="scr"><img class="ly" data-b="0" src="{shot('shot03.png')}"><img class="ly" data-b="1" src="{shot('shot05.png')}"><img class="ly" data-b="2" src="{shot('shot08.png')}"><img class="ly" data-b="3" src="{shot('shot02.png')}"></div></div>
- <div class="pop" id="pd" style="left:420px;top:150px">{crop('shot05.png', 40, 767, 1000, 250, 420)}</div>
- <div class="pop" id="pb" style="left:420px;top:340px">{crop('shot05.png', 40, 1318, 1000, 250, 420)}</div>
+ <div id="phone"><div id="scr"><img class="ly" data-b="0" src="{shot('shot03.png')}"><img class="ly" data-b="1" src="{shot('shot05.png')}"><div class="isl"></div></div></div>
 </div></div>
-<div class="co" id="co0" style="top:760px;--lw:70px"><span class="ic">?</span>1 question</div>
-<div class="co" id="co1" style="top:900px;--lw:70px"><span class="ic">&#9201;</span>10 seconds</div>
-<div class="co" id="co2" style="top:1040px;--lw:70px"><span class="ic hearts">&#9829;&#9829;&#9829;</span>3 lives</div>
-<div id="run"><div id="hud"><div class="hp"><i>&#9829;</i><i>&#9829;</i><i>&#9829;</i></div><div class="sc">SCORE<b id="scv">0</b></div></div>
- <div id="rwin">{run_html}</div><div id="gameover">SAMPLE QUESTIONS &middot; QUICK QUIZ STYLE</div></div>
+<div class="tile" id="co0" style="top:700px"><b>1</b><span>question</span></div>
+<div class="tile" id="co1" style="top:900px"><b>10s</b><span>to answer</span></div>
+<div class="tile" id="co2" style="top:1100px"><b class="h">&#9829;&#9829;&#9829;</b><span>lives</span></div>
+<div id="run"><div id="rglow"></div><div id="rred"></div>
+ <div id="hud"><div class="hp"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3 1.7-1.8 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3 1.7-1.8 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3 1.7-1.8 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></div><div class="sc"><span>SCORE</span><b id="scv">0</b></div></div>
+ <div id="deck"><div class="ghost" id="gh2"></div><div class="ghost" id="gh1"></div>{run_html}</div>
+ <div class="fl" id="plus" style="color:#FFC83D">+1</div><div class="fl" id="minus" style="color:#FF5B4F">&minus;1 &#9829;</div>
+ <div id="gameover">SAMPLE QUESTIONS &middot; QUICK QUIZ STYLE</div></div>
+{gcards_html}
+<div id="ppl">TAP THE PRIMES &rarr;</div>
 {bub_html}
-<div id="same"><div class="ln l1" style="top:560px">Same thumb.</div><div class="ln l2" style="top:720px">Same scroll.</div><div class="ln l3" style="top:930px">Now it counts.</div><div id="sthumb"><b></b><i></i></div></div>
-<div class="stamp" id="st1" style="left:500px;top:640px">FREE</div>
-<div class="badge" id="badge"><small>FIRST</small>1 WEEK<small>FREE</small></div>
+<div id="same"><div class="ln" id="sl1" style="top:316px">Same thumb.</div><div class="ln" id="sl2" style="top:436px;color:#fff">Same scroll.</div>
+ <div class="sp" id="spl" style="left:110px"><div class="lab" style="background:rgba(255,255,255,.12);color:#C9CBE0">REELS</div><div class="in"><img src="{shot('feed/puppy.jpg')}"><div class="tp"></div></div></div>
+ <div class="sp" id="spr" style="left:496px"><div class="lab" style="background:#FFC83D;color:#121326">QUICK QUIZ</div><div class="in"><img src="{shot('shot03.png')}"><div class="tp"></div></div></div>
+ <div class="now" id="snow">Now it counts.</div></div>
+<div class="fr2" id="fr1" style="top:680px"><div class="gi" style="background:linear-gradient(145deg,#2DD4BF,#0D9488)"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg></div><div class="gt"><b>Every lesson</b><p>in every course</p></div><div class="pill">FREE</div></div>
+<div class="fr2" id="fr2" style="top:880px"><div class="gi" style="background:linear-gradient(145deg,#FFC83D,#E8641B)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div class="gt"><b>First week</b><p>of the subscription</p></div><div class="pill">FREE</div></div>
+<div id="lcrop">{crop('shot02.png', 40, 799, 1000, 475, 740)}</div>
 <div class="end" id="qrsc">
  <div class="spot" style="left:150px;top:700px;width:780px;height:780px;background:radial-gradient(closest-side,rgba(79,70,229,.5),rgba(79,70,229,0))"></div>
  <img src="{shot('icon1.png')}" style="position:absolute;left:371px;top:330px;width:180px;height:180px;border-radius:42px;box-shadow:0 18px 44px rgba(0,0,0,.6)">
@@ -352,54 +389,83 @@ function render(t){{
     const vis = t>=s-0.01 && t<e+0.3; el.style.display=vis?'block':'none'; if(!vis) return;
     el.querySelectorAll('span').forEach((sp,j)=>{{ const pin=ease(cl((t-s-j*0.06)/0.3)), pout=ease(cl((t-(e-0.15)-j*0.03)/0.25));
       sp.style.transform=`translateY(${{(1-pin)*110 - pout*110}}%)`; }}); }});
-  // ---- phone scenes: Quick Quiz (0), Game tab (1), Prime Pop (2), lessons (3) ----
-  const inPhone = (t>=S_QQ+0.4 && t<S_RUN) || (t>=S_GAME && t<S_SAME) || (t>=S_FREE && t<QR_T);
-  $('scene').style.opacity = inPhone ? 1 : 0;
-  let sb = t<S_RUN ? 0 : (t<S_SAME ? (t>=G_PRIME ? 2 : 1) : 3);
+  // ---- phone: Quick Quiz (0) and the Game tab (1) ----
+  const inPhone = (t>=S_QQ+0.4 && t<S_RUN) || (t>=S_GAME && t<S_SAME);
+  $('scene').style.opacity = inPhone ? (t>=S_GAME ? cl((t-S_GAME)/0.2) : 1) : 0;
+  const sb = t<S_RUN ? 0 : 1;
   document.querySelectorAll('.ly').forEach(el=>{{ el.style.opacity = (+el.dataset.b===sb)?1:0; }});
-  const st = t<S_RUN ? S_QQ+0.4 : (t<S_SAME ? S_GAME : S_FREE), since=t-st;
-  const whip = since<0.5 ? 26*(1-ease(cl(since/0.5)))*(t>=S_GAME?1:0) : 0;
-  const ry = (t<S_RUN? -8 : -18) + 4*Math.sin(t*0.5) + whip, rx = 6+2*Math.sin(t*0.4);
-  $('rig').style.transform=`rotateY(${{ry}}deg) rotateX(${{rx}}deg)`;
-  const pd=$('pd'), pb=$('pb'), gp=t>=S_GAME&&t<S_SAME;
-  [[pd,G_DAILY,160],[pb,G_BRAIN,200]].forEach(([el,tt,z])=>{{ const p=backo(cl((t-tt)/0.45)); el.style.opacity = gp ? cl((t-tt)/0.15)*(1-cl((t-G_PRIME+0.1)/0.25)) : 0; el.style.transform=`translateZ(${{z*p}}px)`; }});
-  // callouts on the Quick Quiz screen
-  ['co0','co1','co2'].forEach((id,k)=>{{ const el=$(id), p=cl((t-CALL[k])/0.35); el.style.opacity = (t<S_RUN) ? cl(p*3)*(1-cl((t-S_RUN+0.2)/0.2)) : 0;
-    el.style.transform=`translateX(${{(1-backo(p))*120}}px) scale(${{0.9+0.1*backo(p)}})`; }});
-  // ---- sample run ----
+  const pst = t<S_RUN ? S_QQ+0.4 : S_GAME, psince=t-pst;
+  const whip = t>=S_GAME ? 30*(1-ease(cl(psince/0.6))) : 0;
+  const pry = (t<S_RUN? -8 : -22) + 4*Math.sin(t*0.5) + whip, prx = 6+2*Math.sin(t*0.4), pz = t>=S_GAME ? -120*ease(cl((t-G_DAILY)/0.5)) : 0;
+  $('rig').style.transform=`translateZ(${{pz}}px) rotateY(${{pry}}deg) rotateX(${{prx}}deg)`;
+  // stat tiles on the Quick Quiz screen
+  ['co0','co1','co2'].forEach((id,k)=>{{ const el=$(id), p=cl((t-CALL[k])/0.4); el.style.opacity = (t<S_RUN) ? cl(p*3)*(1-cl((t-S_RUN+0.2)/0.2)) : 0;
+    el.style.transform=`translateX(${{(1-backo(p))*140}}px) scale(${{0.92+0.08*backo(p)}})`;
+    el.querySelector('b').style.transform=`scale(${{1+0.25*(1-ease(cl((t-CALL[k]-0.1)/0.35)))}})`; el.querySelector('b').style.transformOrigin='left center'; }});
+  // ---- sample run: a card deck, real lives and score ----
   const rn=$('run'); rn.style.opacity = (t>=S_RUN && t<S_GAME) ? cl((t-S_RUN)/0.2)*(1-cl((t-S_GAME+0.15)/0.15)) : 0;
-  let score=0, lives=3;
-  document.querySelectorAll('.rq').forEach(el=>{{ const k=+el.dataset.k, t0=RUN0+k*RUN_D, lt=t-t0, tap=t0+RUN_D*0.45;
-    let y = k===0 ? 0 : 800*(1-io(cl((t-(t0-0.22))/0.22)));
-    if(lt>RUN_D-0.22 && k<RUNN-1) y = -800*io(cl((lt-(RUN_D-0.22))/0.22));
-    if(t<RUN0 && k>0) y=800;
-    el.style.transform=`translateY(${{y}}px)`;
+  let score=0, lives=3, lastOk=-9, lastBad=-9, okBtn=null, badBtn=null;
+  document.querySelectorAll('.rq').forEach(el=>{{ const k=+el.dataset.k, t0=RUN0+k*RUN_D, tap=t0+RUN_D*0.45;
+    const inP = k===0 ? ease(cl((t-S_RUN)/0.3)) : io(cl((t-(t0-0.2))/0.22));
+    const outP = k<RUNN-1 ? io(cl((t-(t0+RUN_D-0.2))/0.22)) : 0;
+    el.style.opacity = Math.min(cl(inP*2), 1-outP);
+    el.style.transform = `translate(${{-220*outP}}px,${{(1-inP)*48 - 260*outP}}px) rotate(${{-9*outP}}deg) scale(${{0.95+0.05*inP}})`;
     el.querySelector('.rbar b').style.width = `${{100*(1-cl((t-Math.max(t0,S_RUN))/(RUN_D*0.45)))}}%`;
-    el.querySelectorAll('.o').forEach(o=>{{ const pk=o.dataset.pick==='1', ok=o.dataset.ok==='1', on=t>=tap, q=cl((t-tap)/0.2);
-      if(on && pk && ok){{ o.style.background='#0D9488'; o.style.borderColor='#2DD4BF'; o.style.color='#fff'; o.style.transform=`scale(${{0.94+0.06*backo(q)}})`; }}
-      else if(on && pk && !ok){{ o.style.background='#E5484D'; o.style.borderColor='#FF8A7E'; o.style.color='#fff'; o.style.transform=`translateX(${{10*Math.sin((t-tap)*50)*(1-q)}}px)`; }}
-      else if(on && ok && t>=tap+0.15){{ o.style.background='#CCFBF1'; o.style.borderColor='#2DD4BF'; o.style.color='#0F766E'; o.style.transform='none'; }}
-      else {{ o.style.background='#fff'; o.style.borderColor='#E3DACB'; o.style.color='#1B1D33'; o.style.transform='none'; }} }});
-    if(t>=tap){{ const pk=el.querySelector('.o[data-pick="1"]'); if(pk.dataset.ok==='1') score++; else lives--; }} }});
-  $('scv').textContent=score; const bump=document.querySelectorAll('.rq');
-  document.querySelectorAll('#hud .hp i').forEach((h,j)=>{{ h.style.opacity = j<lives ? 1 : 0.18; }});
-  let lastTap=-9; for(let k=0;k<RUNN;k++){{ const tp=RUN0+k*RUN_D+RUN_D*0.45; if(t>=tp) lastTap=tp; }}
-  $('scv').style.transform=`scale(${{1+0.35*(1-ease(cl((t-lastTap)/0.3)))}})`;
+    const shake = 0;
+    el.querySelectorAll('.o').forEach(o=>{{ const pk=o.dataset.pick==='1', ok=o.dataset.ok==='1', on=t>=tap, q=cl((t-tap)/0.25);
+      const sv=o.querySelector('s'); sv.style.opacity=0;
+      o.querySelectorAll('u').forEach(u=>{{ u.style.opacity=0; }});
+      if(on && pk && ok){{ o.style.background='#0D9488'; o.style.borderColor='#5EEAD4'; o.style.boxShadow='0 0 40px rgba(45,212,191,.6)'; o.style.transform=`scale(${{0.92+0.08*backo(q)}})`; sv.style.opacity=1;
+        o.querySelectorAll('u').forEach(u=>{{ const a=parseFloat(u.style.getPropertyValue('--a'))*Math.PI/180, r=30+150*ease(q); u.style.opacity=1-q; u.style.transform=`translate(${{Math.cos(a)*r}}px,${{Math.sin(a)*r*0.6}}px) scale(${{1-0.5*q}})`; }});
+        okBtn=o; lastOk=tap; }}
+      else if(on && pk && !ok){{ o.style.background='#E5484D'; o.style.borderColor='#FF8A7E'; o.style.boxShadow='0 0 40px rgba(229,72,77,.6)'; o.style.transform=`translateX(${{14*Math.sin((t-tap)*55)*(1-q)}}px)`; sv.style.opacity=1; badBtn=o; lastBad=tap; }}
+      else if(on && ok && t>=tap+0.12){{ o.style.background='#2A2E66'; o.style.borderColor='#2DD4BF'; o.style.boxShadow='inset 0 0 0 3px #2DD4BF'; o.style.transform='none'; sv.style.opacity=0.9; }}
+      else {{ o.style.background='#2A2E66'; o.style.borderColor='rgba(141,170,255,.4)'; o.style.boxShadow='none'; o.style.transform= (on||t<t0) ? 'none' : 'none'; }} }});
+    if(t>=tap){{ if(el.querySelector('.o[data-pick="1"]').dataset.ok==='1') score++; else lives--; }} }});
+  // deck ghosts behind the live card
+  [['gh1',1],['gh2',2]].forEach(([id,d])=>{{ const g=$(id), left=RUNN-1-Math.max(0,Math.floor((t-RUN0)/RUN_D)); g.style.opacity = rn.style.opacity*(left>=d?0.75/d:0);
+    g.style.transform=`translateY(${{d*34}}px) scale(${{1-d*0.05}})`; }});
+  $('scv').textContent=score;
+  document.querySelectorAll('#hud .hp svg').forEach((h,j)=>{{ const lost=j>=lives, lp=cl((t-lastBad)/0.35); h.style.opacity = lost ? 0.18 : 1;
+    h.style.transform = lost ? `scale(${{1+0.6*(1-lp)}}) rotate(${{20*(1-lp)}}deg)` : `scale(${{1+0.06*Math.sin(t*8)}})`; }});
+  $('scv').style.transform=`scale(${{1+0.45*(1-ease(cl((t-lastOk)/0.35)))}})`;
+  const pl=$('plus'), pq=cl((t-lastOk)/0.6); pl.style.opacity = (t>=lastOk && pq<1 && t<S_GAME) ? 1-pq*pq : 0;
+  pl.style.left = `${{560+160*pq}}px`; pl.style.top=`${{1150-480*ease(pq)}}px`; pl.style.transform=`scale(${{1.3-0.5*pq}})`;
+  const mi=$('minus'), mq=cl((t-lastBad)/0.7); mi.style.opacity = (t>=lastBad && mq<1 && t<S_GAME) ? 1-mq*mq : 0;
+  mi.style.left = `${{430-260*mq}}px`; mi.style.top=`${{1150-480*ease(mq)}}px`;
+  $('rred').style.opacity = t>=lastBad ? 0.9*(1-cl((t-lastBad)/0.45)) : 0;
   $('gameover').style.opacity = rn.style.opacity;
-  // ---- Prime Pop bubbles ----
-  document.querySelectorAll('.bub').forEach(el=>{{ const k=+el.dataset.k, prime=el.dataset.p==='1', a=G_PRIME+0.05*k, p=cl((t-a)/0.35);
-    const popT = G_PRIME+0.55+0.16*k, pp=cl((t-popT)/0.25), live=t>=G_PRIME && t<S_SAME;
-    let o = live ? cl(p*2) : 0, s = 0.6+0.4*backo(p);
-    if(prime && t>=popT){{ s *= 1+0.5*pp; o *= 1-pp; el.querySelector('i').style.opacity = 1-pp; el.querySelector('i').style.transform=`scale(${{1+0.8*pp}})`; }} else el.querySelector('i').style.opacity=0;
-    el.style.opacity=o; el.style.transform=`translate(${{8*Math.sin(t*1.7+k)}}px,${{-14*Math.sin(t*1.3+k*0.7)}}px) scale(${{s}})`; }});
-  // ---- same thumb, same scroll, now it counts ----
+  // ---- Game tab: big readable cards (the app's own words), then Prime Pop ----
+  document.querySelectorAll('.gc').forEach(el=>{{ const tt=+el.dataset.t, p=cl((t-tt)/0.45), on=t>=S_GAME&&t<S_SAME;
+    el.style.opacity = on ? cl(p*3)*(1-cl((t-S_SAME+0.15)/0.15)) : 0;
+    el.style.transform=`translateX(${{(1-backo(p))*260}}px) rotate(${{(1-ease(p))*4}}deg)`;
+    el.querySelector('.gi').style.transform=`scale(${{1+0.3*(1-ease(cl((t-tt-0.15)/0.35)))}}) rotate(${{(1-ease(cl((t-tt-0.1)/0.4)))*-14}}deg)`; }});
+  $('ppl').style.opacity = (t>=G_PRIME+0.2 && t<S_SAME) ? cl((t-G_PRIME-0.2)/0.2)*(1-cl((t-S_SAME+0.15)/0.15)) : 0;
+  document.querySelectorAll('.bub').forEach(el=>{{ const k=+el.dataset.k, prime=el.dataset.p==='1', a=G_PRIME+0.15+0.05*k, p=cl((t-a)/0.3);
+    const popT = G_PRIME+0.5+0.1*k, pp=cl((t-popT)/0.3), live=t>=G_PRIME && t<S_SAME;
+    let o = live ? cl(p*2)*(1-cl((t-S_SAME+0.15)/0.15)) : 0, sc = 0.5+0.5*backo(p);
+    const ring=el.querySelector('i'); ring.style.opacity=0;
+    el.querySelectorAll('u').forEach(u=>{{ u.style.opacity=0; }});
+    if(prime && t>=popT){{ sc *= 1+0.4*pp; o *= 1-pp; ring.style.opacity = (1-pp)*(live?1:0); ring.style.transform=`scale(${{1+0.9*pp}})`;
+      el.querySelectorAll('u').forEach(u=>{{ const an=parseFloat(u.style.getPropertyValue('--a'))*Math.PI/180, r=60+90*ease(pp); u.style.opacity=(1-pp)*(live?1:0); u.style.transform=`translate(${{Math.cos(an)*r}}px,${{Math.sin(an)*r}}px)`; }}); }}
+    el.style.opacity=o; el.style.transform=`translate(${{6*Math.sin(t*1.7+k)}}px,${{-12*Math.sin(t*1.3+k*0.7)}}px) scale(${{sc}})`; }});
+  // ---- same thumb, same scroll: two phones; then "Now it counts." ----
   const sm=$('same'); sm.style.opacity = (t>=S_SAME && t<S_FREE) ? cl((t-S_SAME)/0.15)*(1-cl((t-S_FREE+0.12)/0.12)) : 0;
-  sm.querySelectorAll('.ln').forEach((el,k)=>{{ const p=cl((t-SAME[k])/0.3); el.style.opacity=cl(p*3);
-    el.style.transform = k<2 ? `translateY(${{(1-ease(p))*80}}px)` : `scale(${{2.2-1.2*ease(p)}}) rotate(${{-3*(1-p)-2}}deg)`; }});
-  const stp=((t-S_SAME)%0.6)/0.6; $('sthumb').style.opacity=0.9*(1-stp*0.7); $('sthumb').style.transform=`translateY(${{-170*ease(stp)}}px)`;
-  // ---- free ----
-  const s1=$('st1'), p1=cl((t-FREE1)/0.3); s1.style.opacity = (t>=FREE1 && t<QR_T) ? cl(p1*3)*(1-cl((t-WEEK_T)/0.2)) : 0; s1.style.transform=`rotate(-10deg) scale(${{2.4-1.4*ease(p1)}})`;
-  const bd=$('badge'), bp=cl((t-WEEK_T)/0.45); bd.style.opacity = (t>=WEEK_T && t<QR_T) ? cl(bp*3) : 0; bd.style.transform=`scale(${{0.4+0.6*backo(bp)}}) rotate(${{-10+6*Math.sin(t)+ (t>=FREE2? 8*Math.sin((t-FREE2)*30)*(1-cl((t-FREE2)/0.3)) : 0)}}deg)`;
+  [['sl1',SAME[0]],['sl2',SAME[1]]].forEach(([id,tt])=>{{ const p=cl((t-tt)/0.3); $(id).style.opacity=cl(p*3); $(id).style.transform=`translateY(${{(1-ease(p))*70}}px)`; }});
+  $('sl2').style.color = t>=SAME[1] ? '#FFC83D' : '#fff';
+  const np=cl((t-SAME[2])/0.35);
+  [['spl',SAME[0],-1],['spr',SAME[1],1]].forEach(([id,tt,dir])=>{{ const el=$(id), p=cl((t-tt+0.25)/0.45);
+    const dim = id==='spl' ? np : 0, glow = id==='spr' ? np : 0;
+    el.style.opacity = cl(p*2)*(1-0.55*dim); el.style.filter = id==='spl' ? `grayscale(${{dim}})` : 'none';
+    el.style.transform = `translateY(${{(1-ease(p))*120}}px) rotate(${{dir*(4-2*glow)}}deg) scale(${{(1-0.06*dim)*(1+0.05*glow)}})`;
+    el.style.boxShadow = glow>0 ? `0 50px 100px rgba(0,0,0,.8),0 0 0 ${{4+10*glow}}px rgba(255,200,61,${{0.9*glow}}),0 0 90px rgba(255,200,61,${{0.4*glow}})` : '0 50px 100px rgba(0,0,0,.8),0 0 0 3px rgba(255,255,255,.1)';
+    const tp=el.querySelector('.tp'), ph=((t-S_SAME)%0.7)/0.7; tp.style.opacity = t<SAME[2] ? 0.9*(1-ph) : 0; tp.style.transform=`translateY(${{-260*ease(ph)}}px)`; }});
+  const sn2=$('snow'); sn2.style.opacity=cl(np*3); sn2.style.transform=`scale(${{2.0-1.0*ease(np)}}) rotate(${{-2-3*(1-np)}}deg)`;
+  // ---- the offer ----
+  [['fr1',S_FREE+0.1,FREE1],['fr2',WEEK_T,FREE2]].forEach(([id,tin,tst])=>{{ const el=$(id), p=cl((t-tin)/0.45), on=t>=S_FREE&&t<QR_T;
+    el.style.opacity = on ? cl(p*3) : 0; el.style.transform=`translateX(${{(1-backo(p))*-200}}px)`;
+    const pl=el.querySelector('.pill'), q=cl((t-tst)/0.3); pl.style.opacity=cl(q*3); pl.style.transform=`scale(${{2.2-1.2*ease(q)}}) rotate(${{-8*(1-q)}}deg)`; }});
+  const lc=$('lcrop'), lp2=cl((t-S_FREE-0.3)/0.5); lc.style.opacity = (t>=S_FREE&&t<QR_T) ? lp2 : 0; lc.style.transform=`translateY(${{(1-ease(lp2))*80}}px)`;
   // ---- QR + follow ----
   const qt=$('qtype'), qa=QR_T+0.3, qs='TutorDA LMS'; qt.textContent=qs.slice(0,Math.round(cl((t-qa)/0.9)*qs.length));
   $('qcar').style.opacity=(Math.floor(t*2.5)%2===0||(t>qa&&t<qa+0.9))?1:0;
@@ -451,9 +517,9 @@ def main():
           + [["stamp", c] for c in CALL] + [["wipe", S_RUN]]
           + [["chime" if RUNQ[k][2] == RUNQ[k][3] else "buzz", taps[k]] for k in range(len(RUNQ))]
           + [["wipe", RUN0 + k * RUN_D - 0.2] for k in range(1, len(RUNQ))]
-          + [["wipe", S_GAME], ["tick", G_DAILY], ["tick", G_BRAIN]]
-          + [["tickhi", G_PRIME + 0.55 + 0.16 * k] for k, (n, p_) in enumerate(BUB) if p_]
-          + [["stamp", SAME[0]], ["stamp", SAME[1]], ["hit", SAME[2]], ["stamp", FREE1], ["stamp", WEEK_T], ["chime", FREE2]]
+          + [["wipe", S_GAME], ["wipe", G_DAILY], ["wipe", G_BRAIN], ["wipe", G_PRIME]]
+          + [["tickhi", G_PRIME + 0.5 + 0.1 * k] for k, (n, p_) in enumerate(BUB) if p_]
+          + [["stamp", SAME[0]], ["stamp", SAME[1]], ["hit", SAME[2]], ["wipe", S_FREE], ["stamp", FREE1], ["wipe", WEEK_T], ["stamp", FREE2]]
           + [["wipe", QR_T], ["stamp", CMT_T], ["wordmark", FOL_T], ["chime", FBT + 0.75]])
     json.dump(ev, open(os.path.join(KIT, "out", "quizv2_events.json"), "w"))
     n = int(DUR * FPS)
