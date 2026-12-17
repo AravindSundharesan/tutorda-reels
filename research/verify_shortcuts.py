@@ -339,3 +339,18 @@ import sympy as _s21
 _ok21 = [12*15 == 180, _s21.sqrt(196) == 14, _s21.Rational(15, 100)*80 == 12, 2**10 == 1024,
          [n for n in (17, 42, 14, 49, 47, 13, 16, 43, 7) if _s21.isprime(n)] == [17, 47, 13, 43, 7]]
 print("Quick Quiz promo v2 checks:", "ALL OK" if all(_ok21) else _ok21)
+
+# ---- MK17 (17 Dec 2026): Var(1..n) = (n^2 - 1)/12 and Var(ax) = a^2 Var(x).
+# PYQ JEE Main 2020, 7 Jan Shift 1 (numerical): Var(first n naturals) = 10, Var(first m evens) = 16 -> m + n = 18.
+# First comment: Var(first n naturals) = 2 and Var(first m odd naturals) = 40 -> n = 5, m = 11, m + n = 16 (odds = 2k - 1: the -1 shift doesn't change variance). ----
+from fractions import Fraction as _F17
+def _var17(xs):
+    xs = [_F17(x) for x in xs]; n = len(xs); mu = sum(xs) / n
+    return sum((x - mu) ** 2 for x in xs) / n
+_ok17 = [all(_var17(range(1, n + 1)) == _F17(n * n - 1, 12) for n in range(1, 60)),
+         all(_var17([2 * k for k in range(1, m + 1)]) == 4 * _F17(m * m - 1, 12) for m in range(1, 60)),
+         [n for n in range(1, 200) if _var17(range(1, n + 1)) == 10] == [11],
+         [m for m in range(1, 200) if _var17([2 * k for k in range(1, m + 1)]) == 16] == [7],
+         [n for n in range(1, 200) if _var17(range(1, n + 1)) == 2] == [5],
+         [m for m in range(1, 200) if _var17([2 * k - 1 for k in range(1, m + 1)]) == 40] == [11]]
+print("MK17 checks:", "ALL OK" if all(_ok17) else _ok17, "| m + n =", 11 + 7, "| first comment m + n =", 5 + 11)

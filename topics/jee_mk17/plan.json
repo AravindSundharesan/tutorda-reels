@@ -1,0 +1,10 @@
+[
+ [["Stop squaring every term for variance.", 0.97, 0.15], ["This exact question came in JEE Main twenty twenty.", 1.05, 0]],
+ [["Comment your guess first.", 1.03, 0]],
+ [["The variance of one to n is n squared minus one, over twelve.", 1.08, 0]],
+ [["Set that to ten: n squared is one twenty-one, so n is eleven.", 1.08, 0]],
+ [["Even numbers are double, and doubling makes the variance four times.", 1.08, 0]],
+ [["So four times m squared minus one, over twelve, is sixteen: m is seven.", 1.08, 0]],
+ [["So m plus n is...?", 0.95, 1.4]],
+ [["Eighteen.", 0.97, 0.2], ["Follow TutorDA for tomorrow's method killer.", 1.04, 0]]
+]

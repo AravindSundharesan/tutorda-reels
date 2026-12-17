@@ -1,0 +1,1 @@
+Your turn: the variance of the first n natural numbers is 2 and the variance of the first m odd natural numbers is 40. Find m + n. Drop your answer below.
