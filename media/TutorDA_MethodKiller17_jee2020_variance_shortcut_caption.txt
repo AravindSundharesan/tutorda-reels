@@ -2,9 +2,9 @@ Send this to the friend who still squares every term to find a variance.
 
 JEE Main 2020, 7 January, Shift 1: the variance of the first n natural numbers is 10 and the variance of the first m even natural numbers is 16. Find m + n.
 
-The TutorDA way: the variance of 1, 2, ..., n is (n² − 1)/12, so n² = 121 and n = 11. The even numbers 2, 4, ..., 2m are 2 × (1, 2, ..., m), and doubling every number multiplies the variance by 2² = 4. So 4(m² − 1)/12 = 16, m² = 49 and m = 7. That makes m + n = 18.
+You don't need a single Σx² here. The TutorDA way: the variance of 1, 2, ..., n is (n² − 1)/12, so n² = 121 and n = 11. The even numbers 2, 4, ..., 2m are 2 × (1, 2, ..., m), and doubling every number multiplies the variance by 2² = 4. So 4(m² − 1)/12 = 16, m² = 49 and m = 7. That's m + n = 18, and you've done it in your head.
 
-The rule: Var(ax + b) = a² Var(x). Multiplying by a scales the variance by a²; adding a constant changes nothing. The (n² − 1)/12 formula is only for consecutive whole numbers 1 to n.
+The rule: Var(ax + b) = a² Var(x). Multiplying by a scales the variance by a²; adding a constant changes nothing. Just remember it's only for consecutive whole numbers 1 to n.
 
 Method Killer series, part 17, for JEE Main 2027.
 
