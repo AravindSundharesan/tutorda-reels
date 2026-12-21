@@ -38,23 +38,25 @@ def font(n):
 S_TL, S_GIFT, S_FEAT, S_OFF = (C[k] - 0.08 for k in (1, 2, 3, 4))
 QR_T, FOL_T = C[5] - 0.08, C[6] - 0.08
 FBT = C[6] + 0.05
-FLIP_T = tw(0, "first") - 0.05
-MAIN_T = tw(0, "jee") - 0.05
-TL = [C[1] + 0.05, C[1] + 0.35, tw(1, "twentieth") - 0.05]
+STRIKE_T = tw(0, "wait") - 0.05
+LATE_T = tw(0, "jee") - 0.05
+FLIP0, FLIP1 = tw(1, "january") - 0.05, tw(1, "twentieth") + 0.1
 DAYS_T = tw(1, "twenty") - 0.05
-OPEN_T = tw(2, "unwrap") - 0.05
+ALL_T = tw(1, "all") - 0.1
+OPEN_T = tw(2, "head") - 0.1
+SHAKE_T = C[2] + 0.15
 FEAT_T = [tw(3, "ai") - 0.1, tw(3, "quick") - 0.1, tw(3, "dayzi") - 0.1]
 FREE1, FREE2 = tw(4, "free", 0) - 0.08, tw(4, "free", 1) - 0.08
 WEEK_T = tw(4, "first") - 0.05
 CMT_T = tw(5, "comment") - 0.1
 
 HD = [  # start, end, kicker, line 1, line 2
-    (S_TL, S_GIFT, "JEE MAIN 2027 &middot; SESSION 1", "Just 20 days", "into 2027."),
+    (S_TL, S_GIFT, "JEE MAIN 2027 &middot; SESSION 1", "It starts", "20 Jan."),
     (S_GIFT, S_FEAT, "THIS CHRISTMAS", "Unwrap a", "head start."),
-    (S_FEAT, S_OFF, "TUTORDA&rsquo;S NEW APP", "Start", "today."),
+    (S_FEAT, S_OFF, "TUTORDA&rsquo;S NEW APP", "What&rsquo;s", "inside."),
     (S_OFF, QR_T, "THE OFFER", "Start for", "free."),
 ]
-DISPLAY = [(r"\bL M S\b", "LMS"), (r"\bD M\b", "DM"), (r"comment link", "comment LINK"), (r"twenty days", "20 days"), (r"the twentieth", "the 20th")]
+DISPLAY = [(r"\bL M S\b", "LMS"), (r"\bD M\b", "DM"), (r"comment link", "comment LINK"), (r"January twentieth", "20 January"), (r"Twenty days", "20 days")]
 clips = json.load(open(os.path.join(KIT, "topics", "xmas_promo", "clips.json")))
 SUBS = []
 for i in range(len(W)):
@@ -84,6 +86,9 @@ def crop(img, x, y, w, h, cw):
 import random
 random.seed(7)
 SNOW = [(random.uniform(0, 1080), random.uniform(0, 1920), random.uniform(5, 16), random.uniform(60, 170), random.uniform(0, 6.28)) for _ in range(70)]
+BOKEH = [(random.uniform(-100, 1000), random.uniform(300, 1700), random.uniform(120, 300), random.choice(["255,200,61", "229,72,77", "45,212,191", "232,100,27"]), random.uniform(0, 6.28)) for _ in range(12)]
+bokeh_html = "".join(f'<i class="bk" data-x="{x:.0f}" data-y="{y:.0f}" data-p="{p:.2f}" style="width:{s:.0f}px;height:{s:.0f}px;background:radial-gradient(circle,rgba({c},.22),rgba({c},0) 70%)"></i>' for x, y, s, c, p in BOKEH)
+spark_html = "".join(f'<u class="sk" style="--a:{a}deg;--d:{d}px;background:{c}"></u>' for a, d, c in [(i * 15 + random.uniform(-5, 5), random.uniform(260, 460), random.choice(["#FFC83D", "#FFE08A", "#fff", "#E5484D"])) for i in range(24)])
 snow_html = "".join(f'<i class="fl" data-x="{x:.0f}" data-y="{y:.0f}" data-v="{v:.0f}" data-p="{p:.2f}" style="width:{s:.0f}px;height:{s:.0f}px;opacity:{0.35 + s / 32:.2f}"></i>' for x, y, s, v, p in SNOW)
 heads_html = "".join(
     f'<div class="hd" data-s="{a0}" data-e="{e0}"><div class="kick"><span>{kk}</span></div><div class="l"><span>{a}</span></div><div class="l y"><span>{b}</span></div></div>'
@@ -111,23 +116,24 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:#06081
 #lk0{{position:absolute;left:70px;top:360px;width:800px;z-index:20}}
 #lk0 .m{{overflow:hidden}} #lk0 .m span{{display:block;font-weight:800;white-space:nowrap}}
 #lk0 .a span{{font-size:104px;letter-spacing:-4px;line-height:1.08}} #lk0 .b span{{font-size:200px;letter-spacing:-9px;line-height:.98;color:#FFC83D}}
-#clock{{position:absolute;left:96px;top:760px;width:756px;display:flex;justify-content:center;gap:22px;z-index:19}}
-.dg{{position:relative;width:150px;height:200px;perspective:600px}}
-.dg .f{{position:absolute;inset:0;border-radius:22px;background:linear-gradient(#1D2150 50%,#161A42 50%);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:150px;color:#fff;box-shadow:0 20px 40px rgba(0,0,0,.5),inset 0 0 0 2px rgba(255,255,255,.08)}}
-.dg .f:after{{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:#060818}}
-.dg .n{{color:#FFC83D}}
-#cal{{position:absolute;left:300px;top:1010px;width:340px;height:330px;border-radius:36px;background:#fff;color:#121326;text-align:center;overflow:hidden;z-index:22;box-shadow:0 40px 80px rgba(0,0,0,.6);opacity:0}}
-#cal .m{{background:#E5484D;color:#fff;font-weight:800;font-size:44px;letter-spacing:6px;padding:14px 0}}
-#cal .d{{font-weight:800;font-size:150px;line-height:1.05;letter-spacing:-6px}} #cal .s{{font-weight:800;font-size:32px;letter-spacing:3px;color:#E5484D}}
-/* timeline */
-#tl{{position:absolute;left:96px;top:820px;width:756px;height:520px;z-index:18;opacity:0}}
-#tl .bar{{position:absolute;left:40px;right:40px;top:200px;height:12px;border-radius:6px;background:rgba(255,255,255,.12)}}
-#tl .bar i{{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,#2DD4BF,#FFC83D 60%,#E5484D)}}
-.nd{{position:absolute;top:150px;width:220px;margin-left:-110px;text-align:center;opacity:0}}
-.nd .dot{{width:60px;height:60px;border-radius:50%;margin:20px auto 0;border:6px solid #060818;box-shadow:0 0 0 4px currentColor}}
-.nd b{{display:block;font-weight:800;font-size:46px;margin-top:22px}} .nd span{{display:block;font-weight:700;font-size:28px;color:#C9CBE0;margin-top:2px}}
-#brk{{position:absolute;top:330px;height:120px;border:5px solid #FFC83D;border-top:none;border-radius:0 0 24px 24px;opacity:0}}
-#brk b{{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:#FFC83D;color:#121326;font-weight:800;font-size:46px;padding:6px 24px;border-radius:18px;white-space:nowrap}}
+#bokeh{{position:absolute;inset:0;z-index:1}} .bk{{position:absolute;left:0;top:0;border-radius:50%}}
+#note{{position:absolute;left:170px;top:730px;width:600px;height:420px;z-index:18;background:#FFF8E7;border-radius:14px;padding:46px 44px;color:#1B1D33;box-shadow:0 40px 80px rgba(0,0,0,.6);transform:rotate(-3deg)}}
+#note .tp{{position:absolute;top:-22px;width:150px;height:44px;background:rgba(255,236,170,.85);box-shadow:0 2px 6px rgba(0,0,0,.15)}}
+#note .lb{{font-weight:800;font-size:28px;letter-spacing:4px;color:#E5484D}}
+#note .t1{{font-weight:800;font-size:76px;letter-spacing:-2px;line-height:1.1;margin-top:18px}}
+#note .t2{{position:relative;display:inline-block;font-weight:700;font-size:66px;letter-spacing:-1px;line-height:1.1;color:#3A3D5C;margin-top:6px}}
+#note .t2 i{{position:absolute;left:-10px;right:-10px;top:52%;height:12px;border-radius:6px;background:#E5484D;transform-origin:left center;transform:scaleX(0) rotate(-3deg)}}
+#late{{position:absolute;left:250px;top:1040px;z-index:19;font-weight:800;font-size:96px;letter-spacing:4px;color:#E5484D;border:10px solid #E5484D;border-radius:24px;padding:0 30px;opacity:0;background:rgba(255,248,231,.85)}}
+#tear{{position:absolute;left:300px;top:740px;width:420px;height:470px;z-index:18;opacity:0;perspective:900px}}
+#tear .pg,#fly{{position:absolute;left:0;top:0;width:420px;height:450px;border-radius:30px;background:#fff;color:#121326;text-align:center;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55)}}
+#tear .stk{{position:absolute;left:10px;right:10px;top:16px;height:450px;border-radius:30px;background:#E8E3D6}}
+.pg .m,#fly .m{{background:#3B4BA8;color:#fff;font-weight:800;font-size:44px;letter-spacing:6px;padding:16px 0}}
+.pg .d,#fly .d{{font-weight:800;font-size:230px;line-height:1.1;letter-spacing:-10px;font-variant-numeric:tabular-nums}}
+.pg .s{{font-weight:800;font-size:30px;letter-spacing:3px;color:#8A8FB0}}
+#fly{{transform-origin:50% 0;z-index:3}}
+#days{{position:absolute;left:250px;top:1260px;width:420px;text-align:center;z-index:20;font-weight:800;font-size:40px;color:#FFC83D;border:3px solid rgba(255,200,61,.7);background:rgba(255,200,61,.12);border-radius:20px;padding:8px 0;opacity:0}}
+#allb{{position:absolute;left:150px;top:1250px;width:620px;text-align:center;z-index:20;font-weight:800;font-size:54px;color:#121326;background:#FFC83D;border-radius:22px;padding:10px 0;opacity:0;box-shadow:0 20px 50px rgba(255,200,61,.35)}}
+.sk{{position:absolute;left:540px;top:1060px;width:16px;height:16px;margin:-8px;border-radius:50%;z-index:17;opacity:0}}
 /* headings for later scenes */
 .hd{{position:absolute;left:70px;top:296px;width:800px;z-index:20}}
 .hd .kick{{overflow:hidden;height:58px}}
@@ -174,20 +180,20 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:#06081
 .tapr{{position:absolute;left:461px;top:890px;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:5px solid #FFC83D;background:rgba(255,200,61,.35);opacity:0;z-index:45}}
 </style></head><body>
 <div class="spot" id="sp1" style="width:1000px;height:1200px;background:radial-gradient(closest-side,rgba(79,70,229,.5),rgba(79,70,229,0))"></div>
+<div id="bokeh">{bokeh_html}</div>
 <div class="spot" id="sp2" style="width:760px;height:760px;background:radial-gradient(closest-side,rgba(229,72,77,.22),rgba(229,72,77,0))"></div>
 <div id="lights"><i data-k="0" style="left:40px;top:20px"></i><i data-k="1" style="left:110px;top:34px"></i><i data-k="2" style="left:180px;top:37px"></i><i data-k="3" style="left:250px;top:27px"></i><i data-k="4" style="left:320px;top:13px"></i><i data-k="5" style="left:390px;top:3px"></i><i data-k="6" style="left:460px;top:7px"></i><i data-k="7" style="left:530px;top:20px"></i><i data-k="8" style="left:600px;top:34px"></i><i data-k="9" style="left:670px;top:37px"></i><i data-k="10" style="left:740px;top:27px"></i><i data-k="11" style="left:810px;top:12px"></i><i data-k="12" style="left:880px;top:3px"></i><i data-k="13" style="left:950px;top:7px"></i><i data-k="14" style="left:1020px;top:20px"></i></div>
 <div class="wm"><b>Tutor</b><i>DA</i></div>
 <div id="kick0">JEE MAIN 2027 &middot; SESSION 1</div>
 <div id="lk0"><div class="m a"><span>Don&rsquo;t wait for</span></div><div class="m b"><span>Jan 1.</span></div></div>
-<div id="clock"><div class="dg"><div class="f">2</div></div><div class="dg"><div class="f">0</div></div><div class="dg"><div class="f">2</div></div><div class="dg" id="dlast"><div class="f" id="d6">6</div><div class="f n" id="d7">7</div></div></div>
-<div id="cal"><div class="m">JAN</div><div class="d">20</div><div class="s">JEE MAIN STARTS</div></div>
-<div id="tl"><div class="bar"><i id="tlf"></i></div>
- <div class="nd" style="left:70px;color:#2DD4BF"><div class="dot" style="background:#2DD4BF"></div><b>25 Dec</b><span>Christmas</span></div>
- <div class="nd" style="left:300px;color:#FFC83D"><div class="dot" style="background:#FFC83D"></div><b>1 Jan</b><span>New Year</span></div>
- <div class="nd" style="left:676px;color:#E5484D"><div class="dot" style="background:#E5484D"></div><b>20 Jan</b><span>JEE Main</span></div>
- <div id="brk" style="left:300px;width:376px"><b>20 days</b></div></div>
+<div id="note"><i class="tp" style="left:70px;transform:rotate(-6deg)"></i><i class="tp" style="right:70px;transform:rotate(5deg)"></i>
+ <div class="lb">MY NEW YEAR RESOLUTION</div><div class="t1">Start JEE prep</div><div class="t2">from 1 January<i id="strk"></i></div></div>
+<div id="late">TOO LATE</div>
+<div id="tear"><div class="stk"></div><div class="pg"><div class="m" id="tm">JANUARY</div><div class="d" id="tn">1</div><div class="s" id="ts">DAY 1 OF 2027</div></div><div id="fly"><div class="m">JANUARY</div><div class="d" id="fn">1</div></div></div>
+<div id="allb">That&rsquo;s all you get.</div>
+<div id="days">20 days into 2027</div>
 {heads_html}
-<div id="gift"><div id="rays"></div><div id="box"></div><div id="lid"><div id="bow"><i></i><i></i></div></div><div id="gtag">To: JEE 2027</div></div>
+<div id="gift"><div id="rays"></div>{spark_html}<div id="box"></div><div id="lid"><div id="bow"><i></i><i></i></div></div><div id="gtag">To: JEE 2027</div></div>
 <div id="phone"><div id="scr"><img class="ly" data-b="0" src="{shot('shot02.png')}"><img class="ly" data-b="1" src="{shot('shot01.png')}"><img class="ly" data-b="2" src="{shot('shot03.png')}"><img class="ly" data-b="3" src="{shot('shot05.png')}"><div class="isl"></div></div></div>
 {tiles_html}
 <div class="fr2" id="fr1" style="top:680px"><div class="gi" style="background:linear-gradient(145deg,#2DD4BF,#0D9488)"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg></div><div class="gt"><b>Every lesson</b><p>in every course</p></div><div class="pill">FREE</div></div>
@@ -219,8 +225,8 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:#06081
 <div id="snow">{snow_html}</div>
 <div id="sub"></div>
 <script>
-const SUBS={json.dumps(SUBS)}, S_TL={S_TL}, S_GIFT={S_GIFT}, S_FEAT={S_FEAT}, S_OFF={S_OFF}, QR_T={QR_T}, FOL_T={FOL_T}, FBT={FBT}, FLIP_T={FLIP_T}, MAIN_T={MAIN_T},
-  TL={json.dumps(TL)}, DAYS_T={DAYS_T}, OPEN_T={OPEN_T}, FEAT_T={json.dumps(FEAT_T)}, FREE1={FREE1}, FREE2={FREE2}, WEEK_T={WEEK_T}, CMT_T={CMT_T};
+const PH_={PH}, SUBS={json.dumps(SUBS)}, S_TL={S_TL}, S_GIFT={S_GIFT}, S_FEAT={S_FEAT}, S_OFF={S_OFF}, QR_T={QR_T}, FOL_T={FOL_T}, FBT={FBT}, STRIKE_T={STRIKE_T}, LATE_T={LATE_T}, FLIP0={FLIP0}, FLIP1={FLIP1}, ALL_T={ALL_T}, SHAKE_T={SHAKE_T},
+  DAYS_T={DAYS_T}, OPEN_T={OPEN_T}, FEAT_T={json.dumps(FEAT_T)}, FREE1={FREE1}, FREE2={FREE2}, WEEK_T={WEEK_T}, CMT_T={CMT_T};
 const cl=x=>Math.max(0,Math.min(1,x)), ease=p=>1-Math.pow(1-p,3), io=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
 function backo(p){{const c1=1.6,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2);}}
 const $=id=>document.getElementById(id);
@@ -228,46 +234,56 @@ const LC=['#E5484D','#FFC83D','#2DD4BF','#8DAAFF'];
 function render(t){{
   $('sp1').style.transform=`translate(${{40+60*Math.sin(t*0.5)}}px,${{460+40*Math.cos(t*0.4)}}px)`;
   $('sp2').style.transform=`translate(${{380+50*Math.cos(t*0.6)}}px,${{960+30*Math.sin(t*0.5)}}px)`;
-  let fl=0; for(const k of [FLIP_T, MAIN_T, OPEN_T, S_FEAT, S_OFF]) if(t>=k) fl=Math.max(fl,(k===OPEN_T?0.75:0.3)*(1-cl((t-k)/0.22)));
+  let fl=0; for(const k of [LATE_T, FLIP1, OPEN_T, S_FEAT, S_OFF]) if(t>=k) fl=Math.max(fl,(k===OPEN_T?0.75:0.3)*(1-cl((t-k)/0.22)));
   $('flash').style.opacity=fl;
   // snow + string lights
   document.querySelectorAll('.fl').forEach(e=>{{ const x=+e.dataset.x, y=+e.dataset.y, v=+e.dataset.v, p=+e.dataset.p;
     const yy=((y+v*t)%2000)-40, xx=x+28*Math.sin(t*0.8+p); e.style.transform=`translate(${{xx}}px,${{yy}}px)`; }});
   document.querySelectorAll('#lights i').forEach(e=>{{ const k=+e.dataset.k, on=(Math.floor(t*3)+k)%4; e.style.background=LC[on]; e.style.boxShadow=`0 0 22px ${{LC[on]}}`; e.style.opacity = t<FOL_T?1:0; }});
-  // ---- hook ----
+  document.querySelectorAll('.bk').forEach(e=>{{ const x=+e.dataset.x, y=+e.dataset.y, p=+e.dataset.p; e.style.transform=`translate(${{x+40*Math.sin(t*0.35+p)}}px,${{y+30*Math.cos(t*0.3+p)}}px)`; e.style.opacity = t<FOL_T?1:0; }});
+  // ---- hook: the resolution note gets crossed out ----
   const hk = t<S_TL+0.3, ho = 1-cl((t-S_TL)/0.25);
-  ['kick0','lk0','clock'].forEach(id=>{{ $(id).style.display=hk?'block':'none'; $(id).style.opacity=ho; }}); $('clock').style.display=hk?'flex':'none';
-  $('lk0').querySelectorAll('.m span').forEach((sp,j)=>{{ const p=j===0?1:1; sp.style.transform=`translateY(${{-105*io(cl((t-S_TL+0.1)/0.25))}}%)`; }});
-  const b=$('lk0').querySelector('.b span'); b.style.transform += ` scale(${{1+0.03*Math.max(0,Math.sin(t*5))}})`; b.style.transformOrigin='left 60%';
-  const flp=cl((t-FLIP_T)/0.45), d6=$('d6'), d7=$('d7');
-  d6.style.transform=`rotateX(${{-90*io(cl(flp*2))}}deg)`; d6.style.opacity = flp<0.5?1:0; d6.style.transformOrigin='50% 50%';
-  d7.style.transform=`rotateX(${{90-90*io(cl(flp*2-1))}}deg)`; d7.style.opacity = flp>=0.5?1:0;
-  $('dlast').style.transform=`scale(${{1+0.12*(1-ease(cl((t-FLIP_T-0.45)/0.35)))*(t>=FLIP_T+0.45?1:0)}})`;
-  const cp=cl((t-MAIN_T)/0.4), ca=$('cal'); ca.style.opacity = t<S_TL+0.3 ? cl(cp*3)*ho : 0;
-  ca.style.transform=`scale(${{2.1-1.1*ease(cp)}}) rotate(${{12-18*ease(cp)}}deg)`;
-  // ---- timeline: 25 Dec, 1 Jan, 20 Jan ----
-  const tlv = t>=S_TL && t<S_GIFT+0.2; $('tl').style.opacity = tlv ? cl((t-S_TL)/0.25)*(1-cl((t-S_GIFT+0.1)/0.25)) : 0;
-  document.querySelectorAll('.nd').forEach((e,k)=>{{ const p=cl((t-TL[k])/0.4); e.style.opacity=cl(p*3); e.style.transform=`translateY(${{(1-backo(p))*60}}px)`; }});
-  $('tlf').style.width = `${{100*io(cl((t-TL[0])/(TL[2]-TL[0]+0.3)))}}%`;
-  const bp=cl((t-DAYS_T)/0.35), bk=$('brk'); bk.style.opacity=cl(bp*3); bk.querySelector('b').style.transform=`translateX(-50%) scale(${{2-1*ease(bp)}})`;
+  ['kick0','lk0'].forEach(id=>{{ $(id).style.display=hk?'block':'none'; $(id).style.opacity=ho; }});
+  const b=$('lk0').querySelector('.b span'); b.style.transform = `scale(${{1+0.03*Math.max(0,Math.sin(t*5))}})`; b.style.transformOrigin='left 60%';
+  const nt=$('note'), np=cl((t-S_TL)/0.4); nt.style.display = t<S_TL+0.5?'block':'none';
+  nt.style.transform=`translate(${{-700*io(np)}}px,${{40*Math.sin(t*1.2)*0 }}px) rotate(${{-3-14*io(np)}}deg) scale(${{1+0.015*Math.sin(t*2)}})`;
+  $('strk').style.transform=`scaleX(${{ease(cl((t-STRIKE_T)/0.45))}}) rotate(-3deg)`;
+  const lp=cl((t-LATE_T)/0.3), lt=$('late'); lt.style.opacity = t<S_TL+0.4 ? cl(lp*3)*(1-cl((t-S_TL)/0.15)) : 0; lt.style.transform=`rotate(-12deg) scale(${{2.4-1.4*ease(lp)}})`;
+  // ---- tear-off calendar: 1 Jan -> 20 Jan ----
+  const tv = t>=S_TL && t<S_GIFT+0.3; const te=$('tear'); te.style.opacity = tv ? cl((t-S_TL-0.1)/0.2)*(1-cl((t-S_GIFT+0.05)/0.25)) : 0;
+  const tin=ease(cl((t-S_TL-0.1)/0.4)); te.style.transform=`translateY(${{(1-tin)*260}}px) scale(${{0.7+0.3*backo(cl((t-S_TL-0.1)/0.4))}}) rotate(${{(1-tin)*6}}deg)`;
+  const fq=cl((t-FLIP0)/(FLIP1-FLIP0)), qn=t<FLIP0?1:Math.min(20,1+Math.floor(19*(fq<0.5?2*fq*fq:1-Math.pow(-2*fq+2,2)/2)+1e-6));
+  $('tn').textContent=qn; $('ts').textContent = qn>=20 ? 'JEE MAIN STARTS' : `DAY ${{qn}} OF 2027`;
+  const hit = qn>=20; $('tm').style.background = hit ? '#E5484D' : '#3B4BA8'; $('tn').style.color = hit ? '#E5484D' : '#121326'; $('ts').style.color = hit ? '#E5484D' : '#8A8FB0';
+  // the page that just tore off flies away
+  const fpN = qn-1, segLen=(FLIP1-FLIP0)/19; const since = t - (FLIP0 + 0);
+  const fr = (t>=FLIP0 && qn>1) ? cl(((t-FLIP0) % Math.max(segLen*0.9,0.06))/Math.max(segLen*0.9,0.06)) : 1;
+  $('fn').textContent = Math.max(1,fpN); const fl2=$('fly'); fl2.style.opacity = (t>=FLIP0 && t<FLIP1+0.25 && qn>1) ? 1-fr : 0;
+  fl2.style.transform=`translate(${{260*fr}}px,${{-380*fr}}px) rotate(${{35*fr}}deg)`;
+  te.style.transform += hit ? ` translateX(${{10*Math.sin((t-FLIP1)*55)*(1-cl((t-FLIP1)/0.4))}}px)` : '';
+  const dy=$('days'), dp=cl((t-DAYS_T)/0.3); dy.style.opacity = (t>=DAYS_T && t<ALL_T+0.1) ? cl(dp*3)*(1-cl((t-ALL_T)/0.15)) : 0; dy.style.transform=`translateY(${{(1-backo(dp))*40}}px)`;
+  const ab=$('allb'), ap=cl((t-ALL_T)/0.3); ab.style.opacity = (t>=ALL_T && t<S_GIFT+0.2) ? cl(ap*3)*(1-cl((t-S_GIFT)/0.2)) : 0; ab.style.transform=`scale(${{1.8-0.8*ease(ap)}}) rotate(${{-2*(1-ap)}}deg)`;
   // ---- headings ----
   document.querySelectorAll('.hd').forEach(el=>{{ const s=+el.dataset.s, e=+el.dataset.e;
     const vis = t>=s-0.01 && t<e+0.3; el.style.display=vis?'block':'none'; if(!vis) return;
     el.querySelectorAll('span').forEach((sp,j)=>{{ const pin=ease(cl((t-s-j*0.06)/0.3)), pout=ease(cl((t-(e-0.15)-j*0.03)/0.25));
       sp.style.transform=`translateY(${{(1-pin)*110 - pout*110}}%)`; }}); }});
   // ---- gift: box lands, lid flies on "unwrap", phone rises ----
-  const gv = t>=S_GIFT && t<S_FEAT+0.5; const g=$('gift'); g.style.opacity = gv ? cl((t-S_GIFT)/0.2) : 0;
-  const land=cl((t-S_GIFT)/0.45); $('box').style.transform=`translateY(${{(1-backo(land))*-500 + (t>=S_FEAT? 700*io(cl((t-S_FEAT)/0.5)) : 0)}}px)`;
+  const gv = t>=S_GIFT && t<S_FEAT+0.5; const g=$('gift'); g.style.opacity = gv ? cl((t-S_GIFT)/0.2)*(1-cl((t-S_FEAT)/0.3)) : 0;
+  const land=cl((t-S_GIFT)/0.45), shk=(t>=SHAKE_T && t<OPEN_T) ? 7*Math.sin(t*48)*cl((t-SHAKE_T)/0.3) : 0; $('box').style.transform=`translate(${{shk}}px,${{(1-backo(land))*-500 + (t>=S_FEAT? 700*io(cl((t-S_FEAT)/0.5)) : 0)}}px) rotate(${{shk*0.4}}deg)`;
   const op=cl((t-OPEN_T)/0.6), lid=$('lid');
-  lid.style.transform=`translate(${{(1-backo(land))*0 + 260*ease(op)}}px,${{(1-backo(land))*-500 - 820*ease(op)}}px) rotate(${{40*ease(op)}}deg)`; lid.style.opacity = 1-cl((op-0.6)/0.4);
+  lid.style.transform=`translate(${{shk + 260*ease(op)}}px,${{(1-backo(land))*-500 - 820*ease(op)}}px) rotate(${{40*ease(op)}}deg)`; lid.style.opacity = 1-cl((op-0.6)/0.4);
   $('gtag').style.transform=`rotate(${{-12+3*Math.sin(t*3)}}deg) translateY(${{(1-backo(land))*-500 + (t>=S_FEAT? 700*io(cl((t-S_FEAT)/0.5)) : 0)}}px)`;
   $('rays').style.opacity = t>=OPEN_T ? cl((t-OPEN_T)/0.3)*(1-cl((t-S_FEAT)/0.4)) : 0; $('rays').style.transform=`rotate(${{t*25}}deg) scale(${{0.8+0.4*ease(op)}})`;
+  document.querySelectorAll('.sk').forEach(e=>{{ const a=parseFloat(e.style.getPropertyValue('--a'))*Math.PI/180, d=parseFloat(e.style.getPropertyValue('--d')), q=cl((t-OPEN_T)/0.8);
+    e.style.opacity = (t>=OPEN_T && q<1) ? 1-q*q : 0; e.style.transform=`translate(${{Math.cos(a)*d*ease(q)}}px,${{Math.sin(a)*d*ease(q) - 120*q + 260*q*q}}px) scale(${{1-0.5*q}})`; }});
   // phone: rises out of the box, then slides left for the features
   const ph=$('phone'), rise=io(cl((t-OPEN_T-0.15)/0.7)), mv=io(cl((t-S_FEAT)/0.5));
   ph.style.opacity = (t>=OPEN_T+0.1 && t<S_OFF+0.3) ? 1-cl((t-S_OFF)/0.25) : 0;
   const py = 1300 - 700*rise, px = 340 - 230*mv, pyy = py + (580-600)*mv;
   ph.style.transform=`translate(${{px-340}}px,${{pyy-1300}}px) rotate(${{(1-rise)*-6 + mv*-3 + 1.5*Math.sin(t*0.8)*mv}}deg)`;
-  ph.style.zIndex = rise<0.5 ? 13 : 16;
+  ph.style.zIndex = rise<0.9 ? 13 : 16;
+  const clipB = (t<S_FEAT) ? Math.max(0, pyy + PH_ - 1078) : 0; ph.style.clipPath = clipB>0 ? `inset(0 0 ${{clipB}}px 0 round 60px)` : 'none';
   let sb=0; for(let k=0;k<3;k++) if(t>=FEAT_T[k]) sb=k+1;
   document.querySelectorAll('.ly').forEach(e=>{{ e.style.opacity = (+e.dataset.b===sb)?1:0; }});
   // feature tiles
@@ -325,8 +341,8 @@ def preview(ts):
 def main():
     out = os.path.join(KIT, "out", "xmas"); fr = os.path.join(out, "frames"); os.makedirs(fr, exist_ok=True)
     for f in os.listdir(fr): os.remove(os.path.join(fr, f))
-    ev = ([["stamp", MAIN_T], ["hit", FLIP_T], ["tick", TL[0]], ["tick", TL[1]], ["stamp", TL[2]], ["stamp", DAYS_T]]
-          + [["wipe", S_GIFT], ["hit", OPEN_T], ["chime", OPEN_T + 0.25], ["wipe", S_FEAT]] + [["stamp", f] for f in FEAT_T]
+    ev = ([["wipe", STRIKE_T], ["stamp", LATE_T], ["wipe", S_TL]] + [["tick", FLIP0 + k * (FLIP1 - FLIP0) / 19] for k in range(0, 19, 2)] + [["hit", FLIP1], ["stamp", ALL_T]]
+          + [["wipe", S_GIFT], ["tick", SHAKE_T], ["tick", SHAKE_T + 0.3], ["hit", OPEN_T], ["chime", OPEN_T + 0.25], ["wipe", S_FEAT]] + [["stamp", f] for f in FEAT_T]
           + [["wipe", S_OFF], ["stamp", FREE1], ["wipe", WEEK_T], ["stamp", FREE2], ["wipe", QR_T], ["stamp", CMT_T], ["wordmark", FOL_T], ["chime", FBT + 0.75]])
     json.dump(ev, open(os.path.join(KIT, "out", "xmas_events.json"), "w"))
     n = int(DUR * FPS)
