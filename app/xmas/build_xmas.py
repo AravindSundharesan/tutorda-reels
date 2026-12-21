@@ -35,9 +35,9 @@ def font(n):
 
 
 # ---------- timeline (all from the spoken words) ----------
-S_TL, S_GIFT, S_FEAT, S_OFF = (C[k] - 0.08 for k in (1, 2, 3, 4))
-QR_T, FOL_T = C[5] - 0.08, C[6] - 0.08
-FBT = C[6] + 0.05
+S_TL, S_GIFT, S_FEAT, S_FEAT2, S_OFF = (C[k] - 0.08 for k in (1, 2, 3, 4, 5))
+QR_T, FOL_T = C[6] - 0.08, C[7] - 0.08
+FBT = C[7] + 0.05
 STRIKE_T = tw(0, "wait") - 0.05
 LATE_T = tw(0, "jee") - 0.05
 FLIP0, FLIP1 = tw(1, "january") - 0.05, tw(1, "twentieth") + 0.1
@@ -45,15 +45,17 @@ DAYS_T = tw(1, "twenty") - 0.05
 ALL_T = tw(1, "all") - 0.1
 OPEN_T = tw(2, "head") - 0.1
 SHAKE_T = C[2] + 0.15
-FEAT_T = [tw(3, "ai") - 0.1, tw(3, "quick") - 0.1, tw(3, "dayzi") - 0.1]
-FREE1, FREE2 = tw(4, "free", 0) - 0.08, tw(4, "free", 1) - 0.08
-WEEK_T = tw(4, "first") - 0.05
-CMT_T = tw(5, "comment") - 0.1
+FEAT_T = [tw(3, w) - 0.1 for w in ("maths", "lessons", "ai", "quick")] + [tw(4, w) - 0.1 for w in ("play", "dayzi", "learn", "jee")]
+FREE1, FREE2 = tw(5, "free", 0) - 0.08, tw(5, "free", 1) - 0.08
+WEEK_T = tw(5, "first") - 0.05
+CMT_T = tw(6, "comment") - 0.1
+SC_ROWS = [tw(4, "main") - 0.05, tw(4, "mock") - 0.05, tw(4, "scorecard") - 0.05]
 
 HD = [  # start, end, kicker, line 1, line 2
     (S_TL, S_GIFT, "JEE MAIN 2027 &middot; SESSION 1", "It starts", "20 Jan."),
     (S_GIFT, S_FEAT, "This Christmas,", "Unwrap a", "head start."),
-    (S_FEAT, S_OFF, "TUTORDA&rsquo;S NEW APP", "What&rsquo;s", "inside."),
+    (S_FEAT, S_FEAT2, "TUTORDA&rsquo;S NEW APP", "What&rsquo;s", "inside."),
+    (S_FEAT2, S_OFF, "TUTORDA&rsquo;S NEW APP", "And there&rsquo;s", "more."),
     (S_OFF, QR_T, "THE OFFER", "Start for", "free."),
 ]
 DISPLAY = [(r"\bL M S\b", "LMS"), (r"\bD M\b", "DM"), (r"comment link", "comment LINK"), (r"January twentieth", "20 January"), (r"Twenty days", "20 days")]
@@ -136,10 +138,15 @@ HOL = holly(40)
 heads_html = "".join(
     f'<div class="hd" data-s="{a0}" data-e="{e0}"><div class="kick{' ks' if kk.startswith('This') else ''}">{('<span class="scr">' + kk + '</span>') if kk.startswith('This') else ('<span>' + HOL + kk + '</span>')}</div><div class="l"><span>{a}</span></div><div class="l y"><span>{b}</span></div></div>'
     for (a0, e0, kk, a, b) in HD)
-TILES = [("AI Solver", "every step, any doubt", "#6366F1", "#8B5CF6", '<path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/><path d="M20.2 18.2 22 20"/>'),
+TILES = [("Courses", "Class 10 to JEE &amp; GATE", "#3B82F6", "#1D4ED8", '<path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM8 7h6M8 11h6"/>'),
+         ("Lessons", "plus live sessions", "#EC4899", "#BE185D", '<rect x="3" y="5" width="18" height="13" rx="2"/><path d="M10 9l5 2.5-5 2.5z"/><path d="M8 21h8"/>'),
+         ("AI Solver", "every step, any doubt", "#6366F1", "#8B5CF6", '<path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/><path d="M20.2 18.2 22 20"/>'),
          ("Quick Quiz", "10-second questions", "#F59E0B", "#E8641B", '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>'),
-         ("Dayzi", "plans your study day", "#10B981", "#0D9488", '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/>')]
-tiles_html = "".join(f'<div class="tile" data-k="{k}" style="top:{700 + 200 * k}px"><span class="th">{holly(58, -20)}</span><div class="gi" style="background:linear-gradient(145deg,{c1},{c2})"><svg viewBox="0 0 24 24">{ic}</svg></div><div><b>{t_}</b><span>{s_}</span></div></div>'
+         ("Games", "Daily Challenge &amp; more", "#EF4444", "#B91C1C", '<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M16 12h.01M18 14h.01"/>'),
+         ("Dayzi", "your AI mentor", "#10B981", "#0D9488", '<path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/>'),
+         ("Languages", "Tamil, Hindi &amp; more", "#06B6D4", "#0E7490", '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>'),
+         ("Scorecard", "after every JEE mock", "#FFC83D", "#D97706", '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>')]
+tiles_html = "".join(f'<div class="tile" data-k="{k}" style="top:{680 + 168 * (k % 4)}px">{('<span class="th">' + holly(58, -20) + '</span>') if k % 4 == 0 else ''}<div class="gi" style="background:linear-gradient(145deg,{c1},{c2})"><svg viewBox="0 0 24 24">{ic}</svg></div><div><b>{t_}</b><span>{s_}</span></div></div>'
                      for k, (t_, s_, c1, c2, ic) in enumerate(TILES))
 
 HTML = f"""<!doctype html><html><head><meta charset="utf-8"><style>
@@ -210,10 +217,18 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:radial
 .ly{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0}}
 /* feature tiles */
 .tile .th{{position:absolute;left:-26px;top:-30px}}
-.tile{{position:absolute;left:462px;width:390px;height:170px;z-index:17;display:flex;align-items:center;gap:16px;padding:0 18px;border-radius:30px;background:linear-gradient(160deg,#145A3B,#0A2C1E);border:3px solid rgba(255,200,61,.55);box-shadow:0 30px 60px rgba(0,0,0,.55);opacity:0}}
+.tile{{position:absolute;left:462px;width:390px;height:150px;z-index:17;display:flex;align-items:center;gap:16px;padding:0 18px;border-radius:30px;background:linear-gradient(160deg,#145A3B,#0A2C1E);border:3px solid rgba(255,200,61,.55);box-shadow:0 30px 60px rgba(0,0,0,.55);opacity:0}}
 .gi{{width:72px;height:72px;border-radius:22px;flex:none;display:flex;align-items:center;justify-content:center}}
 .gi svg{{width:44px;height:44px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}}
 .tile b{{display:block;font-weight:800;font-size:40px;line-height:1.1;white-space:nowrap}} .tile div span{{display:block;font-weight:600;font-size:23px;color:#D3E8DA;white-space:nowrap;margin-top:4px}}
+#score{{position:absolute;left:90px;top:660px;width:350px;z-index:16;background:#FFFDF5;border-radius:28px;overflow:visible;color:#121326;box-shadow:0 40px 80px rgba(0,0,0,.6);opacity:0}}
+#score .hdr{{position:relative;background:#15603A;color:#fff;border-radius:28px 28px 0 0;padding:30px 24px 16px;font-weight:800;font-size:24px;letter-spacing:3px;line-height:1.25}}
+#score .hdr:before{{content:"";position:absolute;left:0;right:0;top:0;height:12px;border-radius:28px 28px 0 0;background:repeating-linear-gradient(-45deg,#fff 0 11px,#D7263D 11px 22px)}}
+#score .hdr b{{display:block;font-size:42px;letter-spacing:0}}
+#score .rw{{padding:20px 24px 4px;opacity:0}} #score .rw .k{{font-weight:800;font-size:21px;letter-spacing:3px;color:#6B6F8E}}
+#score .bar{{height:22px;border-radius:11px;background:#ECE6D6;margin-top:10px;overflow:hidden}} #score .bar i{{display:block;height:100%;width:0;border-radius:11px;background:linear-gradient(90deg,#FFC83D,#E8A400)}}
+#score .chip{{display:inline-block;margin-top:8px;font-weight:800;font-size:30px;padding:4px 16px;border-radius:14px}}
+#score .ft{{padding:14px 24px 22px;font-weight:600;font-size:20px;color:#8A8FB0}} #score .hl{{position:absolute;right:-40px;top:-54px}}
 /* offer */
 .fr2{{position:absolute;left:110px;width:740px;height:176px;z-index:12;display:flex;align-items:center;gap:24px;padding:0 28px;border-radius:34px;background:linear-gradient(160deg,#A01C33,#66101F);border:3px solid rgba(224,180,74,.85);box-shadow:0 30px 70px rgba(0,0,0,.55);opacity:0}}
 .fr2 .gi{{width:104px;height:104px}} .fr2 .gt b{{display:block;font-weight:800;font-size:48px;white-space:nowrap}} #fr1{{background:linear-gradient(160deg,#16653F,#0A3022)!important}}
@@ -250,8 +265,13 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:radial
 <div id="days">20 days into 2027</div>
 {heads_html}
 <div id="gift"><div id="rays"></div>{spark_html}<div id="box"></div><div id="lid"><div id="bow"><i></i><i></i></div></div><div id="gtag">To: JEE 2027</div></div>
-<div id="phone"><div id="scr"><img class="ly" data-b="0" src="{shot('shot02.png')}"><img class="ly" data-b="1" src="{shot('shot01.png')}"><img class="ly" data-b="2" src="{shot('shot03.png')}"><img class="ly" data-b="3" src="{shot('shot05.png')}"><div class="isl"></div></div></div>
+<div id="phone"><div id="scr">{"".join(f'<img class="ly" data-b="{b}" src="{shot(n)}">' for b, n in enumerate(["shot02.png", "shot09.png", "shot02.png", "shot01.png", "shot03.png", "shot05.png", "shot02.png", "shot11.png", "shot11.png"]))}<div class="isl"></div></div></div>
 {tiles_html}
+<div id="score"><span class="hl">{holly(120, 20)}</span><div class="hdr">JEE MAIN COURSE<b>Your scorecard</b></div>
+ <div class="rw" data-r="0"><div class="k">MARKS</div><div class="bar"><i></i></div></div>
+ <div class="rw" data-r="1"><div class="k">LAGGING IN</div><span class="chip" style="background:#FDE2E4;color:#B91C3C">Integration</span></div>
+ <div class="rw" data-r="2"><div class="k">FIX NEXT</div><span class="chip" style="background:#DDF3E4;color:#15603A">10 PYQs a day</span></div>
+ <div class="ft">Sample &middot; after every mock test</div></div>
 <div class="fr2" id="fr1" style="top:680px"><div class="gi" style="background:linear-gradient(145deg,#2DD4BF,#0D9488)"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg></div><div class="gt"><b>Every lesson</b><p>in every course</p></div><div class="pill">FREE</div></div>
 <div class="fr2" id="fr2" style="top:880px"><div class="gi" style="background:linear-gradient(145deg,#E5484D,#B91C3C)"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"/></svg></div><div class="gt"><b>First week</b><p>of the subscription</p></div><div class="pill">FREE</div></div>
 <div id="lcrop">{crop('shot02.png', 40, 799, 1000, 475, 740)}</div>
@@ -282,7 +302,7 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:radial
 <div id="snow">{snow_html}{crys_html}</div>
 <div id="sub"></div>
 <script>
-const PH_={PH}, SUBS={json.dumps(SUBS)}, S_TL={S_TL}, S_GIFT={S_GIFT}, S_FEAT={S_FEAT}, S_OFF={S_OFF}, QR_T={QR_T}, FOL_T={FOL_T}, FBT={FBT}, STRIKE_T={STRIKE_T}, LATE_T={LATE_T}, FLIP0={FLIP0}, FLIP1={FLIP1}, ALL_T={ALL_T}, SHAKE_T={SHAKE_T},
+const PH_={PH}, SUBS={json.dumps(SUBS)}, S_TL={S_TL}, S_GIFT={S_GIFT}, S_FEAT={S_FEAT}, S_FEAT2={S_FEAT2}, S_OFF={S_OFF}, SC_ROWS={json.dumps(SC_ROWS)}, QR_T={QR_T}, FOL_T={FOL_T}, FBT={FBT}, STRIKE_T={STRIKE_T}, LATE_T={LATE_T}, FLIP0={FLIP0}, FLIP1={FLIP1}, ALL_T={ALL_T}, SHAKE_T={SHAKE_T},
   DAYS_T={DAYS_T}, OPEN_T={OPEN_T}, FEAT_T={json.dumps(FEAT_T)}, FREE1={FREE1}, FREE2={FREE2}, WEEK_T={WEEK_T}, CMT_T={CMT_T};
 const cl=x=>Math.max(0,Math.min(1,x)), ease=p=>1-Math.pow(1-p,3), io=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
 function backo(p){{const c1=1.6,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2);}}
@@ -291,7 +311,7 @@ const LC=['#FFD27A','#FF5A5F','#FFF3D1','#FFB13D'];
 function render(t){{
   $('sp1').style.transform=`translate(${{40+60*Math.sin(t*0.5)}}px,${{460+40*Math.cos(t*0.4)}}px)`;
   $('sp2').style.transform=`translate(${{380+50*Math.cos(t*0.6)}}px,${{960+30*Math.sin(t*0.5)}}px)`;
-  let fl=0; for(const k of [LATE_T, FLIP1, OPEN_T, S_FEAT, S_OFF]) if(t>=k) fl=Math.max(fl,(k===OPEN_T?0.75:0.3)*(1-cl((t-k)/0.22)));
+  let fl=0; for(const k of [LATE_T, FLIP1, OPEN_T, S_FEAT, S_FEAT2, S_OFF]) if(t>=k) fl=Math.max(fl,(k===OPEN_T?0.75:0.3)*(1-cl((t-k)/0.22)));
   $('flash').style.opacity=fl;
   // snow + string lights
   document.querySelectorAll('.fl').forEach(e=>{{ const x=+e.dataset.x, y=+e.dataset.y, v=+e.dataset.v, p=+e.dataset.p;
@@ -340,16 +360,20 @@ function render(t){{
   // phone: rises out of the box, then slides left for the features
   const ph=$('phone'), rise=io(cl((t-OPEN_T-0.15)/0.7)), mv=io(cl((t-S_FEAT)/0.5));
   ph.style.opacity = (t>=OPEN_T+0.1 && t<S_OFF+0.3) ? 1-cl((t-S_OFF)/0.25) : 0;
-  const py = 1300 - 700*rise, px = 340 - 230*mv, pyy = py + (580-600)*mv;
+  const jo = t>=FEAT_T[7] ? io(cl((t-FEAT_T[7])/0.45)) : 0; const py = 1300 - 700*rise, px = 340 - 230*mv - 760*jo, pyy = py + (580-600)*mv;
   ph.style.transform=`translate(${{px-340}}px,${{pyy-1300}}px) rotate(${{(1-rise)*-6 + mv*-3 + 1.5*Math.sin(t*0.8)*mv}}deg)`;
   ph.style.zIndex = rise<0.9 ? 13 : 16;
   const clipB = (t<S_FEAT) ? Math.max(0, pyy + PH_ - 1078) : 0; ph.style.clipPath = clipB>0 ? `inset(0 0 ${{clipB}}px 0 round 60px)` : 'none';
-  let sb=0; for(let k=0;k<3;k++) if(t>=FEAT_T[k]) sb=k+1;
+  let sb=0; for(let k=0;k<8;k++) if(t>=FEAT_T[k]) sb=k+1;
   document.querySelectorAll('.ly').forEach(e=>{{ e.style.opacity = (+e.dataset.b===sb)?1:0; }});
   // feature tiles
-  document.querySelectorAll('.tile').forEach(e=>{{ const k=+e.dataset.k, p=cl((t-FEAT_T[k])/0.45), on=t>=S_FEAT&&t<S_OFF;
-    e.style.opacity = on ? cl(p*3)*(1-cl((t-S_OFF+0.15)/0.15)) : 0; e.style.transform=`translateX(${{(1-backo(p))*160}}px)`;
+  document.querySelectorAll('.tile').forEach(e=>{{ const k=+e.dataset.k, p=cl((t-FEAT_T[k])/0.45), t0=k<4?S_FEAT:S_FEAT2, t1=k<4?S_FEAT2:S_OFF, on=t>=t0&&t<t1;
+    e.style.opacity = on ? cl(p*3)*(1-cl((t-t1+0.15)/0.15)) : 0; e.style.transform=`translateX(${{(1-backo(p))*160}}px)`;
     e.style.borderColor = (sb===k+1) ? '#FFC83D' : 'rgba(255,200,61,.35)'; e.style.boxShadow = (sb===k+1) ? '0 30px 60px rgba(0,0,0,.55),0 0 40px rgba(255,200,61,.35)' : '0 30px 60px rgba(0,0,0,.55)'; }});
+  const sc=$('score'), sp=cl((t-FEAT_T[7]-0.1)/0.5); sc.style.opacity = (t>=FEAT_T[7] && t<S_OFF+0.1) ? cl(sp*3)*(1-cl((t-S_OFF+0.1)/0.2)) : 0;
+  sc.style.transform=`translateY(${{(1-backo(sp))*300}}px) rotate(${{-2+2*ease(sp)}}deg)`;
+  sc.querySelectorAll('.rw').forEach(r=>{{ const q=cl((t-SC_ROWS[+r.dataset.r])/0.35); r.style.opacity=q; r.style.transform=`translateX(${{(1-ease(q))*-40}}px)`; }});
+  sc.querySelector('.bar i').style.width = (72*ease(cl((t-SC_ROWS[0]-0.1)/0.8)))+'%';
   // ---- offer ----
   [['fr1',S_OFF+0.1,FREE1],['fr2',WEEK_T,FREE2]].forEach(([id,tin,tst])=>{{ const el=$(id), p=cl((t-tin)/0.45), on=t>=S_OFF&&t<QR_T;
     el.style.opacity = on ? cl(p*3) : 0; el.style.transform=`translateX(${{(1-backo(p))*-200}}px)`;
@@ -402,7 +426,7 @@ def main():
     out = os.path.join(KIT, "out", "xmas"); fr = os.path.join(out, "frames"); os.makedirs(fr, exist_ok=True)
     for f in os.listdir(fr): os.remove(os.path.join(fr, f))
     ev = ([["wipe", STRIKE_T], ["stamp", LATE_T], ["wipe", S_TL]] + [["tick", FLIP0 + k * (FLIP1 - FLIP0) / 19] for k in range(0, 19, 2)] + [["hit", FLIP1], ["stamp", ALL_T]]
-          + [["wipe", S_GIFT], ["tick", SHAKE_T], ["tick", SHAKE_T + 0.3], ["hit", OPEN_T], ["chime", OPEN_T + 0.25], ["wipe", S_FEAT]] + [["stamp", f] for f in FEAT_T]
+          + [["wipe", S_GIFT], ["tick", SHAKE_T], ["tick", SHAKE_T + 0.3], ["hit", OPEN_T], ["chime", OPEN_T + 0.25], ["wipe", S_FEAT], ["wipe", S_FEAT2]] + [["stamp", f] for f in FEAT_T] + [["tick", f] for f in SC_ROWS]
           + [["wipe", S_OFF], ["stamp", FREE1], ["wipe", WEEK_T], ["stamp", FREE2], ["wipe", QR_T], ["stamp", CMT_T], ["wordmark", FOL_T], ["chime", FBT + 0.75]])
     json.dump(ev, open(os.path.join(KIT, "out", "xmas_events.json"), "w"))
     n = int(DUR * FPS)
