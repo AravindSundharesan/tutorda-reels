@@ -129,26 +129,45 @@ HOL = holly(40)
 heads_html = "".join(
     f'<div class="hd" data-s="{a0}" data-e="{e0}"><div class="kick{' ks' if kk.startswith('This') else ''}">{('<span class="scr">' + kk + '</span>') if kk.startswith('This') else ('<span>' + HOL + kk + '</span>')}</div><div class="l"><span>{a}</span></div><div class="l y"><span>{b}</span></div></div>'
     for (a0, e0, kk, a, b) in HD)
-ICO = {"ai": '<path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/><path d="M20.2 18.2 22 20"/>',
-       "dz": '<path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/>'}
-DOORS = [("AI Solver", "every doubt", f'<img src="{shot("shot01.png")}" style="object-position:50% 22%">', "g"),
-         ("Quick Quiz", "for your breaks", f'<img src="{shot("shot03.png")}" style="object-position:50% 26%">', "r"),
-         ("Games", "Prime Pop &amp; more", f'<img src="{shot("shot05.png")}" style="object-position:50% 24%">', "g"),
-         ("Dayzi", "your AI mentor", f'<div class="art"><svg viewBox="0 0 24 24">{ICO["dz"]}</svg><em>Dayzi</em></div>', "r"),
-         ("Languages", "Tamil, Hindi &amp; more", f'<img src="{shot("shot11.png")}" style="object-position:50% 30%">', "g"),
-         ("Scorecard", "every JEE mock", '<div class="msc"><div class="k">MARKS</div><div class="bar"><i></i></div><div class="k">LAGGING IN</div><span class="chip">Integration</span><div class="sm">Sample</div></div>', "y")]
+DZ = '<path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/>'
 CW, CH, GX, GY = 222, 333, 18, 18
-def burst(k):
-    return "".join(f'<u class="bz" style="--a:{a:.0f}deg;--d:{d:.0f}px;background:{c}"></u>' for a, d, c in
-                   [(j * 30 + random.uniform(-8, 8), random.uniform(120, 200), random.choice(["#FFC83D", "#FFE08A", "#fff", "#E5484D"])) for j in range(12)])
+DOOR_CLS = ["g", "r", "g", "r", "g", "y"]
 doors_html = "".join(
     f'<div class="cell" data-k="{k}" style="left:{24 + (k % 3) * (CW + GX)}px;top:{100 + (k // 3) * (CH + GY)}px">'
-    f'<div class="in"><div class="pic">{pic}</div><div class="lab"><b>{t_}</b><span>{s_}</span></div></div>{burst(k)}'
-    f'<div class="dr {cls}"><span class="dn">{k + 1}</span>{holly(54, -15) if k % 2 == 0 else ""}<i class="rb"></i></div></div>'
-    for k, (t_, s_, pic, cls) in enumerate(DOORS))
+    f'<div class="in"></div><div class="dr {c}"><span class="dn">{k + 1}</span><i class="rb"></i></div></div>' for k, c in enumerate(DOOR_CLS))
+CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+def rows(items):
+    return "".join(f'<div class="r2" data-j="{j}"><i>{CHECK}</i><span>{x}</span></div>' for j, x in enumerate(items))
+SCORE_SCR = ('<div class="bsc"><div class="hdr">JEE MAIN COURSE<b>Your scorecard</b></div>'
+             '<div class="k">MARKS</div><div class="bar"><i></i></div><div class="k">LAGGING IN</div><span class="chip" style="background:#FDE2E4;color:#B91C3C">Integration</span>'
+             '<div class="k">FIX NEXT</div><span class="chip" style="background:#DDF3E4;color:#15603A">10 PYQs a day</span><div class="sm">Sample &middot; after every mock test</div></div>')
+DAYZI_SCR = f'<div class="dzs"><svg viewBox="0 0 24 24">{DZ}</svg><em>Dayzi</em><small>YOUR AI MENTOR</small></div>'
+BUB = "".join(f'<i class="bub" data-n="{n}" data-x="{x}" data-p="{p_}">{n}</i>' for n, x, p_ in [(2, 30, 0.0), (7, 150, 0.35), (3, 250, 0.7), (11, 80, 1.05), (5, 200, 1.4), (13, 120, 1.75)])
+LANGS = [("Learn", "ENGLISH", "P"), ("கற்போம்", "TAMIL", "NTA"), ("सीखें", "HINDI", "NDE"), ("నేర్చుకోండి", "TELUGU", "NTE")]
+LANG_W = "".join(f'<div class="lw" data-j="{j}"><b style="font-family:{f}">{w}</b><small>{n}</small></div>' for j, (w, n, f) in enumerate(LANGS))
+REV = [  # door word, title, sub, screen html, widget html
+    ("ONE", "AI Solver", "Every step,<br>any doubt.", f'<img class="pan" src="{shot("shot01.png")}">', f'<div class="wg w-rows">{rows(["Ask any doubt", "See every step", "Learn the method"])}</div>'),
+    ("TWO", "Quick Quiz", "For your<br>study breaks.", f'<img class="pan" src="{shot("shot07.png")}">',
+     '<div class="wg w-ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="84" class="trk"/><circle cx="100" cy="100" r="84" class="prg" pathLength="100"/></svg><b class="cnt">10</b><small>SECONDS A QUESTION</small></div>'),
+    ("THREE", "Games", "Daily Challenge<br>&amp; Prime Pop.", f'<img class="pan" src="{shot("shot08.png")}">', f'<div class="wg w-bub">{BUB}<small>TAP THE PRIMES</small></div>'),
+    ("FOUR", "Dayzi", "Your AI mentor<br>picks what&rsquo;s next.", DAYZI_SCR,
+     '<div class="wg w-path"><svg viewBox="0 0 340 360" class="pl"><path d="M60 60 C 60 140, 60 140, 60 180 S 60 260, 60 300" pathLength="100"/></svg>'
+     '<div class="nd" data-j="0" style="top:42px"><i></i><span>Today&rsquo;s lesson</span></div><div class="nd" data-j="1" style="top:162px"><i></i><span>Quick revision</span></div><div class="nd" data-j="2" style="top:282px"><i></i><span>Next up</span></div></div>'),
+    ("FIVE", "Languages", "Tamil, Hindi<br>&amp; more.", f'<img class="pan" src="{shot("shot11.png")}">', f'<div class="wg w-lang">{LANG_W}</div>'),
+    ("SIX", "Scorecard", "After every<br>JEE mock test.", SCORE_SCR, f'<div class="wg w-rows">{rows(["Your marks", "Where you&rsquo;re lagging", "What to fix next"])}</div>'),
+]
+rev_html = "".join(
+    f'<div class="rv" data-k="{k}"><div class="spl"></div><div class="ph"><div class="scr">{scr}<div class="isl"></div><div class="sheen"></div></div></div>'
+    f'<div class="col"><div class="ci dl">DOOR {dw}</div><div class="ci tt">{tt}</div><div class="ci hr"></div><div class="ci sb">{sb}</div></div>{wg}</div>'
+    for k, (dw, tt, sb, scr, wg) in enumerate(REV))
+prog_html = '<div id="prog">' + "".join(f'<i data-k="{k}">{k + 1}</i>' for k in range(6)) + '</div>'
 
 HTML = f"""<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:CV;src:url(file://{HERE}/fonts/Caveat.woff2);font-weight:700}}
+@font-face{{font-family:IS;src:url(file://{HERE}/fonts/InstrumentSerif-Italic.ttf)}}
+@font-face{{font-family:NTA;src:url(file://{HERE}/fonts/Noto-tamil.woff2)}}
+@font-face{{font-family:NDE;src:url(file://{HERE}/fonts/Noto-devanagari.woff2)}}
+@font-face{{font-family:NTE;src:url(file://{HERE}/fonts/Noto-telugu.woff2)}}
 @font-face{{font-family:GV;src:url(file://{HERE}/fonts/GreatVibes.woff2)}}
 @font-face{{font-family:P;src:url({font('Poppins-SemiBold.ttf')});font-weight:600}}
 @font-face{{font-family:P;src:url({font('Poppins-Bold.ttf')});font-weight:700}}
@@ -183,27 +202,61 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:radial
 #t300{{position:relative;display:inline-block;color:#B91C3C}} #t300 svg{{position:absolute;left:-26px;top:-12px;width:calc(100% + 52px);height:calc(100% + 24px);overflow:visible}}
 .stp{{position:absolute;z-index:19;font-weight:800;font-size:52px;letter-spacing:3px;border:8px solid;border-radius:18px;padding:2px 22px;opacity:0;white-space:nowrap;background:rgba(255,253,244,.8)}}
 #rts{{left:330px;top:1080px;color:#D7263D;border-color:#D7263D}} #acc{{left:420px;top:1080px;color:#15803D;border-color:#15803D}}
-/* advent board */
-#board{{position:absolute;left:80px;top:620px;width:762px;height:820px;z-index:15;border-radius:30px;border:6px solid #E0B44A;background:linear-gradient(160deg,#8E1428,#4A0814);box-shadow:0 50px 100px rgba(0,0,0,.65),inset 0 0 60px rgba(0,0,0,.35);opacity:0}}
-#board .ttl{{position:absolute;left:0;right:0;top:24px;text-align:center;font-weight:800;font-size:26px;letter-spacing:5px;color:#FFD56B}}
-#board .ttl .holly{{margin:0 10px}}
+/* advent board (premium) */
+.gold{{background:linear-gradient(180deg,#FFF3C8 0%,#F1CE6E 42%,#B8862B 78%,#E9C46A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}}
+#board{{position:absolute;left:80px;top:620px;width:762px;height:820px;z-index:15;border-radius:28px;background:radial-gradient(ellipse 90% 60% at 50% 0%,#5E0E1F,#2A050D 75%);
+  box-shadow:0 0 0 2px #C9A24A,0 0 0 9px #1C0308,0 0 0 11px #E9C46A,0 60px 120px rgba(0,0,0,.75);opacity:0;transform-origin:135px 266px}}
+#board .ttl{{position:absolute;left:0;right:0;top:20px;text-align:center}}
+#board .ttl em{{font-family:IS;font-style:italic;font-size:50px;line-height:1}} #board .ttl small{{display:block;font-weight:800;font-size:15px;letter-spacing:7px;color:#C9A24A;margin-top:2px}}
 .cell{{position:absolute;width:{CW}px;height:{CH}px;perspective:1100px}}
-.cell .in{{position:absolute;inset:0;border-radius:18px;overflow:hidden;background:#0B1C14;box-shadow:inset 0 0 0 3px rgba(224,180,74,.6)}}
-.cell .pic{{position:absolute;left:0;top:0;width:100%;height:228px;overflow:hidden;background:#000}} .cell .pic img{{width:100%;height:100%;object-fit:cover;display:block}}
-.cell .lab{{position:absolute;left:0;right:0;top:228px;bottom:0;padding:12px 14px 0;background:linear-gradient(180deg,#145A3B,#0A2C1E)}}
-.cell .lab b{{display:block;font-weight:800;font-size:30px;line-height:1.15;white-space:nowrap}} .cell .lab span{{display:block;font-weight:600;font-size:18px;color:#D3E8DA;white-space:nowrap;margin-top:4px}}
-.art{{width:100%;height:100%;background:radial-gradient(circle at 50% 40%,#34D399,#0D9488 70%);display:flex;flex-direction:column;align-items:center;justify-content:center}}
-.art svg{{width:110px;height:110px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round}} .art em{{font-family:GV;font-style:normal;font-size:56px;color:#fff;margin-top:-6px}}
-.msc{{width:100%;height:100%;background:#FFFDF5;padding:24px 18px;color:#121326}} .msc .k{{font-weight:800;font-size:15px;letter-spacing:2px;color:#6B6F8E;margin-top:6px}}
-.msc .bar{{height:16px;border-radius:8px;background:#ECE6D6;margin:8px 0 14px;overflow:hidden}} .msc .bar i{{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#FFC83D,#E8A400)}}
-.msc .chip{{display:inline-block;margin-top:6px;font-weight:800;font-size:22px;padding:3px 12px;border-radius:10px;background:#FDE2E4;color:#B91C3C}} .msc .sm{{font-weight:600;font-size:14px;color:#8A8FB0;margin-top:22px}}
-.dr{{position:absolute;inset:0;border-radius:18px;transform-origin:0 50%;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 0 0 3px rgba(255,213,107,.7)}}
-.dr.g{{background:linear-gradient(160deg,#1A7347,#0B3A25)}} .dr.r{{background:linear-gradient(160deg,#C2213D,#7A0F22)}} .dr.y{{background:linear-gradient(160deg,#FFD966,#E0A100)}}
-.dr .dn{{font-weight:800;font-size:150px;letter-spacing:-6px;color:#FFD56B;text-shadow:0 6px 18px rgba(0,0,0,.45)}} .dr.y .dn{{color:#7A0F22;text-shadow:none}}
-.dr .holly{{position:absolute;left:10px;top:10px}}
-.dr .rb{{position:absolute;right:16px;top:50%;width:14px;height:44px;margin-top:-22px;border-radius:7px;background:linear-gradient(90deg,#9C7A1E,#FFE08A,#9C7A1E)}}
-.bz{{position:absolute;left:50%;top:40%;width:14px;height:14px;margin:-7px;border-radius:50%;opacity:0;z-index:4}}
-.sk{{position:absolute;left:540px;top:1060px;width:16px;height:16px;margin:-8px;border-radius:50%;z-index:17;opacity:0}}
+.cell .in{{position:absolute;inset:0;border-radius:16px;background:radial-gradient(circle at 50% 50%,#FFF1C1 0%,#F1B94A 30%,#7A3A08 75%,#2A1203 100%);box-shadow:inset 0 0 30px rgba(0,0,0,.6)}}
+.dr{{position:absolute;inset:0;border-radius:16px;transform-origin:0 50%;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12)}}
+.dr:before{{content:"";position:absolute;inset:12px;border-radius:10px;border:1.5px solid rgba(233,196,106,.65)}}
+.dr.g{{background:radial-gradient(ellipse at 30% 20%,#1E6B47,#0A2E1E 70%)}} .dr.r{{background:radial-gradient(ellipse at 30% 20%,#8E1A2E,#3E0710 70%)}}
+.dr.y{{background:linear-gradient(135deg,#A87B22 0%,#F5D77A 28%,#C99A35 50%,#F9E7A6 72%,#A87B22 100%)}} .dr.y:before{{border-color:rgba(74,8,20,.45)}}
+.dr .dn{{font-family:IS;font-style:italic;font-size:190px;line-height:1;padding-right:12px;background:linear-gradient(180deg,#FFF3C8 0%,#F1CE6E 42%,#B8862B 80%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}}
+.dr.y .dn{{background:linear-gradient(180deg,#6E0C1E,#3E0710);-webkit-background-clip:text;background-clip:text;filter:none}}
+.dr .rb{{position:absolute;right:22px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFF3C8,#B8862B);box-shadow:0 2px 4px rgba(0,0,0,.5)}}
+/* product reveals */
+.rv{{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:16;opacity:0;perspective:1500px;display:none}}
+.rv .spl{{position:absolute;left:-160px;top:420px;width:900px;height:1250px;background:radial-gradient(ellipse at 50% 50%,rgba(255,214,140,.30),rgba(255,214,140,0) 62%)}}
+.rv .ph{{position:absolute;left:96px;top:640px;width:380px;height:822px;border-radius:60px;padding:9px;background:linear-gradient(145deg,#8A8D95 0%,#2A2C32 22%,#0D0E12 55%,#5A5D66 100%);
+  box-shadow:0 70px 140px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.18),0 0 160px rgba(233,196,106,.20)}}
+.rv .scr{{position:relative;width:100%;height:100%;border-radius:51px;overflow:hidden;background:#000}}
+.rv .scr .pan{{position:absolute;left:0;top:0;width:100%;height:auto}}
+.rv .isl{{position:absolute;left:50%;top:13px;width:100px;height:30px;margin-left:-50px;border-radius:16px;background:#000;z-index:3}}
+.rv .sheen{{position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.20) 50%,transparent 60%);z-index:4}}
+.rv .col{{position:absolute;left:516px;top:668px;width:340px}}
+.rv .dl{{font-weight:800;font-size:19px;letter-spacing:7px;color:#E9C46A}}
+.rv .tt{{font-weight:800;font-size:54px;letter-spacing:-2px;line-height:1.08;margin-top:14px;white-space:nowrap}}
+.rv .hr{{width:64px;height:2px;margin:24px 0 22px;background:linear-gradient(90deg,#E9C46A,rgba(233,196,106,0))}}
+.rv .sb{{font-weight:600;font-size:29px;line-height:1.32;color:#EADFC4}}
+.wg{{position:absolute;left:516px;top:940px;width:336px;height:390px;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px rgba(233,196,106,.45),0 30px 60px rgba(0,0,0,.35);overflow:hidden}}
+.w-rows{{padding:34px 26px}} .r2{{display:flex;align-items:center;gap:16px;height:106px;opacity:0}}
+.r2 i{{width:52px;height:52px;flex:none;border-radius:50%;background:linear-gradient(145deg,#F5D77A,#B8862B);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.35)}}
+.r2 i svg{{width:30px;height:30px;fill:none;stroke:#3E0710;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}} .r2 span{{font-weight:700;font-size:25px;line-height:1.2;white-space:normal}}
+.w-ring svg{{position:absolute;left:58px;top:36px;width:220px;height:220px;transform:rotate(-90deg)}} .w-ring circle{{fill:none;stroke-width:9}} .w-ring .trk{{stroke:rgba(255,255,255,.10)}}
+.w-ring .prg{{stroke:#E9C46A;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0}}
+.w-ring .cnt{{position:absolute;left:0;right:0;top:78px;text-align:center;font-family:IS;font-style:italic;font-weight:400;font-size:120px;line-height:1;color:#F5D77A}}
+.wg small{{position:absolute;left:0;right:0;bottom:34px;text-align:center;font-weight:800;font-size:17px;letter-spacing:5px;color:#C9A24A}}
+.bub{{position:absolute;left:0;top:0;width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:IS;font-style:italic;font-size:44px;color:#FFF3C8;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.45),rgba(233,196,106,.18) 40%,rgba(233,196,106,.06) 70%);box-shadow:inset 0 0 0 1.5px rgba(233,196,106,.7),0 10px 24px rgba(0,0,0,.3)}}
+.w-path .pl{{position:absolute;left:0;top:0;width:340px;height:360px}} .w-path .pl path{{fill:none;stroke:#E9C46A;stroke-width:3;stroke-dasharray:100;stroke-dashoffset:100}}
+.nd{{position:absolute;left:38px;display:flex;align-items:center;gap:20px;opacity:0}} .nd i{{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFF3C8,#C99A35);box-shadow:0 0 0 6px rgba(233,196,106,.18),0 0 26px rgba(233,196,106,.5)}}
+.nd span{{font-weight:700;font-size:28px;white-space:nowrap}}
+.lw{{position:absolute;left:0;right:0;top:96px;text-align:center;opacity:0}} .lw b{{display:block;font-weight:700;font-size:70px;line-height:1.3;color:#F5D77A;white-space:nowrap}} .lw small{{position:static;display:block;margin-top:18px}}
+.w-lang:after{{content:"";position:absolute;left:40px;right:40px;bottom:96px;height:1px;background:linear-gradient(90deg,rgba(233,196,106,0),rgba(233,196,106,.6),rgba(233,196,106,0))}}
+.dzs{{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,#17785A,#06261B 72%);display:flex;flex-direction:column;align-items:center;justify-content:center}}
+.dzs svg{{width:170px;height:170px;fill:none;stroke:#F1CE6E;stroke-width:1.2;stroke-linejoin:round;filter:drop-shadow(0 0 22px rgba(241,206,110,.6))}}
+.dzs em{{font-family:GV;font-style:normal;font-size:118px;line-height:1.1;color:#F5D77A}} .dzs small{{font-weight:800;font-size:17px;letter-spacing:6px;color:#CDE8DC}}
+.bsc{{position:absolute;inset:0;background:#FFFDF5;color:#121326;padding:0 0 0;font-family:P}}
+.bsc .hdr{{position:relative;background:#15603A;color:#fff;padding:70px 28px 22px;font-weight:800;font-size:20px;letter-spacing:4px}} .bsc .hdr b{{display:block;font-size:44px;letter-spacing:-1px;margin-top:4px}}
+.bsc .hdr:after{{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:repeating-linear-gradient(-45deg,#fff 0 10px,#D7263D 10px 20px)}}
+.bsc .k{{font-weight:800;font-size:19px;letter-spacing:3px;color:#6B6F8E;margin:38px 28px 0}} .bsc .bar{{height:22px;border-radius:11px;background:#ECE6D6;margin:12px 28px 0;overflow:hidden}}
+.bsc .bar i{{display:block;height:100%;width:0;border-radius:11px;background:linear-gradient(90deg,#FFC83D,#E8A400)}} .bsc .chip{{display:inline-block;margin:12px 28px 0;font-weight:800;font-size:32px;padding:6px 18px;border-radius:14px}}
+.bsc .sm{{position:absolute;left:28px;bottom:40px;font-weight:600;font-size:18px;color:#8A8FB0}}
+#prog{{position:absolute;left:516px;top:1376px;width:336px;display:flex;justify-content:space-between;z-index:17;opacity:0}}
+#prog i{{width:46px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:IS;font-style:italic;font-size:36px;color:rgba(233,196,106,.7);box-shadow:inset 0 0 0 1.5px rgba(233,196,106,.45)}}
 /* headings for later scenes */
 .hd{{position:absolute;left:70px;top:296px;width:800px;z-index:20}}
 .hd .kick{{overflow:hidden;height:64px}} .hd .kick.ks{{height:84px;margin-top:-2px}}
@@ -246,7 +299,9 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:radial
 <div class="stp" id="rts">RETURN TO SENDER</div>
 <div class="stp" id="acc">ACCEPTED &#10003;</div>
 {heads_html}
-<div id="board"><div class="ttl">{holly(40)}TUTORDA ADVENT &middot; JEE 2027{holly(40)}</div>{doors_html}</div>
+<div id="board"><div class="ttl"><em class="gold">The JEE Advent</em><small>TUTORDA &middot; 2027</small></div>{doors_html}</div>
+{rev_html}
+{prog_html}
 <div class="fr2" id="fr1" style="top:680px"><div class="gi" style="background:linear-gradient(145deg,#2DD4BF,#0D9488)"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg></div><div class="gt"><b>Every lesson</b><p>in every course</p></div><div class="pill">FREE</div></div>
 <div class="fr2" id="fr2" style="top:880px"><div class="gi" style="background:linear-gradient(145deg,#E5484D,#B91C3C)"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"/></svg></div><div class="gt"><b>First week</b><p>of the subscription</p></div><div class="pill">FREE</div></div>
 <div id="lcrop">{crop('shot02.png', 40, 799, 1000, 475, 740)}</div>
@@ -307,19 +362,43 @@ function render(t){{
   $('tda').style.clipPath=`inset(0 ${{100-100*ease(cl((t-TDA_T-0.1)/0.45))}}% 0 0)`;
   const rp=cl((t-CANT_T)/0.28), rs=$('rts'); rs.style.opacity = t<S_ADV ? cl(rp*3)*(1-cl((t-TDA_T)/0.2)) : 0; rs.style.transform=`rotate(-13deg) scale(${{2.3-1.3*ease(rp)}})`;
   const ap=cl((t-CAN_T)/0.28), ac=$('acc'); ac.style.opacity = t<S_ADV+0.3 ? cl(ap*3)*(1-cl((t-S_ADV)/0.2)) : 0; ac.style.transform=`rotate(-9deg) scale(${{2.3-1.3*ease(ap)}})`;
-  // ---- advent board ----
-  const bd=$('board'), bp=cl((t-S_ADV-0.1)/0.6); bd.style.opacity = (t>=S_ADV && t<S_OFF+0.3) ? cl(bp*4)*(1-cl((t-S_OFF)/0.25)) : 0;
-  bd.style.transform=`translateY(${{(1-backo(bp))*-1100 + (t>=S_OFF ? 300*io(cl((t-S_OFF)/0.3)) : 0)}}px)`;
+  // ---- advent board: doors rattle, door 1 opens, camera dives in ----
+  const D0=DOOR_T[0], bd=$('board'), bp=cl((t-S_ADV-0.1)/0.6), dive=io(cl((t-D0-0.12)/0.5));
+  bd.style.display = t<D0+0.7 ? 'block' : 'none';
+  bd.style.opacity = (t>=S_ADV) ? cl(bp*4)*(1-dive) : 0;
+  bd.style.transform=`translateY(${{(1-backo(bp))*-1100}}px) scale(${{1+1.9*dive}})`;
+  document.querySelectorAll('.cell').forEach(c=>{{ const k=+c.dataset.k, dr=c.querySelector('.dr');
+    const wave = (t>D0-1.3 && t<D0) ? 3.2*Math.sin((t-(D0-1.3)-k*0.09)*38)*Math.max(0,Math.sin(Math.PI*cl((t-(D0-1.3)-k*0.09)/0.45))) : 0;
+    const op = k===0 ? cl((t-D0)/0.45) : 0;
+    dr.style.transform=`rotate(${{wave}}deg) rotateY(${{-112*io(op)}}deg)`; dr.style.filter=`brightness(${{1-0.5*op}})`; }});
+  // ---- product reveals: one premium card per door ----
   let act=-1; DOOR_T.forEach((d,k)=>{{ if(t>=d) act=k; }});
-  document.querySelectorAll('.cell').forEach(c=>{{ const k=+c.dataset.k, d=DOOR_T[k], op=cl((t-d)/0.55);
-    const knock = (t>=d-0.25 && t<d) ? 4*Math.sin((t-d)*70) : 0;
-    const dr=c.querySelector('.dr'); dr.style.transform=`translateX(${{knock}}px) rotateY(${{-108*io(op)}}deg)`; dr.style.filter=`brightness(${{1-0.45*op}})`; dr.style.opacity = 1-cl((op-0.45)/0.55);
-    const on = k===act && t<S_OFF; c.style.zIndex = on ? 5 : 1;
-    c.style.transform=`scale(${{on ? 1+0.16*ease(cl((t-d-0.25)/0.4)) : 1}})`;
-    c.querySelector('.in').style.boxShadow = on ? 'inset 0 0 0 4px #FFC83D, 0 0 50px rgba(255,200,61,.55)' : 'inset 0 0 0 3px rgba(224,180,74,.6)';
-    c.querySelectorAll('.bz').forEach(e=>{{ const a=parseFloat(e.style.getPropertyValue('--a'))*Math.PI/180, dd=parseFloat(e.style.getPropertyValue('--d')), q=cl((t-d-0.15)/0.7);
-      e.style.opacity = (t>=d+0.15 && q<1) ? 1-q*q : 0; e.style.transform=`translate(${{Math.cos(a)*dd*ease(q)}}px,${{Math.sin(a)*dd*ease(q)+80*q*q}}px) scale(${{1-0.5*q}})`; }});
-    const bar=c.querySelector('.bar i'); if(bar) bar.style.width=(72*ease(cl((t-d-0.4)/0.8)))+'%'; }});
+  document.querySelectorAll('.rv').forEach(r=>{{ const k=+r.dataset.k, tin=DOOR_T[k]+(k===0?0.22:0), tout=k<5?DOOR_T[k+1]:S_OFF;
+    const vis = t>=tin && t<tout+0.5; r.style.display=vis?'block':'none'; if(!vis) return;
+    const pin=io(cl((t-tin)/0.55)), pout=io(cl((t-tout+0.02)/0.45)), k0=(k===0);
+    r.style.opacity = cl(pin*2)*(1-pout);
+    const ph=r.querySelector('.ph');
+    ph.style.transform = k0 ? `scale(${{0.55+0.45*pin}}) translateY(${{(1-pin)*120 - 0}}px) translateX(${{-pout*620}}px) rotateY(${{pout*26}}deg)`
+                            : `translateX(${{(1-pin)*560 - pout*620}}px) rotateY(${{(1-pin)*-30 + pout*26}}deg) scale(${{0.94+0.06*pin}})`;
+    r.querySelector('.spl').style.opacity = 0.6+0.4*Math.sin(t*1.4);
+    const pan=r.querySelector('.pan'); if(pan) pan.style.transform=`translateY(${{-Math.max(0,t-tin)*16}}px)`;
+    r.querySelector('.sheen').style.transform=`translateX(${{-120+240*ease(cl((t-tin-0.3)/0.8))}}%)`;
+    r.querySelectorAll('.ci').forEach((c,j)=>{{ const q=ease(cl((t-tin-0.15-j*0.07)/0.45)); c.style.opacity=q; c.style.transform=`translateY(${{(1-q)*36}}px)`; }});
+    const wg=r.querySelector('.wg'), wq=ease(cl((t-tin-0.35)/0.45)); wg.style.opacity=wq; wg.style.transform=`translateY(${{(1-wq)*50}}px)`;
+    r.querySelectorAll('.r2').forEach(e=>{{ const q=ease(cl((t-tin-0.5-(+e.dataset.j)*0.28)/0.35)); e.style.opacity=q; e.style.transform=`translateX(${{(1-q)*-30}}px)`; }});
+    const cnt=r.querySelector('.cnt'); if(cnt){{ const span=Math.max(0.8,tout-tin-0.7), f=cl((t-tin-0.4)/span); cnt.textContent=Math.max(0,10-Math.floor(f*10)); r.querySelector('.prg').style.strokeDashoffset=100*f; }}
+    r.querySelectorAll('.bub').forEach(e=>{{ const p=+e.dataset.p, x=+e.dataset.x, tt2=t-tin, y=300-((tt2*120+p*110)%330); const pop=((Math.floor((tt2*120+p*110)/330))%2===1) && (+e.dataset.n<12);
+      e.style.transform=`translate(${{x+14*Math.sin(t*2+p*3)}}px,${{y}}px) scale(${{0.9+0.1*Math.sin(t*3+p)}})`; e.style.opacity = Math.min(1, y/60, (330-y)/40); }});
+    const pl=r.querySelector('.pl path'); if(pl) pl.style.strokeDashoffset = 100-100*ease(cl((t-tin-0.5)/1.2));
+    r.querySelectorAll('.nd').forEach(e=>{{ const q=ease(cl((t-tin-0.5-(+e.dataset.j)*0.4)/0.35)); e.style.opacity=q; e.style.transform=`scale(${{0.8+0.2*backo(q)}})`; }});
+    const lws=r.querySelectorAll('.lw'); if(lws.length){{ const span=(tout-tin-0.5)/4; lws.forEach(e=>{{ const j=+e.dataset.j, a=tin+0.45+j*span, q=cl((t-a)/0.25), o=(j<3)?cl((t-a-span+0.1)/0.2):0; e.style.opacity=q*(1-o); e.style.transform=`translateY(${{(1-ease(q))*30 - o*30}}px)`; }}); }}
+    const bar=r.querySelector('.bsc .bar i'); if(bar) bar.style.width=(72*ease(cl((t-tin-0.5)/0.9)))+'%';
+  }});
+  const pg=$('prog'), pgv=t>=D0+0.3 && t<S_OFF+0.2; pg.style.opacity = pgv ? ease(cl((t-D0-0.3)/0.4))*(1-cl((t-S_OFF)/0.2)) : 0;
+  pg.querySelectorAll('i').forEach(e=>{{ const k=+e.dataset.k, done=t>=DOOR_T[k], cur=(k===act);
+    e.style.background = done ? 'linear-gradient(135deg,#A87B22,#F5D77A 45%,#C99A35)' : 'transparent'; e.style.color = done ? '#3E0710' : 'rgba(233,196,106,.7)';
+    e.style.boxShadow = cur ? '0 0 0 2px #FFF3C8,0 0 24px rgba(245,215,122,.7)' : (done ? 'none' : 'inset 0 0 0 1.5px rgba(233,196,106,.45)');
+    e.style.transform = `scale(${{cur ? 1+0.12*ease(cl((t-DOOR_T[k])/0.3)) : 1}})`; }});
   // ---- headings ----
   document.querySelectorAll('.hd').forEach(el=>{{ const s=+el.dataset.s, e=+el.dataset.e;
     const vis = t>=s-0.01 && t<e+0.3; el.style.display=vis?'block':'none'; if(!vis) return;
