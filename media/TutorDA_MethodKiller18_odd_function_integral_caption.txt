@@ -1,10 +1,10 @@
 Send this to the friend who would integrate x⁷ cos x by parts seven times.
 
-∫ from −1 to 1 of (x⁷ cos x + x³e^(x²) + 3x²) dx. The school way is integration by parts on x⁷ cos x, seven rounds, then a substitution and more parts for x³e^(x²).
+∫ from −1 to 1 of (x⁷ cos x + x³e^(x²) + 3x²) dx. The school way? Integration by parts on x⁷ cos x, seven rounds of it, then a substitution and more parts for x³e^(x²). We've all been there.
 
-The TutorDA way: look at the limits first. They're −1 to 1, symmetric. x⁷ cos x and x³e^(x²) are odd functions, f(−x) = −f(x), so the area on the left cancels the area on the right. Both integrals are 0. Only ∫ 3x² dx is left, which is [x³] from −1 to 1 = 1 − (−1) = 2.
+Here's the TutorDA way. Look at the limits first. They're −1 to 1, so they're symmetric. x⁷ cos x and x³e^(x²) are odd functions, f(−x) = −f(x), which means the area on the left cancels the area on the right. You get 0 for both. All that's left is ∫ 3x² dx, and that's [x³] from −1 to 1 = 1 − (−1) = 2.
 
-The rule: on limits −a to a, odd parts of definite integrals vanish. It only works when the limits are symmetric, so check that first.
+The rule: on limits −a to a, odd parts of definite integrals vanish. It won't work if the limits aren't symmetric, so check them before you start.
 
 Method Killer series, part 18, for JEE Main 2027.
 
