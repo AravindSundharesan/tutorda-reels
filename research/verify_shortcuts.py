@@ -354,3 +354,14 @@ _ok17 = [all(_var17(range(1, n + 1)) == _F17(n * n - 1, 12) for n in range(1, 60
          [n for n in range(1, 200) if _var17(range(1, n + 1)) == 2] == [5],
          [m for m in range(1, 200) if _var17([2 * k - 1 for k in range(1, m + 1)]) == 40] == [11]]
 print("MK17 checks:", "ALL OK" if all(_ok17) else _ok17, "| m + n =", 11 + 7, "| first comment m + n =", 5 + 11)
+
+# ---- MK18 (23 Dec 2026): odd functions vanish on symmetric limits.
+# ∫_{-1}^{1} (x^7 cos x + x^3 e^{x^2} + 3x^2) dx = 2; first comment ∫_{-2}^{2} (x|x| + x^2 + sin x) dx = 16/3.
+import sympy as _sp, mpmath as _mp
+_x = _sp.symbols('x')
+_odd = _x**7*_sp.cos(_x) + _x**3*_sp.exp(_x**2)
+_ok18 = [_sp.simplify(_odd.subs(_x, -_x) + _odd) == 0,
+         abs(_mp.quad(lambda t: t**7*_mp.cos(t) + t**3*_mp.exp(t**2) + 3*t**2, [-1, 1]) - 2) < 1e-12,
+         abs(_mp.quad(lambda t: t*abs(t) + t**2 + _mp.sin(t), [-2, 0, 2]) - _mp.mpf(16)/3) < 1e-12,
+         _sp.integrate(3*_x**2, (_x, -1, 1)) == 2]
+print("MK18 checks:", "ALL OK" if all(_ok18) else _ok18, "| answer 2 | first comment 16/3")

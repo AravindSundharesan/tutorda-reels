@@ -5393,3 +5393,95 @@ class MethodKiller17(ShortReel2):
         follow_card(self, P, FY, cx=486)
         self.until(K.DUR)
         json.dump(getattr(self, "_events", []), open(os.path.join(KIT, "out", f"{self.EVENTS}_events.json"), "w"))
+
+
+class MethodKiller18(ShortReel2):
+    """Method Killer #18 (23 Dec): odd functions vanish on symmetric limits.
+    ∫_{-1}^{1} (x^7 cos x + x^3 e^{x^2} + 3x^2) dx = ∫_{-1}^{1} 3x^2 dx = 2 (research/verify_shortcuts.py MK18).
+    Lessons from MK17 (253 views): integration topic, 24.6 s, no 'comment your guess' beat, frame-0 label doesn't give the
+    shortcut away, and a 'see it' beat: the graph of the odd part with its left and right areas cancelling."""
+    EVENTS = "mk18"; SERIES = "Method Killer #18"
+    CAP_PILL = True; CAP_Y = 1560; CAP_FS = 38; CAP_X = X(490)
+    def construct(self):
+        self.setup_common(); C, wt = K.C, K.wt
+        RD = "#E5484D"; P = lambda x, y: [X(x), Y(y), 0]
+        OFF = json.load(open(os.path.join(KIT, "topics/jee_mk18/vo/offsets.json")))  # 7 clips: hook, limits, odd, cancel, left, predict, answer
+        self.add(self.hdr); lb = self.label(self.SERIES, False); self.add(lb)
+        self.add(Line(P(96, 318), P(870, 318), color=RULE, stroke_width=3))
+        # ---------- frame 0 ----------
+        title = VGroup(H("STOP", 84, INK), H("7× BY PARTS", 84, RD)).arrange(RIGHT, buff=px(22)); fitw(title, 720); title.move_to(P(490, 380))
+        I1 = MathTex(r"\int_{-1}^{1}", r"\big(", r"x^7\cos x", r"+", r"x^3e^{x^2}", r"+", r"3x^2", r"\big)\,dx", font_size=60, color=INK)
+        fitw(I1, 700); I1.next_to(title, DOWN, buff=px(34)).set_x(X(490))
+        st = tag("School method", 28, WHITE_, GREY_P).next_to(I1, DOWN, buff=px(26)).set_x(X(490))
+        eqs = MathTex(r"u=x^7,\ x^6,\ x^5,\ \dots", font_size=54, color=INK)
+        fitw(eqs, 640); eqs.next_to(st, DOWN, buff=px(14)).set_x(X(490))
+        note = B("by parts, seven rounds… then e^(x²)", 34, GREY_P, SEMIBOLD).next_to(eqs, DOWN, buff=px(10))
+        school = VGroup(st, eqs, note)
+        ans = MathTex(r"I=", r"2", font_size=64, color=INK); ans[1].set_opacity(0)
+        card = RoundedRectangle(width=px(460), height=ans.height + px(74), corner_radius=0.28, fill_color=WHITE_, fill_opacity=1, stroke_color=TEAL, stroke_width=4)
+        ctag = tag("TutorDA way · one line", 30, WHITE_, TEAL)
+        card.next_to(note, DOWN, buff=px(44)).set_x(X(490)); ctag.move_to(card.get_top()); ans.move_to(card.get_center() + DOWN * px(4))
+        bl = RoundedRectangle(width=px(120), height=ans[1].height + px(30), corner_radius=0.08, fill_color="#FFF1E0", fill_opacity=1, stroke_width=0).move_to(ans[1])
+        blank = VGroup(bl, DashedVMobject(bl.copy().set_fill(opacity=0).set_stroke(OR, 4), num_dashes=24))
+        cardg = VGroup(card, ctag, ans, blank)
+        self.add(title, I1, school, cardg)
+        x1 = Line(school.get_corner(UL) + LEFT * px(8), school.get_corner(DR) + RIGHT * px(8), color=RD, stroke_width=10)
+        x2 = Line(school.get_corner(DL) + LEFT * px(8), school.get_corner(UR) + RIGHT * px(8), color=RD, stroke_width=10)
+        self.until(wt(0, 0, -0.12)); self.ev("stamp")
+        self.play(Create(x1), Create(x2), school.animate.set_opacity(0.35), run_time=0.4, rate_func=EXPO)
+        self.play(Indicate(blank, color=OR, scale_factor=1.1), run_time=0.6)
+        every = tag("Every JEE student does this", 30, WHITE_, OR).move_to(st)
+        self.until(wt(0, 6, 0.0)); self.ev("tick"); self.play(FadeIn(every, scale=1.1), run_time=0.35)
+        self.until(wt(0, 11, -0.05)); self.play(Indicate(I1[2], color=OR, scale_factor=1.08), run_time=0.5)
+        # ---------- target layout after the wipe ----------
+        I1t = I1.copy().scale(0.86).move_to(P(490, 400))
+        sym = tag("symmetric limits: −a to a", 30, WHITE_, OR).move_to(P(490, 480))
+        ax = Axes(x_range=[-1, 1, 1], y_range=[-3.4, 3.4, 10], x_length=px(600), y_length=px(300), tips=False,
+                  axis_config={"color": INK, "stroke_width": 3, "include_ticks": False}).move_to(P(490, 690))
+        h = lambda t: t**7 * np.cos(t) + t**3 * np.exp(t**2)
+        gph = ax.plot(h, x_range=[-1, 1], color=INK, stroke_width=5)
+        aL = ax.get_area(gph, x_range=[-1, 0], color=RD, opacity=0.45); aR = ax.get_area(gph, x_range=[0, 1], color=TEAL, opacity=0.45)
+        lL = MathTex(r"-A", font_size=50, color=RD).move_to(ax.c2p(-0.55, -1.6)); lR = MathTex(r"+A", font_size=50, color=TEAL).move_to(ax.c2p(0.55, 1.6))
+        m1 = MathTex(r"-1", font_size=40, color=INK).next_to(ax.c2p(-1, 0), LEFT, buff=px(10)); p1 = MathTex(r"1", font_size=40, color=INK).next_to(ax.c2p(1, 0), RIGHT, buff=px(10))
+        zero = tag("−A + A = 0", 32, WHITE_, TEAL).move_to(P(660, 800))
+        rem = MathTex(r"I=\int_{-1}^{1}3x^2\,dx", font_size=54, color=INK).move_to(P(490, 950))
+        cy = Y(1158)
+        # ---------- clip 1: wipe, look at the limits ----------
+        self.until(C[1] - 0.05); self.ev("wipe")
+        self.play(FadeOut(VGroup(school, x1, x2, every), shift=DOWN * 0.2), FadeOut(title, shift=UP * 0.2),
+                  I1.animate.become(I1t), cardg.animate.move_to([X(490), cy, 0]), run_time=0.45, rate_func=EXPO)
+        self.until(wt(1, 4, -0.05)); self.ev("tick")
+        self.play(I1[0].animate.set_color(OR), Indicate(I1[0], color=OR, scale_factor=1.15), FadeIn(sym, scale=1.1), run_time=0.45)
+        # ---------- clip 2: the two odd parts, graph ----------
+        self.until(wt(2, 0, -0.05)); self.play(I1[2].animate.set_color(TEAL), Create(ax), FadeIn(m1), FadeIn(p1), run_time=0.4)
+        self.until(wt(2, 7, -0.05)); self.play(I1[4].animate.set_color(TEAL), Create(gph), run_time=0.7)
+        oddt = tag("odd: f(−x) = −f(x)", 28, WHITE_, INK).move_to(P(330, 600))
+        self.until(wt(2, 16, -0.15)); self.ev("stamp"); self.play(FadeIn(oddt, scale=1.12), run_time=0.35)
+        # ---------- clip 3: areas cancel ----------
+        self.until(wt(3, 3, -0.05)); self.play(FadeIn(aL), FadeIn(lL, scale=1.2), run_time=0.35)
+        self.until(wt(3, 7, -0.05)); self.play(FadeIn(aR), FadeIn(lR, scale=1.2), run_time=0.35)
+        s1 = Line(I1[2].get_corner(DL), I1[2].get_corner(UR), color=RD, stroke_width=7)
+        s2 = Line(I1[4].get_corner(DL), I1[4].get_corner(UR), color=RD, stroke_width=7)
+        self.until(wt(3, 9, -0.1)); self.ev("stamp")
+        self.play(FadeIn(zero, scale=1.15), Create(s1), Create(s2), VGroup(I1[2], I1[4]).animate.set_opacity(0.4), run_time=0.4, rate_func=EXPO)
+        # ---------- clip 4: only 3x^2 is left ----------
+        self.until(wt(4, 1, -0.05)); self.play(I1[6].animate.set_color(OR), Indicate(I1[6], color=OR, scale_factor=1.15), run_time=0.4)
+        self.until(wt(4, 4, -0.05)); self.play(FadeIn(rem, shift=DOWN * 0.06), run_time=0.35)
+        # ---------- clip 5: predict ----------
+        self.until(C[5] + 0.05); self.play(Indicate(blank, color=OR, scale_factor=1.12), run_time=0.4)
+        T0 = wt(5, 3) + 0.5; T1 = C[6] - 0.1
+        cnt = always_redraw(lambda: H(str(max(1, 3 - int((self.renderer.time - T0) / ((T1 - T0) / 3)))), 72, OR).move_to(bl))
+        self.until(T0); self.add(cnt)
+        # ---------- clip 6: reveal, follow ----------
+        self.until(T1); self.ev("stamp"); cnt.clear_updaters()
+        a2 = ans[1].copy().set_opacity(1).set_color(TEAL)
+        box = SurroundingRectangle(ans[1], buff=px(10), corner_radius=0.14, color=TEAL, stroke_width=6)
+        why = tag("[x³] from −1 to 1 = 1 − (−1)", 28, WHITE_, TEAL).move_to(ctag)
+        self.play(FadeOut(cnt), FadeOut(blank, scale=0.9), FadeIn(a2, scale=1.25), Create(box), Transform(ctag, why), run_time=0.45, rate_func=EXPO)
+        FY = next((y for y in range(900, 1600, 5) if Y(y) + px(85) < card.get_bottom()[1] - px(30)), 1600)
+        open(os.path.join(KIT, "out", "mk18_layout.txt"), "w").write(
+            f"FY {FY} card_bottom {(Y(0)-card.get_bottom()[1])/px(1):.0f} I1_w {I1t.width/px(1):.0f} rem_bottom {(Y(0)-rem.get_bottom()[1])/px(1):.0f} T0 {T0:.2f} T1 {T1:.2f}\n")
+        self.until(C[6] + OFF[6][1] - 0.15); self.ev("tick")
+        follow_card(self, P, FY, cx=486)
+        self.until(K.DUR)
+        json.dump(getattr(self, "_events", []), open(os.path.join(KIT, "out", f"{self.EVENTS}_events.json"), "w"))
