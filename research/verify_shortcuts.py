@@ -365,3 +365,11 @@ _ok18 = [_sp.simplify(_odd.subs(_x, -_x) + _odd) == 0,
          abs(_mp.quad(lambda t: t*abs(t) + t**2 + _mp.sin(t), [-2, 0, 2]) - _mp.mpf(16)/3) < 1e-12,
          _sp.integrate(3*_x**2, (_x, -1, 1)) == 2]
 print("MK18 checks:", "ALL OK" if all(_ok18) else _ok18, "| answer 2 | first comment 16/3")
+
+# ---- MK19 (23 Dec 2026): |sin x| humps. ∫_0^{10π} √(1 − cos 2x) dx = √2 · 10 · 2 = 20√2;
+# trap: √2 sin x over [0, 10π] gives 0. First comment ∫_0^{4π} √(1 + cos 2x) dx = 8√2.
+_ok19 = [abs(_mp.quad(lambda t: _mp.sqrt(1 - _mp.cos(2*t)), [k*_mp.pi for k in range(11)]) - 20*_mp.sqrt(2)) < 1e-10,
+         abs(_mp.quad(lambda t: _mp.sqrt(2)*_mp.sin(t), [0, 10*_mp.pi])) < 1e-10,
+         _sp.integrate(_sp.sin(_x), (_x, 0, _sp.pi)) == 2,
+         abs(_mp.quad(lambda t: _mp.sqrt(1 + _mp.cos(2*t)), [k*_mp.pi/2 for k in range(9)]) - 8*_mp.sqrt(2)) < 1e-10]
+print("MK19 checks:", "ALL OK" if all(_ok19) else _ok19, "| answer 20√2 | first comment 8√2")

@@ -1,0 +1,47 @@
+[
+ [
+  [
+   "Stop splitting this into ten integrals.",
+   1.04,
+   0.15
+  ],
+  [
+   "Every JEE student writes root two sin x, and gets zero.",
+   1.15,
+   0
+  ]
+ ],
+ [
+  [
+   "One minus cos 2x is two sin squared x, so it's root two mod sin x.",
+   1.16,
+   0
+  ]
+ ],
+ [
+  [
+   "Mod sin x is one hump every pi, and each hump has area two.",
+   1.12,
+   0
+  ]
+ ],
+ [
+  [
+   "Ten humps, so the answer is...?",
+   1.04,
+   0.9
+  ]
+ ],
+ [
+  [
+   "Twenty root two.",
+   1.0,
+   0.2
+  ],
+  [
+   "Follow TutorDA for tomorrow's method killer.",
+   1.11,
+   0
+  ]
+ ]
+]

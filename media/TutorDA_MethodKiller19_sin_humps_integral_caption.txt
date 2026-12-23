@@ -1,0 +1,11 @@
+Send this to the friend who'd split ∫₀^(10π) √(1 − cos 2x) dx into ten integrals.
+
+The school way? Break 0 to 10π into ten pieces and track the sign in each one. And the classic trap: write √(2sin²x) as √2 sin x and you get 0, which is wrong.
+
+Here's the TutorDA way. 1 − cos 2x = 2sin²x, so the root is √2 |sin x|, not √2 sin x. |sin x| is one hump every π, and each hump has area 2, because ∫₀^π sin x dx = 2. From 0 to 10π that's 10 humps, so the integral is √2 × 10 × 2 = 20√2.
+
+Save this one: ∫₀^(nπ) |sin x| dx = 2n. It works for |cos x| too.
+
+Method Killer series, part 19, for JEE Main 2027.
+
+#JEE #JEEMain2027 #JEEMaths #DefiniteIntegration #Calculus

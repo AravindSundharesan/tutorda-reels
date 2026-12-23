@@ -5485,3 +5485,96 @@ class MethodKiller18(ShortReel2):
         follow_card(self, P, FY, cx=486)
         self.until(K.DUR)
         json.dump(getattr(self, "_events", []), open(os.path.join(KIT, "out", f"{self.EVENTS}_events.json"), "w"))
+
+
+class MethodKiller19(ShortReel2):
+    """Method Killer #19 (23 Dec): |sin x| humps. ∫_0^{10π} √(1−cos 2x) dx = √2·10·2 = 20√2 (research/verify_shortcuts.py MK19).
+    From the MK18 review: keep the counted-pain hook, integration and a graph beat; bring the answer earlier (17.6 s vs 19.9 s);
+    add a 'save this rule' card at the reveal to give a reason to save and send."""
+    EVENTS = "mk19"; SERIES = "Method Killer #19"
+    CAP_PILL = True; CAP_Y = 1560; CAP_FS = 38; CAP_X = X(490)
+    def construct(self):
+        self.setup_common(); C, wt = K.C, K.wt
+        RD = "#E5484D"; P = lambda x, y: [X(x), Y(y), 0]
+        OFF = json.load(open(os.path.join(KIT, "topics/jee_mk19/vo/offsets.json")))  # 5 clips: hook, identity, humps, predict, answer
+        self.add(self.hdr); lb = self.label(self.SERIES, False); self.add(lb)
+        self.add(Line(P(96, 318), P(870, 318), color=RULE, stroke_width=3))
+        # ---------- frame 0 ----------
+        title = VGroup(H("STOP", 84, INK), H("SPLITTING ×10", 84, RD)).arrange(RIGHT, buff=px(22)); fitw(title, 720); title.move_to(P(490, 380))
+        I1 = MathTex(r"\int_0^{10\pi}", r"\sqrt{1-\cos 2x}", r"\,dx", font_size=72, color=INK)
+        fitw(I1, 700); I1.next_to(title, DOWN, buff=px(34)).set_x(X(490))
+        st = tag("School method", 28, WHITE_, GREY_P).next_to(I1, DOWN, buff=px(26)).set_x(X(490))
+        eqs = MathTex(r"\int_0^{\pi}+\int_{\pi}^{2\pi}+\cdots+\int_{9\pi}^{10\pi}", font_size=50, color=INK)
+        fitw(eqs, 640); eqs.next_to(st, DOWN, buff=px(14)).set_x(X(490))
+        note = B("ten integrals, a sign flip in each", 34, GREY_P, SEMIBOLD).next_to(eqs, DOWN, buff=px(10))
+        school = VGroup(st, eqs, note)
+        ans = MathTex(r"I=", r"20\sqrt{2}", font_size=64, color=INK); ans[1].set_opacity(0)
+        card = RoundedRectangle(width=px(480), height=ans.height + px(74), corner_radius=0.28, fill_color=WHITE_, fill_opacity=1, stroke_color=TEAL, stroke_width=4)
+        ctag = tag("TutorDA way · one line", 30, WHITE_, TEAL)
+        card.next_to(note, DOWN, buff=px(44)).set_x(X(490)); ctag.move_to(card.get_top()); ans.move_to(card.get_center() + DOWN * px(4))
+        bl = RoundedRectangle(width=ans[1].width + px(30), height=ans[1].height + px(30), corner_radius=0.08, fill_color="#FFF1E0", fill_opacity=1, stroke_width=0).move_to(ans[1])
+        blank = VGroup(bl, DashedVMobject(bl.copy().set_fill(opacity=0).set_stroke(OR, 4), num_dashes=26))
+        cardg = VGroup(card, ctag, ans, blank)
+        self.add(title, I1, school, cardg)
+        x1 = Line(school.get_corner(UL) + LEFT * px(8), school.get_corner(DR) + RIGHT * px(8), color=RD, stroke_width=10)
+        x2 = Line(school.get_corner(DL) + LEFT * px(8), school.get_corner(UR) + RIGHT * px(8), color=RD, stroke_width=10)
+        self.until(wt(0, 0, -0.12)); self.ev("stamp")
+        self.play(Create(x1), Create(x2), school.animate.set_opacity(0.35), run_time=0.4, rate_func=EXPO)
+        self.play(Indicate(blank, color=OR, scale_factor=1.1), run_time=0.6)
+        every = tag("Every JEE student does this", 30, WHITE_, OR).move_to(st)
+        self.until(wt(0, 6, 0.0)); self.ev("tick"); self.play(FadeIn(every, scale=1.1), run_time=0.35)
+        trap = MathTex(r"\sqrt{2}\,\sin x\ \Rightarrow\ 0\ \ \text{\ding{55}}", font_size=52, color=RD, tex_template=TexTemplate(preamble=r"\usepackage{amsmath}\usepackage{pifont}"))
+        trapbg = SurroundingRectangle(trap, buff=px(14), corner_radius=0.16, fill_color="#FDE2E4", fill_opacity=1, stroke_color=RD, stroke_width=3)
+        trapg = VGroup(trapbg, trap).next_to(card, DOWN, buff=px(34)).set_x(X(490))
+        self.until(wt(0, 10, -0.05)); self.play(FadeIn(trapg, shift=UP * 0.08), run_time=0.35)
+        self.until(wt(0, 16, -0.08)); self.ev("buzz"); self.play(Indicate(trapg, color=RD, scale_factor=1.08), run_time=0.45)
+        # ---------- targets after the wipe ----------
+        I1t = I1.copy().scale(0.8).move_to(P(490, 395))
+        r1 = MathTex(r"1-\cos 2x", r"=2\sin^2 x", font_size=54, color=INK).move_to(P(490, 540))
+        r2 = MathTex(r"\sqrt{2\sin^2 x}=\sqrt{2}\,", r"|\sin x|", font_size=54, color=INK).move_to(P(490, 640))
+        ax = Axes(x_range=[0, 10 * PI, PI], y_range=[0, 1.3, 2], x_length=px(660), y_length=px(170), tips=False,
+                  axis_config={"color": INK, "stroke_width": 3, "include_ticks": False}).move_to(P(490, 830))
+        gph = ax.plot(lambda t: abs(np.sin(t)), x_range=[0, 10 * PI, 0.01], color=INK, stroke_width=4)
+        areas = [ax.get_area(gph, x_range=[k * PI, (k + 1) * PI], color=TEAL if k % 2 == 0 else OR, opacity=0.5) for k in range(10)]
+        l0 = MathTex(r"0", font_size=36, color=INK).next_to(ax.c2p(0, 0), DOWN, buff=px(8))
+        lp = MathTex(r"\pi", font_size=36, color=INK).next_to(ax.c2p(PI, 0), DOWN, buff=px(8))
+        lt = MathTex(r"10\pi", font_size=36, color=INK).next_to(ax.c2p(10 * PI, 0), DOWN, buff=px(8))
+        two = MathTex(r"2", font_size=46, color=INK).move_to(ax.c2p(PI / 2, 0.42))
+        tot = tag("10 humps × 2 = 20", 32, WHITE_, TEAL).move_to(P(490, 995))
+        cy = Y(1150)
+        # ---------- clip 1: identity ----------
+        self.until(C[1] - 0.05); self.ev("wipe")
+        self.play(FadeOut(VGroup(school, x1, x2, every, trapg), shift=DOWN * 0.2), FadeOut(title, shift=UP * 0.2),
+                  I1.animate.become(I1t), cardg.animate.move_to([X(490), cy, 0]), run_time=0.45, rate_func=EXPO)
+        self.until(wt(1, 5, -0.1)); self.play(FadeIn(r1, shift=DOWN * 0.06), run_time=0.35)
+        self.until(wt(1, 11, -0.1)); self.play(FadeIn(r2, shift=DOWN * 0.06), run_time=0.35)
+        self.until(wt(1, 13, -0.05)); self.ev("tick"); self.play(r2[1].animate.set_color(OR), Indicate(r2[1], color=OR, scale_factor=1.15), run_time=0.45)
+        # ---------- clip 2: humps ----------
+        self.until(wt(2, 0, -0.1)); self.play(Create(ax), FadeIn(l0), FadeIn(lt), run_time=0.35)
+        self.until(wt(2, 3, -0.05)); self.play(Create(gph), run_time=0.9, rate_func=linear)
+        self.until(wt(2, 12, -0.1)); self.ev("stamp"); self.play(FadeIn(areas[0]), FadeIn(two, scale=1.3), run_time=0.35)
+        # ---------- clip 3: ten humps, predict ----------
+        self.until(wt(3, 0, -0.05)); self.ev("tick")
+        self.play(LaggedStart(*[FadeIn(a) for a in areas[1:]], lag_ratio=0.35), run_time=0.9)
+        self.ev("stamp"); self.play(FadeIn(tot, scale=1.12), run_time=0.3)
+        T0 = wt(3, 5) + 0.45; T1 = C[4] - 0.1
+        cnt = always_redraw(lambda: H(str(max(1, 3 - int((self.renderer.time - T0) / ((T1 - T0) / 3)))), 72, OR).move_to(bl))
+        self.until(T0); self.add(cnt)
+        # ---------- clip 4: reveal + save-this rule card ----------
+        self.until(T1); self.ev("stamp"); cnt.clear_updaters()
+        a2 = ans[1].copy().set_opacity(1).set_color(TEAL)
+        box = SurroundingRectangle(ans[1], buff=px(10), corner_radius=0.14, color=TEAL, stroke_width=6)
+        why = tag("√2 × 10 humps × 2", 28, WHITE_, TEAL).move_to(ctag)
+        rule = MathTex(r"\int_0^{n\pi}|\sin x|\,dx=2n", font_size=60, color=INK)
+        rbg = RoundedRectangle(width=rule.width + px(80), height=rule.height + px(78), corner_radius=0.26, fill_color="#FFF6E5", fill_opacity=1, stroke_color=OR, stroke_width=5)
+        rtag = tag("SAVE THIS RULE", 28, WHITE_, OR)
+        rg = VGroup(rbg, rule, rtag); rbg.move_to(P(490, 845)); rule.move_to(rbg.get_center() + DOWN * px(6)); rtag.move_to(rbg.get_top())
+        self.play(FadeOut(cnt), FadeOut(blank, scale=0.9), FadeIn(a2, scale=1.25), Create(box), Transform(ctag, why), run_time=0.45, rate_func=EXPO)
+        self.play(FadeOut(VGroup(ax, gph, *areas, l0, lt, two, tot), scale=0.96), FadeIn(rg, shift=UP * 0.12), run_time=0.45, rate_func=EXPO)
+        FY = next((y for y in range(900, 1600, 5) if Y(y) + px(85) < card.get_bottom()[1] - px(30)), 1600)
+        open(os.path.join(KIT, "out", "mk19_layout.txt"), "w").write(
+            f"FY {FY} card_bottom {(Y(0)-card.get_bottom()[1])/px(1):.0f} I1_w {I1t.width/px(1):.0f} r2_w {r2.width/px(1):.0f} rule_w {rbg.width/px(1):.0f} T0 {T0:.2f} T1 {T1:.2f}\n")
+        self.until(C[4] + OFF[4][1] - 0.15); self.ev("tick")
+        follow_card(self, P, FY, cx=486)
+        self.until(K.DUR)
+        json.dump(getattr(self, "_events", []), open(os.path.join(KIT, "out", f"{self.EVENTS}_events.json"), "w"))
