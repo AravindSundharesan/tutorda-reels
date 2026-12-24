@@ -1,0 +1,13 @@
+Send this to the friend who derives ∫₀^(π/2) ln sin x dx from scratch every single time.
+
+The school way is ten lines: King's rule to get ln cos x, add the two, use sin 2x = 2 sin x cos x, substitute t = 2x, then solve for I. It works, but you don't have ten lines in JEE Main.
+
+Save this rule instead: ∫₀^(π/2) ln sin x dx = −(π/2) ln 2. Then run three more in seconds.
+
+1. ∫₀^(π/2) ln cos x dx? It's the mirror image of ln sin x, so it's the same: −(π/2) ln 2.
+2. ∫₀^π ln sin x dx? Twice the area, so −π ln 2.
+3. ∫₀^(π/2) ln tan x dx? ln tan x = ln sin x − ln cos x, and those two are equal, so it's 0.
+
+Four definite integrals from one rule. Method Killer series, part 20, for JEE Main 2027.
+
+#JEE #JEEMain2027 #JEEMaths #DefiniteIntegration #Calculus

@@ -373,3 +373,13 @@ _ok19 = [abs(_mp.quad(lambda t: _mp.sqrt(1 - _mp.cos(2*t)), [k*_mp.pi for k in r
          _sp.integrate(_sp.sin(_x), (_x, 0, _sp.pi)) == 2,
          abs(_mp.quad(lambda t: _mp.sqrt(1 + _mp.cos(2*t)), [k*_mp.pi/2 for k in range(9)]) - 8*_mp.sqrt(2)) < 1e-10]
 print("MK19 checks:", "ALL OK" if all(_ok19) else _ok19, "| answer 20√2 | first comment 8√2")
+
+# ---- MK20 (24 Dec 2026): ∫_0^{π/2} ln sin x dx = −(π/2) ln 2; ln cos x same (mirror); ∫_0^{π} ln sin x dx = −π ln 2;
+# ∫_0^{π/2} ln tan x dx = 0. First comment: ∫_0^{π/2} ln(sin 2x) dx = −(π/2) ln 2.
+_L2 = _mp.log(2)
+_ok20 = [abs(_mp.quad(lambda t: _mp.log(_mp.sin(t)), [0, _mp.pi/2]) + _mp.pi/2*_L2) < 1e-12,
+         abs(_mp.quad(lambda t: _mp.log(_mp.cos(t)), [0, _mp.pi/2]) + _mp.pi/2*_L2) < 1e-12,
+         abs(_mp.quad(lambda t: _mp.log(_mp.sin(t)), [0, _mp.pi/2, _mp.pi]) + _mp.pi*_L2) < 1e-12,
+         abs(_mp.quad(lambda t: _mp.log(_mp.tan(t)), [0, _mp.pi/4, _mp.pi/2])) < 1e-12,
+         abs(_mp.quad(lambda t: _mp.log(_mp.sin(2*t)), [0, _mp.pi/4, _mp.pi/2]) + _mp.pi/2*_L2) < 1e-12]
+print("MK20 checks:", "ALL OK" if all(_ok20) else _ok20, "| rule −(π/2)ln2 | ln tan → 0 | first comment −(π/2)ln2")
