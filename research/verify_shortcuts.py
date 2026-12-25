@@ -383,3 +383,12 @@ _ok20 = [abs(_mp.quad(lambda t: _mp.log(_mp.sin(t)), [0, _mp.pi/2]) + _mp.pi/2*_
          abs(_mp.quad(lambda t: _mp.log(_mp.tan(t)), [0, _mp.pi/4, _mp.pi/2])) < 1e-12,
          abs(_mp.quad(lambda t: _mp.log(_mp.sin(2*t)), [0, _mp.pi/4, _mp.pi/2]) + _mp.pi/2*_L2) < 1e-12]
 print("MK20 checks:", "ALL OK" if all(_ok20) else _ok20, "| rule −(π/2)ln2 | ln tan → 0 | first comment −(π/2)ln2")
+
+# ---- MK21 (25 Dec 2026): greatest integer. ∫_0^2 [x²] dx = 0·1 + 1(√2−1) + 2(√3−√2) + 3(2−√3) = 5 − √2 − √3;
+# trap: treating [x²] as x² gives 8/3. First comment ∫_0^{1.5} [x²] dx = 2 − √2.
+_fl = lambda t: _mp.floor(t**2)
+_ok21 = [abs(_mp.quad(_fl, [0, 1, _mp.sqrt(2), _mp.sqrt(3), 2]) - (5 - _mp.sqrt(2) - _mp.sqrt(3))) < 1e-12,
+         _sp.simplify(1*(_sp.sqrt(2)-1) + 2*(_sp.sqrt(3)-_sp.sqrt(2)) + 3*(2-_sp.sqrt(3)) - (5 - _sp.sqrt(2) - _sp.sqrt(3))) == 0,
+         _sp.integrate(_x**2, (_x, 0, 2)) == _sp.Rational(8, 3),
+         abs(_mp.quad(_fl, [0, 1, _mp.sqrt(2), 1.5]) - (2 - _mp.sqrt(2))) < 1e-12]
+print("MK21 checks:", "ALL OK" if all(_ok21) else _ok21, "| answer 5 − √2 − √3 | trap 8/3 | first comment 2 − √2")

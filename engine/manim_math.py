@@ -5686,3 +5686,109 @@ class MethodKiller20(ShortReel2):
         follow_card(self, P, FY, cx=486)
         self.until(K.DUR)
         json.dump(getattr(self, "_events", []), open(os.path.join(KIT, "out", f"{self.EVENTS}_events.json"), "w"))
+
+
+class MethodKiller21(ShortReel2):
+    """Method Killer #21 (25 Dec): ∫_0^2 [x²] dx = 5 − √2 − √3, not 8/3 (research/verify_shortcuts.py MK21).
+    From the MK20 review: keep the early save-this rule card (saves rose) and the graph; bring back a trap hook with the
+    wrong answer on frame 0 (MK19's 48% hold); test an on-screen 'Your turn' question at the end for comments."""
+    EVENTS = "mk21"; SERIES = "Method Killer #21"
+    CAP_PILL = True; CAP_Y = 1560; CAP_FS = 38; CAP_X = X(490)
+    def construct(self):
+        self.setup_common(); C, wt = K.C, K.wt
+        RD = "#E5484D"; P = lambda x, y: [X(x), Y(y), 0]
+        OFF = json.load(open(os.path.join(KIT, "topics/jee_mk21/vo/offsets.json")))  # 6 clips: hook, rule, breakpoints, steps, add+predict, answer
+        self.add(self.hdr); lb = self.label(self.SERIES, False); self.add(lb)
+        self.add(Line(P(96, 318), P(870, 318), color=RULE, stroke_width=3))
+        # ---------- frame 0 ----------
+        title = VGroup(H("STOP", 84, INK), H("THE 8/3 TRAP", 84, RD)).arrange(RIGHT, buff=px(22)); fitw(title, 720); title.move_to(P(490, 380))
+        I1 = MathTex(r"\int_0^{2}", r"[x^2]", r"\,dx", font_size=78, color=INK)
+        fitw(I1, 700); I1.next_to(title, DOWN, buff=px(30)).set_x(X(490))
+        gi = B("[ ] = greatest integer (box)", 28, GREY_P, SEMIBOLD).next_to(I1, DOWN, buff=px(8))
+        st = tag("School method", 28, WHITE_, GREY_P).next_to(gi, DOWN, buff=px(22)).set_x(X(490))
+        eqs = MathTex(r"\int_0^2 x^2\,dx=", r"\frac{8}{3}", font_size=56, color=INK)
+        eqs.next_to(st, DOWN, buff=px(12)).set_x(X(490))
+        note = B("drop the box, integrate as usual", 32, GREY_P, SEMIBOLD).next_to(eqs, DOWN, buff=px(8))
+        school = VGroup(st, eqs, note)
+        ans = MathTex(r"I=", r"5-\sqrt{2}-\sqrt{3}", font_size=60, color=INK); ans[1].set_opacity(0)
+        card = RoundedRectangle(width=ans.width + px(150), height=ans.height + px(70), corner_radius=0.28, fill_color=WHITE_, fill_opacity=1, stroke_color=TEAL, stroke_width=4)
+        ctag = tag("TutorDA way · one line", 30, WHITE_, TEAL)
+        card.next_to(note, DOWN, buff=px(40)).set_x(X(490)); ctag.move_to(card.get_top()); ans.move_to(card.get_center() + DOWN * px(4))
+        bl = RoundedRectangle(width=ans[1].width + px(26), height=ans[1].height + px(26), corner_radius=0.08, fill_color="#FFF1E0", fill_opacity=1, stroke_width=0).move_to(ans[1])
+        blank = VGroup(bl, DashedVMobject(bl.copy().set_fill(opacity=0).set_stroke(OR, 4), num_dashes=28))
+        cardg = VGroup(card, ctag, ans, blank)
+        self.add(title, I1, gi, school, cardg)
+        x1 = Line(school.get_corner(UL) + LEFT * px(8), school.get_corner(DR) + RIGHT * px(8), color=RD, stroke_width=10)
+        x2 = Line(school.get_corner(DL) + LEFT * px(8), school.get_corner(UR) + RIGHT * px(8), color=RD, stroke_width=10)
+        self.until(wt(0, 0, -0.12)); self.ev("stamp")
+        self.play(Create(x1), Create(x2), school.animate.set_opacity(0.35), run_time=0.4, rate_func=EXPO)
+        self.play(Indicate(blank, color=OR, scale_factor=1.1), run_time=0.6)
+        every = tag("Every JEE student does this", 30, WHITE_, OR).move_to(st)
+        self.until(wt(0, 8, 0.0)); self.ev("tick"); self.play(FadeIn(every, scale=1.1), run_time=0.35)
+        self.until(wt(0, 12, -0.05)); self.play(eqs[1].animate.set_opacity(1).set_color(RD), Indicate(eqs[1], color=RD, scale_factor=1.25), run_time=0.5)
+        wrong = tag("WRONG", 36, WHITE_, RD).rotate(-10 * DEGREES).next_to(eqs, RIGHT, buff=px(18)).shift(UP * px(6))
+        if wrong.get_right()[0] > X(840): wrong.shift(LEFT * (wrong.get_right()[0] - X(840)))
+        self.until(wt(0, 16, -0.08)); self.ev("buzz"); self.play(FadeIn(wrong, scale=1.6), run_time=0.3, rate_func=EXPO)
+        # ---------- clip 1: wipe, rule card ----------
+        self.until(C[1] - 0.05); self.ev("wipe")
+        self.play(FadeOut(VGroup(school, x1, x2, every, wrong, gi), shift=DOWN * 0.2), FadeOut(title, shift=UP * 0.2),
+                  I1.animate.scale(0.6).move_to(P(490, 390)), cardg.animate.move_to(P(490, 1135)), run_time=0.45, rate_func=EXPO)
+        rule = MathTex(r"\int_0^{b}[f(x)]\,dx=\sum\ \text{step}\times\text{width}", font_size=35, color=INK)
+        rsub = B("the box only jumps where f(x) is a whole number", 26, GREY_P, SEMIBOLD)
+        rin = VGroup(rule, rsub).arrange(DOWN, buff=px(12))
+        rbg = RoundedRectangle(width=rin.width + px(60), height=rin.height + px(66), corner_radius=0.26, fill_color="#FFF6E5", fill_opacity=1, stroke_color=OR, stroke_width=5)
+        rtag = tag("SAVE THIS RULE", 28, WHITE_, OR)
+        rbg.move_to(P(484, 562)); rin.move_to(rbg.get_center() + DOWN * px(6)); rtag.move_to(rbg.get_top()); rg = VGroup(rbg, rin, rtag)
+        self.until(wt(1, 0, -0.1)); self.ev("stamp"); self.play(FadeIn(rg, shift=DOWN * 0.1), run_time=0.45, rate_func=EXPO)
+        # ---------- clip 2: graph and breakpoints ----------
+        ax = Axes(x_range=[0, 2, 1], y_range=[0, 4, 1], x_length=px(600), y_length=px(200), tips=False,
+                  axis_config={"color": INK, "stroke_width": 3, "include_ticks": False}).move_to(P(490, 790))
+        cur = DashedVMobject(ax.plot(lambda t: t * t, x_range=[0, 2], color=GREY_P, stroke_width=3), num_dashes=40)
+        cl = MathTex(r"x^2", font_size=36, color=GREY_P).next_to(ax.c2p(2, 4), LEFT, buff=px(10))
+        BP = [(1, r"1"), (np.sqrt(2), r"\sqrt{2}"), (np.sqrt(3), r"\sqrt{3}"), (2, r"2")]
+        blabs = [MathTex(s, font_size=36, color=INK).next_to(ax.c2p(v, 0), DOWN, buff=px(10)) for v, s in BP]
+        bticks = [DashedLine(ax.c2p(v, 0), ax.c2p(v, 3.2), color=OR, stroke_width=2, dash_length=0.06) for v, _ in BP[:3]]
+        l0 = MathTex(r"0", font_size=36, color=INK).next_to(ax.c2p(0, 0), DOWN, buff=px(10))
+        self.until(wt(2, 0, -0.1)); self.play(Create(ax), Create(cur), FadeIn(cl), FadeIn(l0), FadeIn(blabs[3]), run_time=0.5)
+        for j, w in enumerate([9, 10, 13]):
+            self.until(wt(2, w, -0.05)); self.play(FadeIn(blabs[j], shift=UP * 0.05), Create(bticks[j]), run_time=0.3)
+        # ---------- clip 3: the steps ----------
+        edges = [0, 1, np.sqrt(2), np.sqrt(3), 2]
+        steps, nums = [], []
+        for k in range(4):
+            a_, b_ = edges[k], edges[k + 1]
+            if k == 0:
+                s = Line(ax.c2p(a_, 0), ax.c2p(b_, 0), color=TEAL, stroke_width=8)
+                n = MathTex(r"0", font_size=36, color=TEAL).next_to(ax.c2p((a_ + b_) / 2, 0), UP, buff=px(8))
+            else:
+                s = Polygon(ax.c2p(a_, 0), ax.c2p(b_, 0), ax.c2p(b_, k), ax.c2p(a_, k), stroke_color=TEAL, stroke_width=3, fill_color=TEAL, fill_opacity=0.25 + 0.15 * k)
+                n = MathTex(str(k), font_size=38, color=INK).move_to(ax.c2p((a_ + b_) / 2, k / 2))
+            steps.append(s); nums.append(n)
+        for k, w in enumerate([4, 5, 6, 8]):
+            self.until(wt(3, w, -0.08)); self.ev("tick"); self.play(FadeIn(steps[k]), FadeIn(nums[k], scale=1.2), run_time=0.3)
+        # ---------- clip 4: add, predict ----------
+        srow = MathTex(r"1(\sqrt{2}-1)+2(\sqrt{3}-\sqrt{2})+3(2-\sqrt{3})", font_size=40, color=INK)
+        fitw(srow, 700); srow.move_to(P(490, 1002))
+        self.until(wt(4, 0, -0.1)); self.play(FadeIn(srow, shift=UP * 0.06), run_time=0.4)
+        self.play(Indicate(blank, color=OR, scale_factor=1.1), run_time=0.4)
+        T0 = wt(4, 5) + 0.45; T1 = C[5] - 0.1
+        cnt = always_redraw(lambda: H(str(max(1, 3 - int((self.renderer.time - T0) / ((T1 - T0) / 3)))), 64, OR).move_to(bl))
+        self.until(T0); self.add(cnt)
+        # ---------- clip 5: reveal, your turn, follow ----------
+        self.until(T1); self.ev("stamp"); cnt.clear_updaters()
+        a2 = ans[1].copy().set_opacity(1).set_color(TEAL)
+        box = SurroundingRectangle(ans[1], buff=px(10), corner_radius=0.14, color=TEAL, stroke_width=6)
+        why = tag("≈ 1.85, not 8/3 ≈ 2.67", 28, WHITE_, TEAL).move_to(ctag)
+        self.play(FadeOut(cnt), FadeOut(blank, scale=0.9), FadeIn(a2, scale=1.25), Create(box), Transform(ctag, why), run_time=0.45, rate_func=EXPO)
+        tq = MathTex(r"\text{Your turn: }\int_0^{1.5}[x^2]\,dx=\ ?", font_size=40, color=INK)
+        tbg = RoundedRectangle(width=tq.width + px(60), height=tq.height + px(56), corner_radius=0.22, fill_color="#FFF6E5", fill_opacity=1, stroke_color=OR, stroke_width=4)
+        ttag = tag("COMMENT YOUR ANSWER", 24, WHITE_, OR)
+        tbg.next_to(card, DOWN, buff=px(44)).set_x(X(490)); tq.move_to(tbg.get_center() + DOWN * px(4)); ttag.move_to(tbg.get_top()); tg = VGroup(tbg, tq, ttag)
+        self.until(T1 + 0.8); self.play(FadeIn(tg, shift=UP * 0.08), run_time=0.35)
+        FY = next((y for y in range(900, 1600, 5) if Y(y) + px(85) < tbg.get_bottom()[1] - px(30)), 1600)
+        open(os.path.join(KIT, "out", "mk21_layout.txt"), "w").write(
+            f"FY {FY} card_bottom {(Y(0)-card.get_bottom()[1])/px(1):.0f} turn_bottom {(Y(0)-tbg.get_bottom()[1])/px(1):.0f} rule_w {rbg.width/px(1):.0f} turn_w {tbg.width/px(1):.0f} card_w {card.width/px(1):.0f} srow_w {srow.width/px(1):.0f} T0 {T0:.2f} T1 {T1:.2f}\n")
+        self.until(C[5] + OFF[5][1] - 0.15); self.ev("tick")
+        follow_card(self, P, FY, cx=486)
+        self.until(K.DUR)
+        json.dump(getattr(self, "_events", []), open(os.path.join(KIT, "out", f"{self.EVENTS}_events.json"), "w"))

@@ -1,0 +1,54 @@
+[
+ [
+  [
+   "Stop treating box x squared like x squared.",
+   1.04,
+   0.15
+  ],
+  [
+   "Every JEE student writes eight by three. That's wrong.",
+   1.12,
+   0
+  ]
+ ],
+ [
+  [
+   "Save this: the box only jumps at whole numbers.",
+   1.1,
+   0
+  ]
+ ],
+ [
+  [
+   "Here, x squared hits one, two and three at one, root two and root three.",
+   1.14,
+   0
+  ]
+ ],
+ [
+  [
+   "So the steps are zero, one, two and three.",
+   1.12,
+   0
+  ]
+ ],
+ [
+  [
+   "Add the rectangles. The answer is...?",
+   1.06,
+   0.9
+  ]
+ ],
+ [
+  [
+   "Five minus root two minus root three.",
+   1.0,
+   0.2
+  ],
+  [
+   "Follow TutorDA for tomorrow's method killer.",
+   1.11,
+   0
+  ]
+ ]
+]
