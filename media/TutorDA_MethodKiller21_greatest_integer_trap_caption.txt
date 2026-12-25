@@ -1,10 +1,10 @@
 Send this to the friend who wrote 8/3 for ∫₀² [x²] dx.
 
-[x²] is the greatest integer function, the "box". The trap: drop the box, integrate x² from 0 to 2 and you get 8/3. That's wrong, and in JEE Main a wrong answer costs you marks.
+[x²] is the greatest integer function, the "box". Here's the trap. Drop the box, integrate x² from 0 to 2, and you get 8/3. It's wrong, and in JEE Main a wrong answer costs you marks.
 
-Here's the TutorDA way. Save this rule: the box only jumps where x² hits a whole number. On 0 to 2, x² reaches 1, 2 and 3 at x = 1, √2 and √3. So [x²] is a staircase with steps 0, 1, 2 and 3. Add the rectangles: 1(√2 − 1) + 2(√3 − √2) + 3(2 − √3) = 5 − √2 − √3, about 1.85, not 2.67.
+The TutorDA way? Save this rule: the box only jumps when x² hits a whole number. Between 0 and 2, x² reaches 1, 2 and 3 at x = 1, √2 and √3. So [x²] is just a staircase, with steps of 0, 1, 2 and 3. Add up the rectangles: 1(√2 − 1) + 2(√3 − √2) + 3(2 − √3) = 5 − √2 − √3. That's about 1.85, not 2.67.
 
-For definite integrals of any box function: find where the inside crosses a whole number, then add step × width.
+It works for definite integrals of any box function. Find where the inside crosses a whole number, then add step × width.
 
 Method Killer series, part 21, for JEE Main 2027.
 
