@@ -1,4 +1,4 @@
-"""TutorDA ₹1 New Year promo (Aro, 31 Dec 2026): website + app features.
+"""TutorDA ₹1 New Year promo (v2 hook 31 Dec: all classes + exams, /ig-reel 80.2 "Stop paying thousands for exam prep. One rupee, one month.") (Aro, 31 Dec 2026): website + app features.
 Offer (Aro): full website access for 1 month at ₹1 with a promo code, till 1 Jan; comment PROMO and the team DMs the code.
 The TutorDA app is completely free (Aro, 31 Dec). Website features shown (Aro's pick): mock tests + scorecard, doubt support,
 courses (JEE Main, NEET, Class 10-12, CSIR-NET). Hook (/ig-reel 56.2): "A full month of JEE prep for one rupee. Only till January first."
@@ -39,6 +39,15 @@ def font(n):
 S_WEB, S_APP, S_CTA, FOL_T = C[1] - 0.08, C[2] - 0.08, C[3] - 0.08, C[4] - 0.08
 FBT = C[4] + 0.05
 ONLY_T = tw(0, "only") - 0.05
+STRK_T = tw(0, "thousands") - 0.1
+COIN_T = tw(0, "one", 0) - 0.1
+MONTH_T = tw(0, "month", 0) - 0.12
+_c0 = tw(0, "class")
+EX_T = [round(_c0 - 0.05 + k * (tw(0, "net") - _c0) / 5, 3) for k in range(6)]
+APPH_T = tw(0, "january") - 0.1
+import math
+RAYS = "".join(f'<line x1="{280 + 175 * math.cos(a / 16 * 6.283):.0f}" y1="{280 + 175 * math.sin(a / 16 * 6.283):.0f}" x2="{280 + (250 if a % 2 else 215) * math.cos(a / 16 * 6.283):.0f}" y2="{280 + (250 if a % 2 else 215) * math.sin(a / 16 * 6.283):.0f}"/>' for a in range(16))
+EXS = "".join(f'<div class="ex" data-k="{k}">{x}</div>' for k, x in enumerate(["Class 10", "Class 11", "Class 12", "JEE Main", "NEET", "CSIR-NET"]))
 MOCK_T, DOUBT_T, COURSE_T = tw(1, "mock") - 0.08, tw(1, "doubt") - 0.08, tw(1, "courses") - 0.08
 CH_T = [tw(1, w) - 0.05 for w in ("jee", "neet", "class", "c")]
 FREE_T = tw(2, "free") - 0.05
@@ -51,7 +60,7 @@ HD = [  # start, end, kicker, line 1, line 2
     (S_APP, S_CTA, "THE TUTORDA APP", "Completely", "free."),
     (S_CTA, FOL_T, "HOW TO GET THE CODE", "Comment", "PROMO."),
 ]
-DISPLAY = [(r"\bC S I R NET\b", "CSIR-NET"), (r"\bClass ten to twelve\b", "Class 10 to 12"), (r"\bD M\b", "DM"),
+DISPLAY = [(r"\bC S I R NET\b", "CSIR-NET"), (r"\bClass ten to twelve\b", "Class 10 to 12"), (r"\bClass ten to\b", "Class 10 to"), (r"\bD M\b", "DM"),
            (r"\bone rupee\b", "₹1"), (r"\bOne rupee\b", "₹1"), (r"\bJanuary first\b", "1 January"), (r"\bone month\b", "1 month")]
 clips = json.load(open(os.path.join(KIT, "topics", "promo_rupee", "clips.json")))
 SUBS = []
@@ -120,17 +129,26 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:radial
 /* hook */
 #kick0,.hd .kick span{{display:inline-block;font-weight:800;font-size:26px;letter-spacing:5px;color:#F5D77A;white-space:nowrap;border:2px solid rgba(233,196,106,.75);border-radius:26px;padding:5px 18px;background:rgba(233,196,106,.08)}}
 #kick0{{position:absolute;left:70px;top:300px;z-index:21}}
-#r1{{position:absolute;left:52px;top:330px;z-index:20;font-family:IS;font-style:italic;font-size:500px;line-height:1;letter-spacing:-10px;filter:drop-shadow(0 18px 40px rgba(0,0,0,.55))}}
-#hl1{{position:absolute;left:70px;top:860px;z-index:20;font-weight:800;font-size:88px;line-height:1.05;letter-spacing:-3px;white-space:nowrap}}
-#hl1 .y{{color:#F5D77A}}
-#hchip{{position:absolute;left:70px;top:1090px;z-index:20;display:flex;gap:16px}}
-#hchip span{{font-weight:800;font-size:30px;border-radius:26px;padding:10px 24px;white-space:nowrap}}
-#hc1{{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}}
-#hc2{{background:linear-gradient(180deg,#E5484D,#B91C3C);box-shadow:0 10px 26px rgba(229,72,77,.4);opacity:0}}
-#htiles{{position:absolute;left:70px;top:1190px;z-index:20;display:flex;gap:20px}}
-.ht{{width:247px;height:170px;border-radius:26px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px rgba(233,196,106,.45);display:flex;flex-direction:column;justify-content:center;gap:14px;padding:0 22px;opacity:0}}
-.ht .wi{{width:64px;height:64px;border-radius:18px}} .ht .wi svg{{width:38px;height:38px}} .ht b{{font-weight:800;font-size:27px;white-space:nowrap}}
-#happ{{position:absolute;left:70px;top:1395px;z-index:20;font-weight:700;font-size:32px;color:#D6DBF0;white-space:nowrap;opacity:0}} #happ b{{color:#F5D77A}}
+#stp{{position:absolute;left:70px;top:362px;z-index:20}}
+#stp .s1,#stp .s2{{font-weight:800;font-size:102px;line-height:1.04;letter-spacing:-4px;white-space:nowrap}}
+#stp .s2{{position:relative;display:inline-block}} #stp .s2 i{{position:absolute;left:-8px;right:-8px;top:62%;height:13px;margin-top:-6px;border-radius:7px;background:#E5484D;box-shadow:0 0 18px rgba(229,72,77,.7);transform-origin:left center}}
+#stp .s3{{font-weight:700;font-size:54px;color:#C9D0EA;letter-spacing:-1px;margin-top:6px;white-space:nowrap}}
+#coinw{{position:absolute;left:70px;top:770px;width:300px;height:300px;perspective:1000px;z-index:21}}
+#rays{{position:absolute;left:-130px;top:-130px;width:560px;height:560px;z-index:-1}}
+#coin{{width:300px;height:300px;border-radius:50%;position:relative;
+  background:radial-gradient(circle at 34% 28%,#FFF7D6 0%,#F5D77A 26%,#D4A23F 58%,#8E6118 100%);
+  box-shadow:inset 0 0 0 9px #EBC86C,inset 0 0 0 13px #8E6118,inset 0 0 0 17px #F7DC8A,inset 0 -22px 44px rgba(90,55,10,.55),inset 0 16px 30px rgba(255,248,220,.45),0 34px 70px rgba(0,0,0,.65),0 0 90px rgba(245,215,122,.38)}}
+#coin .fc{{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:IS;font-size:196px;line-height:1;color:#7A4E0E;letter-spacing:-6px;padding-right:12px;text-shadow:0 3px 0 rgba(255,243,200,.9),0 -2px 0 rgba(70,40,5,.55)}}
+#coin .sh{{position:absolute;inset:0;border-radius:50%;overflow:hidden}} #coin .sh i{{position:absolute;top:-20%;left:0;width:34%;height:140%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));transform:rotate(20deg)}}
+#mon{{position:absolute;left:410px;top:805px;z-index:20;opacity:0}}
+#mon .eq{{font-weight:800;font-size:82px;line-height:1;letter-spacing:-3px;white-space:nowrap}} #mon .eq span{{color:#F5D77A}}
+#mon .a{{font-weight:700;font-size:30px;color:#E6E9F7;margin-top:14px;white-space:nowrap}} #mon .b{{font-weight:700;font-size:24px;color:#F5D77A;letter-spacing:1px;margin-top:8px;white-space:nowrap}}
+#exl{{position:absolute;left:70px;top:1125px;z-index:20;font-weight:800;font-size:24px;letter-spacing:5px;color:#F5D77A;white-space:nowrap;opacity:0}}
+#exg{{position:absolute;left:70px;top:1170px;width:782px;z-index:20;display:grid;grid-template-columns:repeat(3,247px);gap:16px 20px}}
+.ex{{height:80px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:32px;white-space:nowrap;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 2px rgba(233,196,106,.6);opacity:0}}
+#hrow{{position:absolute;left:70px;top:1400px;z-index:20;display:flex;align-items:center;gap:22px}}
+#hend{{font-weight:800;font-size:32px;letter-spacing:2px;border-radius:26px;padding:10px 26px;white-space:nowrap;background:linear-gradient(180deg,#E5484D,#B91C3C);box-shadow:0 10px 26px rgba(229,72,77,.45);opacity:0}}
+#happ{{font-weight:700;font-size:30px;color:#D6DBF0;white-space:nowrap;opacity:0}} #happ b{{color:#F5D77A}}
 /* headings */
 .hd{{position:absolute;left:70px;top:296px;width:800px;z-index:20}}
 .hd .kick{{overflow:hidden;height:64px}}
@@ -196,11 +214,12 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:radial
 <div class="wm"><b>Tutor</b><i>DA</i></div>
 <div id="badge">&#8377;1 &middot; TILL 1 JAN</div>
 <div id="kick0">NEW YEAR OFFER</div>
-<div id="r1" class="gold">&#8377;1</div>
-<div id="hl1">a full month<br><span class="y">of JEE prep.</span></div>
-<div id="htiles"><div class="ht" data-k="0"><i class="wi"><svg viewBox="0 0 24 24"><path d="M9 4h6M8 3h8v4H8zM6 5H5v16h14V5h-1M8 12l2.5 2.5L16 9"/></svg></i><b>Mock tests</b></div><div class="ht" data-k="1"><i class="wi"><svg viewBox="0 0 24 24">{ICO['chat']}</svg></i><b>Doubt support</b></div><div class="ht" data-k="2"><i class="wi"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg></i><b>All courses</b></div></div>
-<div id="happ">+ the TutorDA app is <b>free</b></div>
-<div id="hchip"><span id="hc1">Full website access</span><span id="hc2">Ends 1 Jan</span></div>
+<div id="stp"><div class="s1">Stop paying</div><div class="s2">thousands<i id="strk"></i></div><div class="s3">for exam prep.</div></div>
+<div id="coinw"><svg id="rays" viewBox="0 0 560 560"><g stroke="#F5D77A" stroke-width="4" stroke-linecap="round">{RAYS}</g></svg><div id="coin"><div class="fc">&#8377;1</div><div class="sh"><i id="csh"></i></div></div></div>
+<div id="mon"><div class="eq">= 1 <span>month</span></div><div class="a">full website access</div><div class="b">MOCK TESTS &middot; DOUBTS &middot; COURSES</div></div>
+<div id="exl">FOR EVERY CLASS &amp; EXAM</div>
+<div id="exg">{EXS}</div>
+<div id="hrow"><span id="hend">ENDS 1 JAN</span><span id="happ">+ TutorDA app is <b>free</b></span></div>
 {heads_html}
 <div id="web"><div class="bar"><i style="background:#E5484D"></i><i style="background:#F5C451"></i><i style="background:#3FBF7F"></i><div class="url">TutorDA &middot; website</div></div>
  <div class="wc" id="w1" style="top:90px"><div class="msc"><div class="hh">YOUR SCORECARD</div><div class="k">MARKS</div><div class="br"><i id="mbar"></i></div><div class="k">LAGGING IN</div><span class="cp">Integration</span><div class="sm">Sample</div></div><div><b>Mock tests</b><span class="s">a scorecard after</span><span class="s" style="margin-top:0">every test</span></div></div>
@@ -229,7 +248,7 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:radial
 <div id="flash"></div>
 <div id="sub"></div>
 <script>
-const SUBS={json.dumps(SUBS)}, S_WEB={S_WEB}, S_APP={S_APP}, S_CTA={S_CTA}, FOL_T={FOL_T}, FBT={FBT}, ONLY_T={ONLY_T},
+const SUBS={json.dumps(SUBS)}, S_WEB={S_WEB}, S_APP={S_APP}, S_CTA={S_CTA}, FOL_T={FOL_T}, FBT={FBT}, ONLY_T={ONLY_T}, STRK_T={STRK_T}, COIN_T={COIN_T}, MONTH_T={MONTH_T}, EX_T={json.dumps(EX_T)}, APPH_T={APPH_T},
   MOCK_T={MOCK_T}, DOUBT_T={DOUBT_T}, COURSE_T={COURSE_T}, CH_T={json.dumps(CH_T)}, FREE_T={FREE_T}, APP_T={json.dumps(APP_T)},
   CMT_T={CMT_T}, PROMO_T={PROMO_T}, DM_T={DM_T}, RUP_T={RUP_T}, ENDS_T={ENDS_T};
 const cl=x=>Math.max(0,Math.min(1,x)), ease=p=>1-Math.pow(1-p,3), io=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
@@ -248,14 +267,23 @@ function render(tt){{
   document.querySelectorAll('.fw').forEach(e=>{{ const c=((t*0.55+(+e.dataset.p)/4)%1); e.style.opacity=(c<0.5? Math.sin(c/0.5*Math.PI):0)*0.55; e.style.transform=`scale(${{0.4+1.0*ease(cl(c/0.5))}})`; }});
   // ---- hook ----
   const ho = 1-cl((t-S_WEB)/0.25), hk=t<S_WEB+0.3;
-  ['kick0','r1','hl1','hchip','htiles','happ'].forEach(id=>{{ $(id).style.display=hk?'block':'none'; $(id).style.opacity=ho; }});
-  $('hchip').style.display=hk?'flex':'none'; $('htiles').style.display=hk?'flex':'none';
-  document.querySelectorAll('.ht').forEach(e=>{{ const q=ease(cl((t-0.35-(+e.dataset.k)*0.15)/0.4)); e.style.opacity=q; e.style.transform=`translateY(${{(1-q)*40}}px)`; }});
-  const hq=ease(cl((t-1.0)/0.4)); $('happ').style.transform=`translateY(${{(1-hq)*20}}px)`; $('happ').querySelector('b').style.opacity=1; $('happ').style.setProperty('--o',hq); $('happ').style.filter=`opacity(${{hq}})`;
-  $('r1').style.backgroundPosition=`${{100-((t*45)%220)}}% 0`;
-  $('r1').style.transform=`scale(${{1+0.025*Math.sin(t*2.2)}}) translateX(${{-60*io(cl((t-S_WEB)/0.3))}}px)`;
-  const hc=$('hc2'), hp=cl((t-ONLY_T)/0.35); hc.style.opacity=cl(hp*3); hc.style.transform=`scale(${{1.8-0.8*ease(hp)}})`;
-  hc.style.boxShadow=`0 10px 26px rgba(229,72,77,${{0.25+0.25*Math.abs(Math.sin(t*4))}})`;
+  ['kick0','stp','coinw','mon','exl','exg','hrow'].forEach(id=>{{ $(id).style.display=hk?'':'none'; }});
+  ['kick0','stp','exg','hrow'].forEach(id=>{{ $(id).style.opacity=ho; }});
+  const sk=ease(cl((t-STRK_T)/0.3)); $('strk').style.transform=`scaleX(${{sk}}) rotate(-4deg)`;
+  $('stp').querySelector('.s2').style.color=`rgba(255,255,255,${{1-0.45*sk}})`;
+  const cf=io(cl((t-COIN_T)/0.75)), cpop=Math.sin(Math.PI*cf), cin=1;
+  $('coin').style.transform=`rotateY(${{360*cf + 16*Math.sin(t*1.7)}}deg) rotateX(${{6*Math.sin(t*1.3)}}deg) scale(${{(0.85+0.15*cin)*(1+0.14*cpop)}})`;
+  $('coinw').style.opacity = cl(cin*2)*ho; $('coinw').style.transform=`translateX(${{-80*io(cl((t-S_WEB)/0.3))}}px)`;
+  $('csh').style.transform=`translateX(${{-120+420*(((t-0.4)*0.45)%1.6)}}%) rotate(20deg)`;
+  const rp=cl((t-COIN_T-0.15)/0.9); $('rays').style.opacity=(rp>0&&rp<1? Math.sin(Math.PI*rp):0)*0.9; $('rays').style.transform=`scale(${{0.6+0.6*ease(rp)}}) rotate(${{t*8}}deg)`;
+  const mq=ease(cl((t-MONTH_T)/0.4)); $('mon').style.opacity=mq*ho; $('mon').style.transform=`translateX(${{(1-mq)*-40}}px)`;
+  $('exl').style.opacity=ease(cl((t-EX_T[0]+0.25)/0.3))*ho;
+  document.querySelectorAll('.ex').forEach(e=>{{ const k=+e.dataset.k, p=cl((t-EX_T[k])/0.35), hot=t>=EX_T[k]&&t<EX_T[k]+0.45;
+    e.style.opacity=cl(p*3); e.style.transform=`scale(${{0.6+0.4*backo(p)}})`;
+    e.style.background = hot ? 'linear-gradient(135deg,#B8862B,#F5D77A 50%,#C99A35)' : 'rgba(255,255,255,.06)'; e.style.color = hot ? '#2A1A00' : '#fff'; }});
+  const hp=cl((t-ONLY_T)/0.35), he=$('hend'); he.style.opacity=cl(hp*3); he.style.transform=`scale(${{(1.8-0.8*ease(hp))*(1+0.03*Math.sin(t*6))}})`;
+  he.style.boxShadow=`0 10px 26px rgba(229,72,77,${{0.25+0.3*Math.abs(Math.sin(t*4))}})`;
+  const aq=ease(cl((t-APPH_T)/0.4)); $('happ').style.opacity=aq; $('happ').style.transform=`translateX(${{(1-aq)*-20}}px)`;
   // persistent badge
   const bp=cl((t-S_WEB-0.2)/0.4); $('badge').style.opacity = (t>=S_WEB && t<FOL_T) ? bp : 0;
   // ---- website ----
@@ -328,7 +356,7 @@ def preview(ts):
 def main():
     out = os.path.join(KIT, "out", "rupee"); fr = os.path.join(out, "frames"); os.makedirs(fr, exist_ok=True)
     for f in os.listdir(fr): os.remove(os.path.join(fr, f))
-    ev = ([["stamp", 0.15], ["tick", ONLY_T], ["wipe", S_WEB], ["stamp", MOCK_T], ["stamp", DOUBT_T], ["stamp", COURSE_T]] + [["tick", c] for c in CH_T]
+    ev = ([["wipe", STRK_T], ["hit", COIN_T], ["chime", COIN_T + 0.5]] + [["tick", e] for e in EX_T] + [["stamp", ONLY_T], ["wipe", S_WEB], ["stamp", MOCK_T], ["stamp", DOUBT_T], ["stamp", COURSE_T]] + [["tick", c] for c in CH_T]
           + [["wipe", S_APP], ["stamp", FREE_T]] + [["tick", a] for a in APP_T]
           + [["wipe", S_CTA], ["tick", PROMO_T], ["chime", DM_T], ["stamp", RUP_T], ["hit", ENDS_T], ["wordmark", FOL_T], ["chime", FBT + 0.75]])
     json.dump(ev, open(os.path.join(KIT, "out", "rupee_events.json"), "w"))
