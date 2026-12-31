@@ -42,14 +42,14 @@ ONLY_T = tw(0, "only") - 0.05
 STRK_T = tw(0, "thousands") - 0.1
 COIN_T = tw(0, "one", 0) - 0.1
 MONTH_T = tw(0, "month", 0) - 0.12
-_c0 = tw(0, "class")
-EX_T = [round(_c0 - 0.05 + k * (tw(0, "net") - _c0) / 5, 3) for k in range(6)]
+_s0 = tw(0, "school") - 0.05
+EX_T = [_s0, _s0 + 0.13, _s0 + 0.26, tw(0, "jee") - 0.05, tw(0, "neet") - 0.05, tw(0, "neet") + 0.2, tw(0, "banking") - 0.05, tw(0, "government") - 0.05]
 APPH_T = tw(0, "january") - 0.1
 import math
 RAYS = "".join(f'<line x1="{280 + 175 * math.cos(a / 16 * 6.283):.0f}" y1="{280 + 175 * math.sin(a / 16 * 6.283):.0f}" x2="{280 + (250 if a % 2 else 215) * math.cos(a / 16 * 6.283):.0f}" y2="{280 + (250 if a % 2 else 215) * math.sin(a / 16 * 6.283):.0f}"/>' for a in range(16))
-EXS = "".join(f'<div class="ex" data-k="{k}">{x}</div>' for k, x in enumerate(["Class 10", "Class 11", "Class 12", "JEE Main", "NEET", "CSIR-NET"]))
+EXS = "".join(f'<div class="ex" data-k="{k}">{x}</div>' for k, x in enumerate(["Class 10", "Class 11", "Class 12", "JEE Main", "NEET", "CSIR-NET", "Banking", "Govt exams"]))
 MOCK_T, DOUBT_T, COURSE_T = tw(1, "mock") - 0.08, tw(1, "doubt") - 0.08, tw(1, "courses") - 0.08
-CH_T = [tw(1, w) - 0.05 for w in ("jee", "neet", "class", "c")]
+CH_T = [tw(1, w) - 0.05 for w in ("class", "jee", "neet", "c", "banking", "government")]
 FREE_T = tw(2, "free") - 0.05
 APP_T = [tw(2, "ai", 0) - 0.1, tw(2, "quick") - 0.1, tw(2, "games") - 0.1, tw(2, "dayzi") - 0.1]
 CMT_T, PROMO_T, DM_T = tw(3, "comment") - 0.05, tw(3, "promo") - 0.05, tw(3, "dm") - 0.1
@@ -110,7 +110,7 @@ APPS = [("AI Solver", "every step, any doubt", "ai", '<img class="pan" src="{}">
         ("Dayzi", "your AI mentor", "dz", f'<div class="dzs"><svg viewBox="0 0 24 24">{DZ}</svg><em>Dayzi</em><small>YOUR AI MENTOR</small></div>')]
 app_rows = "".join(f'<div class="ar" data-k="{k}" style="top:{660 + 150 * k}px"><i class="ai"><svg viewBox="0 0 24 24">{ICO[ic]}</svg></i><div><b>{t_}</b><span>{s_}</span></div></div>' for k, (t_, s_, ic, _) in enumerate(APPS))
 app_scr = "".join(f'<div class="lyr" data-k="{k}">{scr}</div>' for k, (_, _, _, scr) in enumerate(APPS))
-CHIPS = ["JEE Main", "NEET", "Class 10&ndash;12", "CSIR-NET"]
+CHIPS = ["Class 10&ndash;12", "JEE Main", "NEET", "CSIR-NET", "Banking", "Govt exams"]
 chips_html = "".join(f'<span class="chip" data-k="{k}">{c}</span>' for k, c in enumerate(CHIPS))
 
 HTML = f"""<!doctype html><html><head><meta charset="utf-8"><style>
@@ -146,8 +146,8 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:radial
 #mon .eq{{font-weight:800;font-size:82px;line-height:1;letter-spacing:-3px;white-space:nowrap}} #mon .eq span{{color:#F5D77A}}
 #mon .a{{font-weight:700;font-size:30px;color:#E6E9F7;margin-top:14px;white-space:nowrap}} #mon .b{{font-weight:700;font-size:24px;color:#F5D77A;letter-spacing:1px;margin-top:8px;white-space:nowrap}}
 #exl{{position:absolute;left:70px;top:1125px;z-index:20;font-weight:800;font-size:24px;letter-spacing:5px;color:#F5D77A;white-space:nowrap;opacity:0}}
-#exg{{position:absolute;left:70px;top:1170px;width:782px;z-index:20;display:grid;grid-template-columns:repeat(3,247px);gap:16px 20px}}
-.ex{{height:80px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:32px;white-space:nowrap;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 2px rgba(233,196,106,.6);opacity:0}}
+#exg{{position:absolute;left:70px;top:1170px;width:782px;z-index:20;display:grid;grid-template-columns:repeat(4,182px);gap:16px 18px}}
+.ex{{height:80px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:25px;letter-spacing:-0.3px;white-space:nowrap;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 2px rgba(233,196,106,.6);opacity:0}}
 #hrow{{position:absolute;left:70px;top:1400px;z-index:20;display:flex;align-items:center;gap:22px}}
 #hend{{font-weight:800;font-size:32px;letter-spacing:2px;border-radius:26px;padding:10px 26px;white-space:nowrap;background:linear-gradient(180deg,#E5484D,#B91C3C);box-shadow:0 10px 26px rgba(229,72,77,.45);opacity:0}}
 #happ{{font-weight:700;font-size:30px;color:#D6DBF0;white-space:nowrap;opacity:0}} #happ b{{color:#F5D77A}}
@@ -169,7 +169,7 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:P;background:radial
 .msc .hh{{font-weight:800;font-size:15px;letter-spacing:2px;color:#15603A}} .msc .k{{font-weight:800;font-size:13px;letter-spacing:2px;color:#6B6F8E;margin-top:12px}}
 .msc .br{{height:14px;border-radius:7px;background:#ECE6D6;margin-top:6px;overflow:hidden}} .msc .br i{{display:block;height:100%;width:0;border-radius:7px;background:linear-gradient(90deg,#FFC83D,#E8A400)}}
 .msc .cp{{display:inline-block;margin-top:6px;font-weight:800;font-size:18px;padding:2px 10px;border-radius:8px;background:#FDE2E4;color:#B91C3C}} .msc .sm{{font-weight:600;font-size:12px;color:#8A8FB0;margin-top:10px}}
-#chips{{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;width:560px}}
+#chips{{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;width:680px}}
 .chip{{font-weight:800;font-size:28px;padding:8px 20px;border-radius:20px;background:rgba(141,170,255,.14);box-shadow:inset 0 0 0 2px rgba(141,170,255,.55);white-space:nowrap;opacity:0}}
 /* app */
 #ph{{position:absolute;left:84px;top:640px;width:370px;height:800px;z-index:15;border-radius:58px;padding:9px;background:linear-gradient(145deg,#8A8D95 0%,#2A2C32 22%,#0D0E12 55%,#5A5D66 100%);box-shadow:0 70px 140px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.18),0 0 160px rgba(141,170,255,.20);opacity:0}}
@@ -329,7 +329,7 @@ function render(tt){{
   const cv=t>=S_CTA && t<FOL_T+0.3, co=1-cl((t-FOL_T)/0.3);
   [['sc1','sn1',S_CTA+0.12],['sc2','sn2',CMT_T-0.15],['sc3','sn3',DM_T-0.15]].forEach(([c,n,t0])=>{{ const p=cl((t-t0)/0.45);
     $(c).style.opacity=cv?cl(p*3)*co:0; $(n).style.opacity=cv?cl(p*3)*co:0;
-    $(c).style.transform=`translateX(${{(1-ease(p))*60}}px)`; $(n).style.transform=`scale(${{0.5+0.5*backo(p)}})`; }});
+    $(c).style.transform=`translateX(${{(1-ease(p))*-60}}px)`; $(n).style.transform=`scale(${{0.5+0.5*backo(p)}})`; }});
   const spv=ease(cl((t-S_CTA-0.3)/(DM_T-S_CTA-0.3))); $('spine').style.height=(372*spv)+'px'; $('spine').style.opacity=cv?co:0;
   const fon=t>=FTAP_T, igf=$('igf'); $('igft').innerHTML = fon ? '<svg viewBox="0 0 24 24" style="width:30px;height:30px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;margin-right:8px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Following' : 'Follow';
   igf.style.background = fon ? '#363A55' : '#0095F6'; igf.style.transform=`scale(${{1-0.08*Math.sin(Math.PI*cl((t-FTAP_T+0.12)/0.25))}})`;
